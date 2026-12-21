@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Agent · Jour 2 · Automatisations, API et webhooks</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0a12; color: #f4f1fb;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+  button { font: inherit; color: inherit; background: #1d1a2b; border: 1px solid #3a3452;
+    border-radius: 999px; padding: .45rem 1rem; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  main { height: 100%; display: grid; grid-template-rows: 1fr auto; }
+  .scene { display: grid; place-items: center; padding: 1rem; min-height: 0; }
+  .barre { display: flex; gap: .75rem; align-items: center; justify-content: center;
+    padding: .6rem 1rem 1rem; font-size: .95rem; }
+  .compteur { min-width: 6rem; text-align: center; font-variant-numeric: tabular-nums; }
+  body.plein .barre { display: none; }
+
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr">Claude Agent · Jour 2 · Automatisations, API et webhooks</h1>
+  <div class="scene"><img id="slide" alt=""></div>
+  <nav class="barre" aria-label="Navigation des slides">
+    <button id="prec" aria-label="Slide précédente">&larr;</button>
+    <span class="compteur" id="compteur" aria-live="polite"></span>
+    <button id="suiv" aria-label="Slide suivante">&rarr;</button>
+    <button id="plein">Plein écran (F)</button>
+    <a href="presenter.html" style="color:#c4b5fd">Présentateur</a>
+  </nav>
+</main>
+<script>
+const SLIDES = [{"src": "slides/cover.webp", "titre": "Automatisations, API et webhooks", "note": "Accueil du Jour 2. On apprend à lire une automatisation flèche par flèche, puis à voir ce qu’un agent fait de différent. Fil rouge : la Boulangerie Durand."}, {"src": "slides/fil-rouge.webp", "titre": "Le formulaire de la Boulangerie Durand", "note": "Le formulaire « Commande spéciale » de la Boulangerie Durand. Aujourd’hui, tout passe par la boîte mail et le cahier de Mme Durand : 25 demandes par semaine, des oublis, des clientes qui attendent."}, {"src": "slides/trajet.webp", "titre": "Le trajet du module en six chapitres", "note": "Le trajet du module en six chapitres, de la recette jusqu’à l’agent. Ici, on ne construit rien : on apprend à lire une automatisation."}, {"src": "slides/recette.webp", "titre": "Une automatisation, c’est une recette qui se lance toute seule", "note": "Une automatisation, c’est une recette qui se lance toute seule : tu écris les étapes une fois, la machine les refait à l’identique. Elle ne réfléchit pas, elle répète."}, {"src": "slides/trois-morceaux.webp", "titre": "Trois morceaux, toujours les mêmes", "note": "Toute automatisation tient en une phrase : quand…, alors…, pour obtenir… Le troisième morceau est le plus oublié : un résultat qu’on peut vérifier, pas un bénéfice."}, {"src": "slides/quotidien.webp", "titre": "Tu en croises tous les jours", "note": "Tu en croises tous les jours : rappel du médecin, virement du 5, lien de suivi du colis. Certaines partent à heure fixe, d’autres quand il se passe quelque chose."}, {"src": "slides/vocabulaire.webp", "titre": "Quatre mots, tout le vocabulaire", "note": "Quatre mots suffisent : déclencheur, action, donnée, condition. Fais retrouver les quatre dans un exemple donné par un participant."}, {"src": "slides/trois-cuisines.webp", "titre": "Même recette, trois cuisines", "note": "Make, n8n et Zapier : mêmes rôles, mots différents. Apprends la logique, l’outil suivra."}, {"src": "slides/bon-candidat.webp", "titre": "Ce qui s’automatise bien", "note": "Un bon candidat revient souvent, tient en une règle, arrive toujours au même format, et une erreur s’y rattrape. Le texte libre et le jugement attendront le chapitre sur l’IA."}, {"src": "slides/declencheurs.webp", "titre": "Trois façons de démarrer", "note": "Trois façons de démarrer : manuel, planifié, événement. L’événement est le plus réactif, et le webhook arrive au chapitre 4."}, {"src": "slides/lequel.webp", "titre": "Pour la boulangerie, lequel choisir ?", "note": "Pour la boulangerie : le manuel est écarté, le planifié est moyen, l’événement est retenu. Le bon déclencheur dépend du délai acceptable pour la cliente."}, {"src": "slides/fiche-json.webp", "titre": "Le formulaire devient une fiche", "note": "Entre deux étapes, il passe des données rangées dans des cases. Le formulaire de Claire devient une fiche JSON : un nom à gauche, une valeur à droite."}, {"src": "slides/lire-json.webp", "titre": "Lire du JSON sans paniquer", "note": "Cinq repères pour lire n’importe quel JSON : du texte entre guillemets, des nombres, vrai ou faux, des listes entre crochets, des fiches dans la fiche entre accolades."}, {"src": "slides/mapping.webp", "titre": "Le mapping : brancher les cases", "note": "Le mapping branche les cases : dans la colonne Client, mets le nom qui arrive du formulaire. On donne une adresse, pas une valeur."}, {"src": "slides/fixe-dynamique.webp", "titre": "Fixe ou dynamique ?", "note": "Le piège numéro 1 : taper « Claire Martin » à la main pendant le test. Seul le statut reste fixe, tout le reste se branche. Teste toujours avec deux clientes différentes."}, {"src": "slides/condition.webp", "titre": "La condition : un aiguillage", "note": "La condition est un aiguillage : une donnée, une comparaison, une route par réponse. Sans la route « vide », une demande tombe dans un trou."}, {"src": "slides/api.webp", "titre": "Un logiciel ne clique pas sur des boutons : il passe commande", "note": "Un logiciel ne clique pas sur des boutons : il passe commande à un guichet, l’API. Quand Make ajoute une ligne dans Google Sheets, il passe par ce guichet."}, {"src": "slides/restaurant.webp", "titre": "L’API, c’est le serveur du restaurant", "note": "L’analogie du restaurant : le client, le serveur, la cuisine, le menu, la commande, le plat. Tu ne commandes que ce qui est sur le menu."}, {"src": "slides/requete.webp", "titre": "Une requête, c’est d’abord une adresse", "note": "Une requête, c’est d’abord une adresse qui se lit de gauche à droite : le service, la ressource, les paramètres. Colle-la dans ton navigateur : tu viens d’appeler une API."}, {"src": "slides/verbes.webp", "titre": "Quatre verbes pour presque tout faire", "note": "Quatre verbes pour presque tout faire : GET, POST, PATCH, DELETE. Au quotidien, GET et POST couvrent l’essentiel."}, {"src": "slides/badge.webp", "titre": "La clé API, c’est ton badge", "note": "La clé API, c’est ton badge : sans lui, code 401. Une clé vaut un mot de passe : jamais dans un document partagé, une capture ou un mail."}, {"src": "slides/codes.webp", "titre": "La réponse : un code, puis le contenu", "note": "Chaque réponse commence par un code. Retiens le premier chiffre : 2, ça marche ; 4, le souci vient de ta demande ; 5, il vient de leur serveur."}, {"src": "slides/demo-api.webp", "titre": "Appelle une API depuis ton navigateur", "note": "Démo avec la salle : colle les quatre adresses une par une et lis le code. Sans clé, GitHub limite les appels par adresse IP : une salle entière peut atteindre la limite."}, {"src": "slides/module.webp", "titre": "Un module, c’est une API emballée", "note": "Un module Make, c’est une API emballée : à gauche ce que tu remplis, à droite la requête qui part vraiment. Sans module, le module HTTP te laisse l’écrire toi-même."}, {"src": "slides/outils-agent.webp", "titre": "Les outils d’un agent, ce sont des API", "note": "Les outils d’un agent sont aussi des API. Même guichet, autre client : aujourd’hui ton workflow, demain ton agent. Un MCP emballe une API pour qu’une IA s’en serve."}, {"src": "slides/initiative.webp", "titre": "Qui prend l’initiative ?", "note": "Qui prend l’initiative ? Avec une API, c’est toi qui demandes. Avec un webhook, c’est l’autre logiciel qui prévient, au moment même où l’événement se produit."}, {"src": "slides/sonnette.webp", "titre": "La boîte aux lettres ou la sonnette", "note": "La boîte aux lettres ou la sonnette : le polling va voir régulièrement, le webhook te prévient. Quand le service sait envoyer des webhooks, c’est en général le meilleur choix."}, {"src": "slides/quatre-temps.webp", "titre": "Un webhook, en quatre temps", "note": "Un webhook en quatre temps : créer l’adresse, la donner au service, l’événement arrive, le workflow part. Les deux premiers temps se font une seule fois."}, {"src": "slides/qui-envoie.webp", "titre": "Qui envoie des webhooks ?", "note": "Qui envoie des webhooks : Tally, Stripe, Calendly, Shopify, WhatsApp Business, GitHub. Pour savoir, cherche « webhook » dans la documentation du service."}, {"src": "slides/payload.webp", "titre": "Ce que reçoit ton workflow", "note": "Ce que reçoit le workflow : du JSON, avec le type d’événement, l’heure et la liste des réponses. On regarde toujours un vrai message reçu avant de brancher la suite."}, {"src": "slides/demo-webhook.webp", "titre": "Reçois ton premier webhook", "note": "Démo avec la salle : ouvre webhook.site, envoie-lui un message depuis le navigateur, regarde-le arriver avec nom et gâteau. N’y envoie que des données de test."}, {"src": "slides/porte-ouverte.webp", "titre": "Une adresse webhook, une porte ouverte", "note": "Une adresse webhook est une porte ouverte : ne la publie pas, vérifie ce qui arrive, exige un secret, et teste avant de brancher pour de vrai."}, {"src": "slides/assemble.webp", "titre": "Le fil rouge, assemblé", "note": "Le fil rouge assemblé : Tally, webhook, condition, Google Sheets, Gmail. Mme Durand n’a plus rien à recopier, mais tout ce qui n’est pas « Commande » lui retombe dessus."}, {"src": "slides/quatre-messages.webp", "titre": "Quatre messages, une règle", "note": "Quatre messages, une règle « sujet = Commande » : trois sont mal traités. Une règle lit des cases, elle ne comprend pas une phrase."}, {"src": "slides/etape-ia.webp", "titre": "L’étape IA, un module comme un autre", "note": "Dans le workflow, l’IA est une étape comme une autre : elle reçoit des données, suit une consigne et rend des cases remplies. Sa seule différence : elle comprend le texte."}, {"src": "slides/usages.webp", "titre": "Quatre façons de s’en servir", "note": "Quatre usages de l’étape IA : classer, extraire, résumer, rédiger. Les deux premiers nourrissent la suite du workflow, les deux derniers produisent du texte pour un humain."}, {"src": "slides/json-secret.webp", "titre": "Le secret : demander du JSON", "note": "Le secret : demander du JSON. Une phrase est agréable à lire, mais l’étape suivante ne sait pas où trouver la quantité. Dans la consigne : « Réponds uniquement en JSON, avec ces champs »."}, {"src": "slides/demo-consigne.webp", "titre": "Fais le travail du module dans Claude", "note": "Démo dans Claude : colle la consigne, lis le JSON, puis change le message. Le cas piège, sans jour de retrait : la consigne doit demander de laisser la case vide plutôt que d’inventer."}, {"src": "slides/humain.webp", "titre": "L’IA peut se tromper : prévois l’humain", "note": "L’IA peut se tromper : elle prépare, un humain valide ; elle doit pouvoir dire qu’elle hésite ; ce qui engage reste derrière une règle ; et on teste sur de vrais messages."}, {"src": "slides/fil-ia.webp", "titre": "Le fil rouge, version IA", "note": "Le fil rouge, version IA : une seule boîte s’ajoute. L’IA remplit la case « type », et c’est l’aiguillage que tu as dessiné qui envoie le message au bon endroit."}, {"src": "slides/trois-versions.webp", "titre": "Une demande, trois versions", "note": "Une même demande, trois versions : règles seules, règles et IA, agent. Ce n’est pas un classement : chaque version a son prix."}, {"src": "slides/qui-choisit.webp", "titre": "La différence : qui choisit le chemin", "note": "La vraie différence : qui choisit le chemin. Le workflow note la commande même si le fraisier n’est plus vendu ; l’agent consulte la fiche produits et propose un autre gâteau, à valider."}, {"src": "slides/sert-agent.webp", "titre": "Tout ce que tu as vu sert à l’agent", "note": "Tout ce que tu as vu sert à l’agent : déclencheur, webhook, API, clé, JSON, condition. Un agent n’a pas de pouvoir magique : il appelle des API, et ses clés fixent ce qu’il peut faire."}, {"src": "slides/plus-simple.webp", "titre": "Choisis le plus simple qui marche", "note": "Choisis le plus simple qui marche : une automatisation, une automatisation avec une étape IA, ou un agent. Un agent coûte plus cher et doit gagner sa place."}, {"src": "slides/exercice.webp", "titre": "Dessine ton automatisation", "note": "Exercice final : dessine ton automatisation sur papier, en six cases, à partir d’un vrai cas de ton travail. Aucun outil à ouvrir."}, {"src": "slides/retenir.webp", "titre": "Quatre idées à garder", "note": "Quatre idées à garder : la recette, les cases, le guichet, le chemin. Une automatisation suit le chemin que tu as tracé ; un agent trace le sien."}];
+const CANAL = "ottho-prez-jour-2-automatisations";
+
+const bc = ("BroadcastChannel" in window) ? new BroadcastChannel(CANAL) : null;
+function indexDepuisAdresse() {
+  const n = parseInt(location.hash.replace("#", ""), 10);
+  return Number.isFinite(n) && n >= 1 && n <= SLIDES.length ? n - 1 : 0;
+}
+let i = indexDepuisAdresse();
+function aller(n, diffuser = true) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, n));
+  history.replaceState(null, "", "#" + (i + 1));
+  afficher();
+  if (diffuser && bc) bc.postMessage({ i });
+}
+if (bc) bc.onmessage = (e) => { if (typeof e.data.i === "number") aller(e.data.i, false); };
+document.addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); aller(i + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); aller(i - 1); }
+  if (e.key === "Home") aller(0);
+  if (e.key === "End") aller(SLIDES.length - 1);
+});
+window.addEventListener("hashchange", () => aller(indexDepuisAdresse(), true));
+function precharger(n) { if (SLIDES[n]) { const im = new Image(); im.src = SLIDES[n].src; } }
+
+const img = document.getElementById("slide");
+function afficher() {
+  const s = SLIDES[i];
+  img.src = s.src; img.alt = s.titre;
+  document.getElementById("compteur").textContent = (i + 1) + " / " + SLIDES.length;
+  document.title = s.titre + " (" + (i + 1) + "/" + SLIDES.length + ")";
+  precharger(i + 1);
+}
+document.getElementById("prec").onclick = () => aller(i - 1);
+document.getElementById("suiv").onclick = () => aller(i + 1);
+img.onclick = () => aller(i + 1);
+function basculerPlein() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+document.getElementById("plein").onclick = basculerPlein;
+document.addEventListener("keydown", (e) => { if (e.key === "f" || e.key === "F") basculerPlein(); });
+document.addEventListener("fullscreenchange", () =>
+  document.body.classList.toggle("plein", !!document.fullscreenElement));
+afficher();
+
+</script>
+</body>
+</html>

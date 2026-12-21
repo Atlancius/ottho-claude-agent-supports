@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Agent · Jour 1 · Comprendre l’IA et les agents</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0a12; color: #f4f1fb;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+  button { font: inherit; color: inherit; background: #1d1a2b; border: 1px solid #3a3452;
+    border-radius: 999px; padding: .45rem 1rem; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  main { height: 100%; display: grid; grid-template-rows: 1fr auto; }
+  .scene { display: grid; place-items: center; padding: 1rem; min-height: 0; }
+  .barre { display: flex; gap: .75rem; align-items: center; justify-content: center;
+    padding: .6rem 1rem 1rem; font-size: .95rem; }
+  .compteur { min-width: 6rem; text-align: center; font-variant-numeric: tabular-nums; }
+  body.plein .barre { display: none; }
+
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr">Claude Agent · Jour 1 · Comprendre l’IA et les agents</h1>
+  <div class="scene"><img id="slide" alt=""></div>
+  <nav class="barre" aria-label="Navigation des slides">
+    <button id="prec" aria-label="Slide précédente">&larr;</button>
+    <span class="compteur" id="compteur" aria-live="polite"></span>
+    <button id="suiv" aria-label="Slide suivante">&rarr;</button>
+    <button id="plein">Plein écran (F)</button>
+    <a href="presenter.html" style="color:#c4b5fd">Présentateur</a>
+  </nav>
+</main>
+<script>
+const SLIDES = [{"src": "slides/cover.webp", "titre": "Comprendre l’IA et les agents", "note": "Accueil. Aujourd’hui, on part du modèle qui écrit token par token et on arrive à la fiche de ton premier agent. Le fil rouge du module : la Boulangerie Durand."}, {"src": "slides/ch1.webp", "titre": "Le modèle, cœur de ton agent", "note": "Premier chapitre : la pièce centrale, le modèle. Annonce les quatre acquis, puis demande à chacun ce qu’il appelle « l’IA » dans son travail."}, {"src": "slides/plan.webp", "titre": "Ton Jour 1 en cinq étapes", "note": "Le Jour 1 en cinq étapes. Chaque étape laisse une trace concrète : ta demande, ta note de reprise, ton choix d’environnement, ta fiche. Annonce ce que la séance du jour produit."}, {"src": "slides/guide.webp", "titre": "Tu reproduis le geste sur ta matière", "note": "Le déroulé de chaque séquence : j’explique et je montre, tu reproduis sur ta propre matière, puis tu dis à voix haute ce que tu observes. Fais formuler une de ces phrases par un participant après chaque démonstration."}, {"src": "slides/familles.webp", "titre": "Quatre familles, l’une dans l’autre", "note": "Quatre familles emboîtées : IA, apprentissage automatique, deep learning, LLM. L’agent n’est pas un cercle de plus : c’est une organisation autour d’un modèle, avec des outils, des permissions et des arrêts."}, {"src": "slides/entreprise.webp", "titre": "L’entreprise, l’application, le modèle", "note": "Sur une vraie capture de Claude : Anthropic est l’entreprise, Claude l’application, et le modèle se lit dans le sélecteur. Pour comparer deux résultats, note toujours l’application, le modèle, le mode et ce que tu as fourni."}, {"src": "slides/deux-moments.webp", "titre": "Construire le modèle, puis l’utiliser", "note": "Deux moments distincts. D’abord la construction : données, préentraînement, postentraînement, puis des paramètres figés. Ensuite l’utilisation, à chaque message : le contexte change, le modèle ne se réentraîne pas."}, {"src": "slides/conversation.webp", "titre": "À chaque message, tout le fil repart", "note": "À chaque tour, tout le fil repart vers le modèle. Ta correction marche parce qu’elle entre dans le contexte, pas parce que le modèle a appris."}, {"src": "slides/tokens.webp", "titre": "Un mot peut valoir plusieurs tokens", "note": "Le texte est découpé en tokens avant le calcul. Ici, cinq mots donnent dix tokens. Chaque modèle découpe à sa façon : on mesure, on ne devine pas."}, {"src": "slides/generation.webp", "titre": "La réponse s’écrit token par token", "note": "La réponse s’écrit un token après l’autre : le modèle calcule des suites possibles, en choisit une, l’ajoute et recommence. La probabilité d’un token n’est pas une probabilité de vérité."}, {"src": "slides/fluide.webp", "titre": "Fluide ne veut pas dire vrai", "note": "Une réponse peut être fluide et fausse. Ici, un horaire et une source inventés. La bonne question : sur quoi repose cette phrase, et comment la vérifier ? Refais l’essai en direct avec une vraie question sans source."}, {"src": "slides/ch2.webp", "titre": "Une matière fiable, une demande claire", "note": "Deuxième chapitre : la matière et la demande. Un mauvais résultat vient souvent de l’écart entre ce que tu crois avoir confié et ce que le système peut réellement utiliser."}, {"src": "slides/trois-endroits.webp", "titre": "Trois endroits pour une information", "note": "Trois endroits pour une information : les paramètres, appris à l’entraînement ; le contexte, transmis pour cet appel ; la mémoire du produit, gardée mais pas forcément transmise. Et hors du système, la source externe, qu’un outil doit aller lire."}, {"src": "slides/contexte.webp", "titre": "L’application assemble le contexte", "note": "C’est l’application qui assemble le contexte : instructions, messages, passages retrouvés, retours d’outils. Un fichier stocké n’est pas un passage transmis."}, {"src": "slides/reprise.webp", "titre": "Repars d’une note, pas d’un long fil", "note": "Quand un fil devient long et confus, repars d’une note de reprise relue : objectif, décisions validées, sources, contraintes, résultats contrôlés, points ouverts, prochaine étape. Puis ouvre une nouvelle conversation."}, {"src": "slides/verifier.webp", "titre": "Vérifie la phrase contre sa source", "note": "Vérifie chaque phrase décisive contre le passage qu’elle cite. Trois verdicts possibles : confirmé, déformé, absent. Fais l’exercice avec un vrai document d’un participant."}, {"src": "slides/demande.webp", "titre": "Une demande claire tient en sept champs", "note": "Une demande claire tient en sept champs : objectif, matière, méthode, sortie, contraintes, contrôles, et quoi faire si une information manque. Compare avec la demande floue de gauche."}, {"src": "slides/ameliorer.webp", "titre": "Change une seule chose, puis compare", "note": "Quand le résultat ne va pas, nomme le défaut, change une seule chose dans la demande, relance et compare. Tout changer d’un coup empêche de savoir ce qui a marché."}, {"src": "slides/ch3.webp", "titre": "Choisir l’accès, lire le raisonnement", "note": "Troisième chapitre : par quel environnement passer, puis ce que le système fait à l’intérieur. On choisit à partir du besoin, pas du prestige de l’outil."}, {"src": "slides/dimensions.webp", "titre": "Quatre dimensions qui se combinent", "note": "Quatre dimensions qui se combinent pour décrire un environnement : la surface, le mode de travail, l’organisation, l’accès programmatique. Fais décrire par un participant son propre usage avec ces quatre mots."}, {"src": "slides/ou-tourne.webp", "titre": "Interface, outils, modèle : trois lieux", "note": "Interface, fichiers et modèle peuvent être à trois endroits différents. Donner accès à un dossier local ne fait pas tourner le modèle sur ton ordinateur : vérifie dans les informations du produit."}, {"src": "slides/noms.webp", "titre": "Ton besoin d’abord, la marque ensuite", "note": "Pars de ton besoin, pas de la marque : ce que tu veux obtenir, ce que tu fournis, comment tu pilotes, ce que le système peut toucher, où tu vérifies. Ici, un chat avec le fichier joint suffit."}, {"src": "slides/deux-leviers.webp", "titre": "Raisonner et outiller : deux leviers", "note": "Deux leviers indépendants : plus de calcul, et des outils. Plus de calcul n’ouvre aucun accès ; des outils ne garantissent pas un raisonnement juste."}, {"src": "slides/effort.webp", "titre": "Choisis l’effort selon la difficulté", "note": "Choisis l’effort selon la difficulté observée. Commence par le réglage par défaut, définis ce qu’est une bonne réponse, puis augmente seulement si un défaut précis le justifie. Dans Claude, le réglage s’appelle Effort."}, {"src": "slides/appel-outil.webp", "titre": "Le modèle demande, l’appli exécute", "note": "Sur une vraie capture : le modèle demande une opération, l’application l’exécute, le résultat revient au modèle. « Je vais chercher » est une intention ; les résultats affichés prouvent la recherche."}, {"src": "slides/trace.webp", "titre": "Une trace se lit en quatre repères", "note": "Une trace se lit en quatre repères : la demande, l’appel d’outil, le retour, la sortie. Pour une action importante, vérifie aussi l’état dans le système concerné."}, {"src": "slides/compte-rendu.webp", "titre": "Chaque affirmation pointe vers sa preuve", "note": "Chaque affirmation d’un compte rendu doit pointer vers un élément observable. Sans preuve, l’action ne compte pas comme faite."}, {"src": "slides/ch4.webp", "titre": "Automatiser ou concevoir un agent", "note": "Quatrième chapitre, la question décisive du module : le chemin se définit-il à l’avance, ou se choisit-il pendant l’exécution ?"}, {"src": "slides/workflow.webp", "titre": "Un workflow : un chemin écrit d’avance", "note": "Un workflow est un chemin écrit d’avance : le formulaire Tally déclenche, la condition aiguille, Google Sheets et Gmail agissent. La condition choisit une branche, mais c’est toi qui as écrit chaque branche."}, {"src": "slides/etape-ia.webp", "titre": "L’IA remplit une case, pas le chemin", "note": "Un LLM peut occuper une étape précise du chemin : il classe et extrait, et rend du JSON. Deux contrôles derrière lui : la forme, puis le sens."}, {"src": "slides/doublon.webp", "titre": "Une reprise ne refait pas ce qui est fait", "note": "Une reprise ne doit pas refaire ce qui est déjà fait. Garde un identifiant par événement : reçu deux fois, il ne produit qu’un seul résultat."}, {"src": "slides/qui-decide.webp", "titre": "Choisis qui décide de l’étape suivante", "note": "Le message central du module : qui décide de l’étape suivante ? Toi, une règle écrite d’avance, ou le modèle dans un cadre."}, {"src": "slides/briques.webp", "titre": "Un agent : un objectif, quatre briques", "note": "Un agent, c’est un objectif et quatre briques : le modèle, les instructions, les outils et accès, la boucle et ses contrôles. Exemple : l’agent des demandes de la Boulangerie Durand."}, {"src": "slides/boucle.webp", "titre": "La boucle se nourrit des résultats", "note": "La boucle agentique : choisir une action, l’exécuter avec l’autorisation requise, observer le retour, puis poursuivre, reprendre ou arrêter. Une validation humaine peut l’interrompre à tout moment."}, {"src": "slides/termine.webp", "titre": "Définis « terminé » avant de lancer", "note": "Définis « terminé » avant de lancer, et prévois les arrêts : information manquante, permission refusée, aucun progrès. Un arrêt utile dit ce qui est fait, ce qui attend et ce qu’il faut pour reprendre."}, {"src": "slides/droits.webp", "titre": "Lire n’est pas modifier, ni envoyer", "note": "Lire, modifier, envoyer : trois opérations, trois contrôles. Une instruction exprime une attente que le modèle interprète ; une permission est appliquée par l’environnement."}, {"src": "slides/autonomie.webp", "titre": "Quatre repères pour parler d’autonomie", "note": "Quatre repères pour discuter d’autonomie : proposer, agir après accord, agir dans un périmètre, autonomie étendue supervisée. C’est une grille de discussion, pas une progression obligatoire."}, {"src": "slides/fiche.webp", "titre": "Ta fiche en huit zones, remplie", "note": "La fiche en huit zones, remplie pour l’agent des demandes de la boulangerie. Chaque participant remplit ensuite la sienne avec le gabarit de la leçon."}, {"src": "slides/ch5.webp", "titre": "Synthèse et fiches de conception", "note": "Dernier chapitre : la synthèse. Les repères du module en fiches à copier et à compléter avec tes propres décisions."}, {"src": "slides/relations.webp", "titre": "Sept relations pour tout le Jour 1", "note": "Sept relations résument le Jour 1, chacune avec son réflexe. Fais-en lire une par participant et demande un exemple tiré de son travail."}, {"src": "slides/blocage.webp", "titre": "Un blocage se trace jusqu’à sa cause", "note": "Quand quelque chose bloque, trace-le jusqu’à sa cause : six constats, la distinction à faire, ce qu’on vérifie. Change un seul élément, puis contrôle le même critère."}];
+const CANAL = "ottho-prez-jour-1-comprendre";
+
+const bc = ("BroadcastChannel" in window) ? new BroadcastChannel(CANAL) : null;
+function indexDepuisAdresse() {
+  const n = parseInt(location.hash.replace("#", ""), 10);
+  return Number.isFinite(n) && n >= 1 && n <= SLIDES.length ? n - 1 : 0;
+}
+let i = indexDepuisAdresse();
+function aller(n, diffuser = true) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, n));
+  history.replaceState(null, "", "#" + (i + 1));
+  afficher();
+  if (diffuser && bc) bc.postMessage({ i });
+}
+if (bc) bc.onmessage = (e) => { if (typeof e.data.i === "number") aller(e.data.i, false); };
+document.addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); aller(i + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); aller(i - 1); }
+  if (e.key === "Home") aller(0);
+  if (e.key === "End") aller(SLIDES.length - 1);
+});
+window.addEventListener("hashchange", () => aller(indexDepuisAdresse(), true));
+function precharger(n) { if (SLIDES[n]) { const im = new Image(); im.src = SLIDES[n].src; } }
+
+const img = document.getElementById("slide");
+function afficher() {
+  const s = SLIDES[i];
+  img.src = s.src; img.alt = s.titre;
+  document.getElementById("compteur").textContent = (i + 1) + " / " + SLIDES.length;
+  document.title = s.titre + " (" + (i + 1) + "/" + SLIDES.length + ")";
+  precharger(i + 1);
+}
+document.getElementById("prec").onclick = () => aller(i - 1);
+document.getElementById("suiv").onclick = () => aller(i + 1);
+img.onclick = () => aller(i + 1);
+function basculerPlein() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+document.getElementById("plein").onclick = basculerPlein;
+document.addEventListener("keydown", (e) => { if (e.key === "f" || e.key === "F") basculerPlein(); });
+document.addEventListener("fullscreenchange", () =>
+  document.body.classList.toggle("plein", !!document.fullscreenElement));
+afficher();
+
+</script>
+</body>
+</html>
