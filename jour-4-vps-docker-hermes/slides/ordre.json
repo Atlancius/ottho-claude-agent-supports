@@ -1,0 +1,312 @@
+[
+ {
+  "id": "j4-cover",
+  "titre": "Ton agent sur un VPS Hostinger",
+  "note": "Ce module : déployer Hermes Agent sur un VPS Hostinger depuis le catalogue, le protéger dès le premier jour, le relier à un modèle, puis l’administrer avec un assistant. Séance 1 : déployer et protéger. Séance 2 : piloter et reprendre."
+ },
+ {
+  "id": "j4-ch1",
+  "titre": "Comprendre le VPS et Hostinger",
+  "note": "Chapitre 1 : comprendre le VPS et Hostinger. Trois machines, trois factures, les bons accès et les bonnes IA. Fil rouge : la Boulangerie Durand confie ses commandes spéciales à un agent qui ne dort jamais."
+ },
+ {
+  "id": "j4-g-parcours",
+  "titre": "Du VPS compris au résultat contrôlé",
+  "note": "Séance 1 : comprendre, déployer, configurer jusqu’à une première réponse. Séance 2 : définir une action, la vérifier, puis administrer avec un assistant. Ensuite, module 5 pour approfondir Hermes, module 6 pour sécuriser."
+ },
+ {
+  "id": "j4-avant-seance1",
+  "titre": "Prêt avant la séance 1",
+  "note": "Avant la séance 1, vérifie quatre choses : un VPS KVM 2 en système Docker, hPanel avec le Gestionnaire Docker, une voie d’accès au modèle, un gestionnaire de mots de passe. Réinstaller le système efface les données du serveur."
+ },
+ {
+  "id": "j4-g-avancement",
+  "titre": "Décris ton avancement avec précision",
+  "note": "Décris ton avancement en quatre niveaux : préparé, observé, exécuté, vérifié. Un accès fournisseur bloqué n’efface pas ce que tu as acquis : note la cause et le point de reprise."
+ },
+ {
+  "id": "j4-trois-machines",
+  "titre": "L’écran, l’agent, le modèle : 3 machines",
+  "note": "Trois machines : ton ordinateur affiche, ton VPS fait tourner Hermes jour et nuit, le fournisseur produit la réponse. Héberger l’agent ne veut pas dire héberger le modèle : ce que l’agent lit part chez le fournisseur."
+ },
+ {
+  "id": "j4-couches",
+  "titre": "Ton agent vit dans cinq couches",
+  "note": "Ton agent vit dans cinq couches : Hostinger, le VPS, Linux, Docker, puis le conteneur Hermes. Hostinger gère la machine physique, toi le VPS ; le catalogue installe Hermes et son Traefik, tu vérifies ce qui a été créé."
+ },
+ {
+  "id": "j4-pourquoi-vps",
+  "titre": "Ton PC s’éteint, ton agent continue",
+  "note": "Tu éteins ton PC à 22 h, le VPS tourne la nuit, et à 7 h tu retrouves le résultat depuis un autre appareil. Précise : cette disponibilité se vérifie, elle ne se suppose pas."
+ },
+ {
+  "id": "j4-ressources",
+  "titre": "Le modèle distant ne mange pas ta RAM",
+  "note": "Sur le VPS, Hermes, Traefik, les outils et les journaux consomment CPU, RAM et disque ; le calcul du modèle se fait chez le fournisseur. Relève les ressources au repos, puis pendant une vraie action : c’est ta mesure."
+ },
+ {
+  "id": "j4-couts",
+  "titre": "Trois factures, trois comptes",
+  "note": "Trois factures : l’hébergement chez Hostinger, le modèle à l’usage ou par crédits, et chaque service connecté. Une facture Hostinger ne donne aucun quota chez Anthropic ou OpenAI, et une demande peut déclencher plusieurs appels."
+ },
+ {
+  "id": "j4-g-contextes",
+  "titre": "Trois entrées, trois contextes",
+  "note": "Depuis hPanel, trois entrées : la Console web pour l’hôte, Ouvrir pour Hermes, le Terminal pour le conteneur. Avant chaque commande, hostname, pwd et id disent où tu es. Une demande à Hermes n’est pas une commande Linux."
+ },
+ {
+  "id": "j4-whoami",
+  "titre": "Trois lectures pour savoir où tu es",
+  "note": "Trois lectures sans rien modifier : whoami pour le compte, hostname pour la machine, à comparer avec hPanel, pwd pour le dossier courant. Fais-les taper et noter leurs propres résultats."
+ },
+ {
+  "id": "j4-web-console",
+  "titre": "Ouvre la Console web depuis ton VPS",
+  "note": "Montre le chemin : hPanel, VPS, Aperçu, puis Console web en haut à droite. Préviens : la barre « Posez une question… » et le bouton Agent de la console, c’est l’assistant de Hostinger, pas Hermes."
+ },
+ {
+  "id": "j4-g-identites",
+  "titre": "Sépare les identités et les rôles",
+  "note": "Quatre identités distinctes : compte Hostinger, utilisateur Linux, compte de l’application Hermes, compte du fournisseur. Ta fiche garde la méthode et le nom de chaque accès, jamais la valeur d’un secret."
+ },
+ {
+  "id": "j4-assistants",
+  "titre": "Trois IA, trois rôles différents",
+  "note": "Trois IA à ne pas confondre : Hermes, ton agent dans son conteneur ; l’assistant Hostinger du panneau ; ton assistant d’admin, Codex CLI ou Claude Code, en séance 2. Avant de taper, regarde à qui tu parles."
+ },
+ {
+  "id": "j4-ch2",
+  "titre": "Déployer Hermes et lire Docker",
+  "note": "Chapitre 2 : déployer Hermes et lire Docker. Le bon produit, le formulaire, les trois portes, puis ce qui a été créé. Le chemin : Gestionnaire Docker, Catalogue, Hermes Agent, Sélectionner, formulaire, Déployer, Ouvrir."
+ },
+ {
+  "id": "j4-g-chemin",
+  "titre": "Le panneau déploie, tu vérifies",
+  "note": "Six étapes : catalogue, formulaire, déploiement, projets, Ouvrir, configuration. Le panneau déploie, toi tu vérifies et tu relèves les noms sur place. Le panneau montre le déploiement ; Hermes montre l’activité de ton agent."
+ },
+ {
+  "id": "j4-catalogue",
+  "titre": "Choisis Hermes Agent, pas un homonyme",
+  "note": "Dans le catalogue, trois résultats : choisis Hermes Agent, pas WebUI ni Workspace, puis Sélectionner. Préviens : ce modèle amène son propre Traefik ; sur un VPS qui en a déjà un, les deux se disputent les ports 80 et 443."
+ },
+ {
+  "id": "j4-formulaire",
+  "titre": "Chaque champ ouvre un accès différent",
+  "note": "Seuls l’identifiant et le mot de passe admin sont obligatoires : range le mot de passe dans ton gestionnaire. La clé AI Router et la clé Oxylabs sont facultatives. Un fournisseur personnel se configure ensuite."
+ },
+ {
+  "id": "j4-formulaire-capture",
+  "titre": "Remplis le formulaire, valeurs masquées",
+  "note": "Parcours les cinq champs, valeurs masquées. Avant Déployer, revérifie la machine cible et le produit choisi. Une seule tentative : une relance improvisée brouille le diagnostic."
+ },
+ {
+  "id": "j4-portes",
+  "titre": "Trois portes, trois lieux d’exécution",
+  "note": "Trois portes : la Console web mène au système hôte, Terminal à l’intérieur d’un conteneur, Ouvrir à l’application si un port est publié. Une fenêtre noire ne dit pas où tu es : retiens par quelle porte tu es entré."
+ },
+ {
+  "id": "j4-g-cap-open",
+  "titre": "Entre dans Hermes avec Open",
+  "note": "Running dit seulement que le conteneur tourne. Selon Hostinger, Open ouvre la CLI d’Hermes ; Terminal, un shell dans le conteneur ; traefik vient du catalogue. La Webapp d’Hermes reste coupée : jamais exposée sans TLS."
+ },
+ {
+  "id": "j4-image-conteneur",
+  "titre": "Image, conteneur, volume : trois vies",
+  "note": "L’image est figée, le conteneur est la fournée du jour, jetable, le volume est le cahier de commandes. Retiens : recréer le conteneur jette ce qu’il a écrit chez lui, seul ce qui est en volume ou en montage reste."
+ },
+ {
+  "id": "j4-g-compose-lire",
+  "titre": "Lis Compose en six questions",
+  "note": "Lis un fichier Compose en six questions : services, image, environment, volumes, ports, networks et labels. Croise le fichier déclaré et l’état observé avant de conclure, et ne recopie jamais la valeur d’un secret."
+ },
+ {
+  "id": "j4-compose",
+  "titre": "Lis le YAML du projet Hermes",
+  "note": "Ouvre le YAML du projet dans Gérer, Éditeur .yaml, et lis cinq repères : services, image et tag, environment sans lire les secrets, volumes, ports. Celui du modèle Hostinger peut différer : lis le tien."
+ },
+ {
+  "id": "j4-secret",
+  "titre": "Note le nom d’un secret, jamais sa valeur",
+  "note": "Pour un secret, note le nom de la variable, jamais sa valeur, qui reste dans ton gestionnaire de mots de passe. Pour un paramètre, nom et valeur ; pour un fichier, source et destination ; pour un accès, qui peut l’ouvrir."
+ },
+ {
+  "id": "j4-j0",
+  "titre": "Quatre gestes dès le premier jour",
+  "note": "Kit J0 : quatre gestes dès le premier jour, la 2FA sur hPanel, une clé SSH, aucun port Hermes exposé, un snapshot. Compte 20 minutes, une preuve par geste. Le durcissement complet reste au J6."
+ },
+ {
+  "id": "j4-j0-2fa",
+  "titre": "Active la 2FA sur ton compte Hostinger",
+  "note": "Active la 2FA : menu du compte, Sécurité, méthode mobile, et range tes moyens de secours. La preuve : déconnecte-toi, reconnecte-toi, hPanel demande le code. D’abord, car ce compte ouvre console, projets Docker et snapshots."
+ },
+ {
+  "id": "j4-j0-ssh",
+  "titre": "Une clé SSH plutôt qu’un mot de passe",
+  "note": "Crée la clé sur ton ordinateur avec ssh-keygen, puis colle seulement le fichier .pub dans hPanel. La clé privée ne quitte jamais ton ordinateur. La preuve : connexion SSH sans mot de passe, Console web ouverte en secours."
+ },
+ {
+  "id": "j4-j0-ports",
+  "titre": "Aucun port Hermes ouvert sur Internet",
+  "note": "Dans la Console web, liste les ports publiés avec docker ps. Danger si la ligne Hermes publie 9120, 8642, 8644 ou 9119 vers le monde. Attendu : seul Traefik publie 80 et 443 vers Internet."
+ },
+ {
+  "id": "j4-j0-snapshot",
+  "titre": "Un snapshot avant chaque gros geste",
+  "note": "Un snapshot avant chaque gros geste : modèle, mise à jour, réglage. Un seul à la fois, il expire après un jour et le restaurer écrase l’état actuel : ce n’est pas une sauvegarde. La preuve : sa date affichée."
+ },
+ {
+  "id": "j4-ch3",
+  "titre": "Configurer Hermes, puis l’administrer",
+  "note": "Chapitre 3 : configurer Hermes, puis l’administrer. Un modèle et une première réponse, une action prouvée, un assistant sur l’hôte (Codex CLI ou Claude Code), et un cadre : compte ordinaire, dossier, instructions."
+ },
+ {
+  "id": "j4-g-setup",
+  "titre": "Au démarrage, branche un fournisseur",
+  "note": "Au premier lancement, Hermes signale qu’aucun fournisseur n’est configuré : réponds Y et la liste de hermes model s’ouvre. Le guide Hostinger parle d’un choix Full setup : suis l’écran que tu as."
+ },
+ {
+  "id": "j4-g-choix",
+  "titre": "Trois choix à ne pas confondre",
+  "note": "Trois choix à ne pas confondre : le fournisseur, le modèle, l’authentification. Un identifiant qui ouvre l’interface ne suffit pas pour obtenir une réponse : il faut les trois."
+ },
+ {
+  "id": "j4-premier-modele",
+  "titre": "Quatre questions avant un modèle",
+  "note": "Quatre questions avant un modèle : accès, outils, coût, critère. Un nom dans une liste ne prouve pas tes droits ; suis la consommation avec /usage. Commence avec un seul fournisseur, un seul modèle, et note son nom exact."
+ },
+ {
+  "id": "j4-fournisseurs",
+  "titre": "Trois voies vers un modèle",
+  "note": "Trois voies vers un modèle : les crédits Hostinger AI Router, seulement dans le modèle du catalogue ; une clé API facturée à l’usage ; ou ton abonnement, ChatGPT, ou Claude Max mais pas Claude Pro."
+ },
+ {
+  "id": "j4-g-etat",
+  "titre": "Lis l’état avant de demander une action",
+  "note": "Lis l’état avant de demander une action : /help, /status pour modèle, fournisseur et approbations, /tools, /usage. On ajoute un fournisseur hors de la conversation, avec hermes model dans le terminal."
+ },
+ {
+  "id": "j4-demande",
+  "titre": "Ta première demande, ton vrai besoin",
+  "note": "Ta première demande part d’un vrai besoin. Montre comment Hermes reformule et signale ce qui lui manque, puis comment /status confirme le modèle utilisé."
+ },
+ {
+  "id": "j4-g-preuves",
+  "titre": "Cinq preuves avant de dire « ça marche »",
+  "note": "Cinq preuves avant de dire « ça marche » : le VPS, les conteneurs, Hermes, le modèle, l’outil. Note le statut exact : préparé, observé, exécuté, puis vérifié seulement avec la preuve."
+ },
+ {
+  "id": "j4-g-hote-agent",
+  "titre": "Deux voies sur une même machine",
+  "note": "Deux voies sur la même machine : Ouvrir pour travailler avec Hermes dans son conteneur, la Console web pour administrer l’hôte avec Codex CLI ou Claude Code. Une consigne guide l’IA ; les permissions limitent ses actions."
+ },
+ {
+  "id": "j4-hote-root",
+  "titre": "Sur le VPS ne veut pas dire en root",
+  "note": "Sur le VPS ne veut pas dire en root : l’assistant travaille dans un compte ordinaire et son dossier. Fais lire l’invite : # pour root, $ pour un compte ordinaire ; ~ ton dossier personnel, / la racine."
+ },
+ {
+  "id": "j4-voie-assistant",
+  "titre": "Une seule voie : Codex ou Claude Code",
+  "note": "Installe une seule des deux voies : Codex CLI ou Claude Code. Codex se lance en lecture seule, approbation à la demande, avec AGENTS.md ; Claude Code se lance en mode plan, avec CLAUDE.md."
+ },
+ {
+  "id": "j4-device-auth",
+  "titre": "Deux appareils, une seule connexion",
+  "note": "Connexion sur deux appareils : le terminal du VPS affiche une adresse et un code, tu les saisis dans le navigateur de ton ordinateur. Le code est personnel et expire après 15 minutes : relance. codex login --device-auth fonctionne pareil."
+ },
+ {
+  "id": "j4-g-niveaux",
+  "titre": "Trois niveaux à comprendre",
+  "note": "Trois niveaux : la consigne exprime une intention, les permissions de l’outil l’encadrent, le compte Linux fixe la vraie limite. Si Docker refuse une commande, note l’état : ne donne pas plus de droits pour passer."
+ },
+ {
+  "id": "j4-claude-md",
+  "titre": "Ton cadre de travail en huit lignes",
+  "note": "Huit lignes suffisent : rôle, méthode, limites. Lis, explique, propose, puis agis après accord, une cible à la fois. Copie le même texte dans AGENTS.md, relance depuis ce dossier et demande quelles instructions ont été lues."
+ },
+ {
+  "id": "j4-inventaire",
+  "titre": "Un inventaire daté, avec ses limites",
+  "note": "Trois lectures pour un inventaire : os-release pour la distribution, df -h pour le disque, free -h pour la mémoire disponible. Une mesure, c’est une date, une cible et une source : « tout est sain » sans trace ne conclut rien."
+ },
+ {
+  "id": "j4-g-boucle-admin",
+  "titre": "L’IA propose, tu décides et contrôles",
+  "note": "L’IA propose, tu décides : observer, expliquer, décider, appliquer, contrôler. En cas de refus ou de doute, fais préciser avant d’appliquer. Approuver une opération n’autorise pas les changements suivants."
+ },
+ {
+  "id": "j4-ch4",
+  "titre": "Données, exploitation, reprise",
+  "note": "Chapitre 4 : données, exploitation, reprise. Où vit une information, ce qui survit à un redémarrage ou une recréation, comment ouvrir la preuve toi-même, et comment relancer avec un contrôle avant et après."
+ },
+ {
+  "id": "j4-memoires",
+  "titre": "« Il se souvient » : mais où ?",
+  "note": "« Il se souvient », mais où ? Dans la conversation, la mémoire d’Hermes, un fichier lu ou un service connecté. Un fichier de ton ordinateur n’est pas sur le VPS, et un fichier du VPS n’est pas forcément visible dans Hermes."
+ },
+ {
+  "id": "j4-g-montages",
+  "titre": "Lis un montage de la source à la cible",
+  "note": "Lis chaque montage de la source sur le VPS à la cible dans le conteneur, bind mount ou volume Docker, et note lecture ou écriture. Ton coffre Obsidian n’arrive pas seul sur le VPS : copie ou synchronisation explicites."
+ },
+ {
+  "id": "j4-persistance",
+  "titre": "Ce qui reste après chaque opération",
+  "note": "Un volume ou un montage survit au redémarrage et à la recréation, pas à la perte du VPS sans sauvegarde extérieure. La couche du conteneur se perd à la recréation. Un fichier retrouvé après redémarrage ne prouve que ce cas."
+ },
+ {
+  "id": "j4-lire-fichier",
+  "titre": "Ouvre la preuve toi-même",
+  "note": "Ouvre la preuve toi-même dans le Terminal du conteneur : pwd, id, cd vers le vrai dossier, ls -la, puis head sur le fichier. Compare ces lignes avec ce qu’Hermes annonce : son « c’est fait » n’est pas une preuve."
+ },
+ {
+  "id": "j4-lire-fichier-comparer",
+  "titre": "Compare la réponse et le fichier",
+  "note": "D’un côté, ce qu’Hermes dit avoir écrit ; de l’autre, ce que le terminal montre : le fichier existe, ses lignes sont lues par toi. Mêmes lignes des deux côtés, mais la preuve vient du terminal."
+ },
+ {
+  "id": "j4-g-actions",
+  "titre": "Choisis l’action par son effet",
+  "note": "Choisis l’action du panneau par son effet : journaux, arrêter, redémarrer, mettre à jour, supprimer. Redémarrer ne tire pas de nouvelle image ; mettre à jour exige de lire la cible ; avant de supprimer, vérifie les données."
+ },
+ {
+  "id": "j4-restart",
+  "titre": "Une reprise guidée, preuve avant et après",
+  "note": "Protocole de reprise : note l’état et un fichier témoin, puis Projets, menu ⋮, Redémarrer, et contrôle état, accès, réponse et témoin. Redémarrer relance l’existant, sans appliquer un YAML modifié."
+ },
+ {
+  "id": "j4-g-diagnostic",
+  "titre": "Corrige la première couche sans preuve",
+  "note": "Remonte les couches dans l’ordre (VPS, conteneurs, Hermes, modèle, outil) et corrige la première sans preuve. Demande une correction avec le message exact, le contexte et l’observation, puis revérifie depuis cette couche."
+ },
+ {
+  "id": "j4-g-fiche",
+  "titre": "Huit zones pour reprendre seul",
+  "note": "Ta fiche tient en huit zones, de l’hébergement à l’exploitation, pour reprendre seul. En tête, ton besoin et le choix Hermes Agent du catalogue Hostinger. Des valeurs observées, jamais un secret."
+ },
+ {
+  "id": "j4-g-suite",
+  "titre": "La mise en service ouvre la suite",
+  "note": "Ce module 4 met en service : un environnement compris, une action vérifiée. Le module 5 approfondit Hermes sur tes besoins réels, le module 6 sécurise le VPS et les agents, configuration de Traefik comprise."
+ },
+ {
+  "id": "j4-ch5",
+  "titre": "Le terminal sur le VPS",
+  "note": "Chapitre 5 : le terminal sur le VPS. Un compte ordinaire et son dossier, des instructions écrites avec nano, quelques lectures sans toucher aux services. À lire avant la séance 2 : c’est la préparation."
+ },
+ {
+  "id": "j4-avant-seance2",
+  "titre": "Prêt avant la séance 2",
+  "note": "Avant la séance 2 : un compte pilotage ordinaire, sans sudo ni groupe docker ; la Console web de la vue du VPS ; un seul assistant et son compte prêt ; un navigateur sur ton ordinateur pour valider le code."
+ },
+ {
+  "id": "j4-espace-perso",
+  "titre": "Ton espace : un compte, un dossier",
+  "note": "Passe sur le compte pilotage, crée le dossier pilotage-vps et entre dedans. Attendu : whoami répond pilotage. S’il répond root, ne lance pas l’assistant."
+ },
+ {
+  "id": "j4-nano",
+  "titre": "Écris tes instructions avec nano",
+  "note": "Dans le shell, pas dans la conversation : nano CLAUDE.md, colle ton texte, Ctrl+O puis Entrée pour enregistrer, Ctrl+X pour quitter, cat pour relire. Relance l’assistant et demande quelles instructions il a prises en compte."
+ }
+]

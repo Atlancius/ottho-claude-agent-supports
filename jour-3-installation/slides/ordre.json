@@ -1,0 +1,277 @@
+[
+ {
+  "id": "j3-cover",
+  "titre": "Tes premiers agents de bureau",
+  "note": "Dans ce module, tu crées tes premiers agents de bureau avec ChatGPT, Claude, Obsidian et le terminal. Première séance : construire ta méthode. Deuxième : la relier à tes outils et à tes connaissances, preuves à l’appui."
+ },
+ {
+  "id": "j3-ch1",
+  "titre": "Comprendre ce que tu configures",
+  "note": "Premier chapitre : comprendre ce que tu configures. Quatre briques : le résultat attendu, l’environnement, la méthode en skill, puis les outils. Fil rouge : la Boulangerie Durand, ses devis, ses commandes spéciales et ses réunions d’équipe."
+ },
+ {
+  "id": "j3-paliers",
+  "titre": "Six paliers, chacun répond à une question",
+  "note": "Six paliers, du résultat à la supervision, chacun répond à une question : séance 1, paliers 1 à 4 ; séance 2, la suite. Demande à chacun de finir la phrase « Le travail sera terminé lorsque je pourrai vérifier… »."
+ },
+ {
+  "id": "j3-roles",
+  "titre": "Modèle, application, agent : trois rôles",
+  "note": "Le modèle produit une réponse, l’application prépare le contexte et les outils, l’agent enchaîne décisions et actions vers un objectif. Dis-leur qu’un agent qui demande leur accord avant d’écrire reste un agent : l’autonomie se règle."
+ },
+ {
+  "id": "j3-g-boucle",
+  "titre": "Agir produit une nouvelle information",
+  "note": "Un agent tourne en boucle : objectif, action, outil, observation du retour. Tant que le retour ne répond pas aux critères, il choisit une autre action. C’est ce qui le distingue d’une simple réponse."
+ },
+ {
+  "id": "j3-g-modes",
+  "titre": "Choisis un mode selon le résultat",
+  "note": "Choisis le mode selon le résultat voulu : échanger pour clarifier, confier un résultat suivi, ou inspecter des fichiers avec Codex ou Code. Montre la bascule en haut à gauche, dans ChatGPT puis dans Claude."
+ },
+ {
+  "id": "j3-besoins",
+  "titre": "Trois besoins, trois mécanismes",
+  "note": "Trois besoins, trois mécanismes : l’Effort pour réfléchir plus, la recherche web pour du récent, Recherche pour enquêter largement. Insiste : raisonner plus fort n’actualise pas ce que sait le modèle, il faut chercher."
+ },
+ {
+  "id": "j3-g-entrees",
+  "titre": "Ce qui entre, se transforme et sort",
+  "note": "Commence par la sortie : contenu, format, critères. Elle te dit quelles entrées retrouver et quelle méthode suivre pour les relier. Fais repérer l’ordre 1, 2, 3 sur le schéma."
+ },
+ {
+  "id": "j3-tiroirs",
+  "titre": "Chaque information a son tiroir",
+  "note": "Cinq tiroirs : message, instructions, skill, connaissances, mémoire. Fais classer par la salle trois phrases de Mme Durand dans le bon tiroir. Une information rangée n’est pas encore dans le contexte : vérifie qu’elle a été lue."
+ },
+ {
+  "id": "j3-g-permissions",
+  "titre": "Sépare l’intention et la permission",
+  "note": "Chaque intention (consulter, créer, modifier, envoyer) demande sa permission et laisse un résultat à constater. Dis-leur qu’écrire « tu peux modifier » ne donne aucun droit : la permission se règle dans l’application."
+ },
+ {
+  "id": "j3-environnement",
+  "titre": "Lis ta zone de saisie avant d’écrire",
+  "note": "Avant d’écrire, lis ta zone de saisie. Fais repérer les sept repères numérotés, dans ChatGPT puis dans Claude. Avant d’envoyer, vérifie : produit, lieu, modèle et effort, contexte joint, autorisations."
+ },
+ {
+  "id": "j3-modele",
+  "titre": "Un modèle se choisit par critère",
+  "note": "Un modèle se choisit par critère : rapide, équilibré, exigeant, long et complexe. Montre l’Effort dans le sélecteur de Claude, de Faible à Max : plus haut, plus lent et plus consommateur. Ton sélecteur fait foi."
+ },
+ {
+  "id": "j3-espace",
+  "titre": "Prépare un projet, vérifie ses sources",
+  "note": "Un projet regroupe instructions et fichiers ; un chat lancé dedans en hérite. Montre Sources dans ChatGPT et l’onglet Contexte dans Claude. Test : fais citer une phrase d’une source, sans la donner."
+ },
+ {
+  "id": "j3-g-skillmd",
+  "titre": "Les deux parties d’un SKILL.md",
+  "note": "Un SKILL.md a deux parties : l’en-tête YAML entre les deux ---, avec name et description requis, puis ta méthode en Markdown. Le name, en minuscules, chiffres et tirets, reprend le nom du dossier."
+ },
+ {
+  "id": "j3-description",
+  "titre": "La description dit quand utiliser le skill",
+  "note": "La description dit quand utiliser le skill. « Assistant polyvalent » se déclenche au hasard ; la seconde donne un besoin, une entrée, une limite. Reconnaîtrait-elle ta demande parmi dix autres ?"
+ },
+ {
+  "id": "j3-regle",
+  "titre": "Une règle utile se vérifie",
+  "note": "Une règle utile se vérifie : longueur, structure, format, contrôle. Fais tourner les deux consignes sur les mêmes notes de réunion et compare les sorties."
+ },
+ {
+  "id": "j3-g-etats",
+  "titre": "Installé, disponible et utilisé",
+  "note": "Trois états à distinguer : installé, disponible, utilisé. Ne dis « mon skill marche » qu’avec la preuve de la troisième ligne : chargement visible et consignes appliquées."
+ },
+ {
+  "id": "j3-test-skill",
+  "titre": "Teste ton skill dans un fil neuf",
+  "note": "Teste dans un fil neuf, sans l’historique de ta méthode. Montre l’activité : « Skill chargé » prouve l’usage, puis vérifie que le résultat suit ta méthode. Appel direct : @nom dans ChatGPT, $nom dans Codex."
+ },
+ {
+  "id": "j3-g-palier",
+  "titre": "Ton palier 1 devient une compétence",
+  "note": "Point d’étape : coche chaque phrase seulement si tu peux montrer la preuve. Expliquer ton environnement, modifier une règle d’après un résultat observé, reprendre le travail dans une nouvelle conversation."
+ },
+ {
+  "id": "j3-g-decide",
+  "titre": "Chaque résultat décide de la suite",
+  "note": "Chaque résultat décide de la suite : entrées insuffisantes, l’agent demande ; résultat non conforme, il corrige une partie. À la limite de corrections, il rend le blocage et ce qu’il a produit jusque-là."
+ },
+ {
+  "id": "j3-dossier-skill",
+  "titre": "Un skill est un dossier, pas un fichier",
+  "note": "Un skill est un dossier : SKILL.md pour la méthode courte, references pour les règles longues, assets pour les modèles, scripts pour les traitements exacts. Un script rangé là n’est pas sûr pour autant : lis ses entrées et ce qu’il modifie."
+ },
+ {
+  "id": "j3-catalogues",
+  "titre": "Un plugin : installer, connecter, utiliser",
+  "note": "Un plugin s’installe, se connecte, puis s’utilise. Montre la page Plugins de ChatGPT et la page Plug-ins de Claude. Avant d’installer : quelles méthodes il ajoute, quels services il connecte, quelles actions il peut lancer."
+ },
+ {
+  "id": "j3-mcp",
+  "titre": "MCP branche l’agent sur un service",
+  "note": "MCP relie ton agent à un service, via un serveur fourni par l’éditeur. Connexion enregistrée, authentification terminée, outil appelé : trois états différents. Montre une vraie connexion et la trace d’appel, pas une réponse plausible."
+ },
+ {
+  "id": "j3-g-connecter",
+  "titre": "Connecte, autorise, puis observe",
+  "note": "L’application hôte gère la connexion, le serveur MCP expose outils, ressources et prompts, le service garde ses droits. Retiens : l’URL ou la commande dit où joindre le serveur, l’autorisation dit ce qu’il peut faire."
+ },
+ {
+  "id": "j3-plugin",
+  "titre": "Un plugin livre plusieurs briques",
+  "note": "Un plugin peut livrer quatre briques : skill, connecteur, sous-agent, hook. Préviens : installer n’authentifie pas forcément les services, et dans Claude, les sous-agents d’un plugin sont inactifs dans Chat."
+ },
+ {
+  "id": "j3-g-deleguer",
+  "titre": "Délègue une partie, intègre le retour",
+  "note": "L’agent principal délimite une sous-tâche, le sous-agent travaille dans son propre contexte et rend un retour structuré. Le principal reste responsable : c’est lui qui vérifie et intègre."
+ },
+ {
+  "id": "j3-g-lieu",
+  "titre": "Le lieu d’exécution fixe tes sources",
+  "note": "Le lieu d’exécution fixe les sources : local, cloud, ou VPS et conteneur. Une tâche dans le cloud ne voit pas ton bureau ; un VPS ne voit que ce qui y a été copié ou monté, on le verra au J4."
+ },
+ {
+  "id": "j3-scheduled",
+  "titre": "Où tourne ta tâche programmée ?",
+  "note": "Avant de programmer une tâche, demande-toi où elle tourne : dans le cloud, sur ton ordinateur allumé, ou dans ta session avec /loop. Montre l’onglet Planifiées et le menu Créer sur claude.ai."
+ },
+ {
+  "id": "j3-g-couche",
+  "titre": "Corrige la couche qui explique l’écart",
+  "note": "Face à un écart, cherche la couche qui l’explique : description, instructions, source, permissions ou exécution. Une seule correction à la fois, puis rejoue la même demande."
+ },
+ {
+  "id": "j3-ch2",
+  "titre": "ChatGPT Desktop, de la demande au skill",
+  "note": "Chapitre 2 : ChatGPT Desktop, de la demande au skill. Au programme : ChatGPT et Codex, abonnement ou clé API, @skill-creator, puis MCP, plugins et tâches programmées. Les menus bougent vite : ton écran fait foi."
+ },
+ {
+  "id": "j3-chatgpt-surfaces",
+  "titre": "ChatGPT ou Codex, selon le résultat",
+  "note": "ChatGPT pour échanger et produire, Codex pour travailler un projet dans un dossier, sous permissions. Montre le sélecteur en haut à gauche. Avant d’envoyer, repère produit, mode, lieu, contexte joint et outils."
+ },
+ {
+  "id": "j3-chatgpt-facture",
+  "titre": "Ton abonnement n’est pas une clé API",
+  "note": "Ton abonnement et une clé API sont deux factures distinctes : la clé se paie à l’usage, à part. Montre le curseur de puissance à 6 crans : commence bas, monte si le résultat le demande."
+ },
+ {
+  "id": "j3-workflow-etapes",
+  "titre": "Chaque étape dit quand passer à la suite",
+  "note": "Quatre étapes, chacune avec sa condition de passage : préparer, produire, contrôler, restituer. Précise qu’une liste numérotée ne rend pas l’exécution déterministe : pour un ordre strict, un script ou une automatisation."
+ },
+ {
+  "id": "j3-chatgpt-mcp",
+  "titre": "Ajouter un serveur MCP dans ChatGPT",
+  "note": "Montre le chemin : Plugins, Ajouter, Ajouter un serveur MCP personnalisé, puis nom, URL et authentification. Lis l’avertissement avec eux : connecte seulement un serveur dont tu connais l’éditeur. Dans Codex, /mcp pour inspecter."
+ },
+ {
+  "id": "j3-tache-programmee",
+  "titre": "Le déclencheur dit quand, le skill dit quoi",
+  "note": "Le déclencheur dit quand, le skill dit quoi : chaque lundi à 8 h, résumer les mails non lus du libellé Commandes. Teste d’abord à la main, retrouve la tâche dans Plus › Planifié, relis son premier résultat."
+ },
+ {
+  "id": "j3-ch3",
+  "titre": "Claude : onglets Claude et Code",
+  "note": "Chapitre 3 : Claude, avec ses onglets Claude et Code. Tu vas importer ton skill zippé, ajouter un connecteur par son URL MCP et travailler un dossier dans Code. Préviens : plusieurs menus ont bougé."
+ },
+ {
+  "id": "j3-claude-surfaces",
+  "titre": "Deux onglets, puis un mode d’autorisation",
+  "note": "Deux onglets : Claude pour dialoguer ou déléguer, Code pour un dossier. Montre le mode d’autorisation, Manuel ou Auto, et le bandeau « J’en prends acte ». Une session cloud continue ordinateur fermé ; un fichier local exige Claude Desktop ouvert."
+ },
+ {
+  "id": "j3-g-projet-cowork",
+  "titre": "Un projet : nom, consignes, fichiers",
+  "note": "Un projet Claude : un nom, une consigne, un contexte de fichiers ou de dossiers. Le Coordinateur, en Beta, est actif par défaut. Montre un fil qui lit le fichier du projet."
+ },
+ {
+  "id": "j3-claude-skill",
+  "titre": "Importer ton skill dans Claude",
+  "note": "Montre le chemin : Capacités, Create and edit files actif, puis Plug-ins, Ajouter, Importer un plug-in. Dépose le ZIP et teste dans un fil neuf. Si la barre affiche encore Customize, l’ancien chemin passe par Skills."
+ },
+ {
+  "id": "j3-claude-workflow",
+  "titre": "Borne les corrections de l’agent",
+  "note": "Borne les corrections : un critère observable, un nombre maximal de corrections, et ce qu’il faut rendre si ça bloque. Compare « jusqu’à ce qu’il soit parfait » avec « corrige au plus 2 fois »."
+ },
+ {
+  "id": "j3-claude-code",
+  "titre": "Code travaille dans le dossier choisi",
+  "note": "Dans l’onglet Code, ouvre un dossier depuis le sélecteur, puis relis chaque changement dans le volet Modifications. Précise que sur claude.ai, Code ne propose que le cloud : le dossier local passe par Claude Desktop."
+ },
+ {
+  "id": "j3-ch4",
+  "titre": "Obsidian : un coffre que tes agents lisent",
+  "note": "Chapitre 4 : Obsidian, un coffre que tes agents lisent. Tes notes restent des fichiers Markdown chez toi, avec une structure, des propriétés qui gardent la preuve et un accès à régler."
+ },
+ {
+  "id": "j3-obsidian-coffre-agents",
+  "titre": "Ton coffre reste à toi, l’agent le lit",
+  "note": "Ton coffre est un dossier de fichiers .md sur ton disque : Claude, ChatGPT ou Hermes le lisent chacun par son accès. Changer d’agent ne fait rien perdre. Écrire « tu as accès à mon Obsidian » ne donne aucun droit."
+ },
+ {
+  "id": "j3-obsidian-markdown",
+  "titre": "Quelques signes donnent la structure",
+  "note": "Quelques signes suffisent : # pour un titre, ## pour un sous-titre, 1. pour une étape, - [ ] pour une case, ** pour le gras. Ouvre la même note dans Obsidian pour montrer le rendu en direct."
+ },
+ {
+  "id": "j3-g-relier",
+  "titre": "Relie, décris, retrouve une note",
+  "note": "Quatre mécanismes : lien interne pour relier, propriété pour décrire, tag pour regrouper, recherche pour retrouver. Une note reliée et décrite se retrouve, par toi comme par l’agent."
+ },
+ {
+  "id": "j3-obsidian-proprietes",
+  "titre": "Les propriétés gardent la preuve",
+  "note": "Les propriétés en tête de note gardent la preuve : type, statut, date de vérification, source, tags. Explique observe et a-verifier, et rappelle que verifie_le est la date du test, pas celle du document."
+ },
+ {
+  "id": "j3-g-retrouver",
+  "titre": "Une note doit être retrouvée puis lue",
+  "note": "Du coffre à la réponse, la note doit être retrouvée puis lue : accès autorisé, passages consultés, références. Une note stockée n’est pas encore une note lue : vérifie la source et sa date."
+ },
+ {
+  "id": "j3-g-acces",
+  "titre": "Comment tes notes rejoignent l’agent",
+  "note": "Quatre accès : dossier autorisé, pièce jointe, copier-coller, serveur MCP. Pour chacun, demande-toi ce que l’agent reçoit et que faire après une modification : relire, renvoyer la copie à jour ou vérifier le serveur."
+ },
+ {
+  "id": "j3-g-fraicheur",
+  "titre": "Vérifie la lecture, puis la fraîcheur",
+  "note": "Exercice en quatre gestes : demande une information précise d’une note, ouvre le fichier cité et compare, modifie la note puis redemande. Si la réponse ne change pas, l’agent lit une copie ancienne."
+ },
+ {
+  "id": "j3-obsidian-entretien",
+  "titre": "Cinq questions avant de valider une note",
+  "note": "Avant de valider une note, cinq questions : question, source, date, contexte, incertitude. Synchroniser propage les changements, sauvegarder permet de revenir en arrière : un coffre qui compte a besoin des deux."
+ },
+ {
+  "id": "j3-ch5",
+  "titre": "Le terminal, en complément",
+  "note": "Chapitre 5 : le terminal, en complément. Shell ou agent, installation, fichiers d’instructions durables et MCP en ligne de commande. Ce n’est pas un prérequis des séances : il prépare le J4 sur le VPS."
+ },
+ {
+  "id": "j3-terminal-shell",
+  "titre": "Avant claude, le shell ; après, l’agent",
+  "note": "Trois temps : une commande du shell comme cd, puis claude pour lancer l’agent, puis /mcp, une commande de l’agent. Montre-les dans un vrai terminal. Ne recopie pas le $ ni l’invite des docs."
+ },
+ {
+  "id": "j3-terminal-install",
+  "titre": "Installe Claude Code, puis vérifie",
+  "note": "Installe Claude Code avec l’installateur officiel, puis vérifie avec claude --version. « Commande introuvable » : ouvre une nouvelle fenêtre. Source inconnue : télécharge, lis, puis exécute, plutôt qu’un curl | sh."
+ },
+ {
+  "id": "j3-terminal-instructions",
+  "titre": "Un fichier d’instructions par outil",
+  "note": "Un fichier d’instructions par outil : CLAUDE.md pour Claude Code, que /init prépare, AGENTS.md pour Codex. Parcours l’exemple de la boulangerie. Limite : ces fichiers guident, ils ne donnent aucun droit."
+ },
+ {
+  "id": "j3-terminal-mcp",
+  "titre": "Ajoute un serveur MCP depuis le terminal",
+  "note": "Ajoute un serveur MCP avec claude mcp add ou codex mcp add, puis vérifie avec mcp list. Enregistrer n’est pas utiliser : termine l’authentification OAuth, puis lis la liste des outils."
+ }
+]
