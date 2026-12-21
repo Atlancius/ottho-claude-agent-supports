@@ -160,6 +160,11 @@
   "note": "Ton abonnement et une clé API sont deux factures distinctes : la clé se paie à l’usage, à part. Montre le curseur de puissance à 6 crans : commence bas, monte si le résultat le demande."
  },
  {
+  "id": "j3-skill-creator",
+  "titre": "@skill-creator écrit ton skill avec toi",
+  "note": "Envoie la demande devant la salle, avec @skill-creator. Laisse-le poser ses questions : rôle du skill, conditions d’usage, besoin d’un script. Puis fais vérifier la description et l’essai dans un fil neuf."
+ },
+ {
   "id": "j3-workflow-etapes",
   "titre": "Chaque étape dit quand passer à la suite",
   "note": "Quatre étapes, chacune avec sa condition de passage : préparer, produire, contrôler, restituer. Précise qu’une liste numérotée ne rend pas l’exécution déterministe : pour un ordre strict, un script ou une automatisation."
@@ -195,9 +200,19 @@
   "note": "Montre le chemin : Capacités, Create and edit files actif, puis Plug-ins, Ajouter, Importer un plug-in. Dépose le ZIP et teste dans un fil neuf. Si la barre affiche encore Customize, l’ancien chemin passe par Skills."
  },
  {
+  "id": "j3-g-menu-skill",
+  "titre": "Teste, remplace ou retire un skill",
+  "note": "Cinq gestes sur un skill installé, chacun avec son contrôle. Insiste : l’interrupteur met en pause, Delete retire. Avant de remplacer ou de supprimer, garde ton dossier source."
+ },
+ {
   "id": "j3-claude-workflow",
   "titre": "Borne les corrections de l’agent",
   "note": "Borne les corrections : un critère observable, un nombre maximal de corrections, et ce qu’il faut rendre si ça bloque. Compare « jusqu’à ce qu’il soit parfait » avec « corrige au plus 2 fois »."
+ },
+ {
+  "id": "j3-claude-connecteur",
+  "titre": "Ajouter un connecteur personnalisé",
+  "note": "Quatre étapes, de Plug-ins à l’activation dans le fil. Le piège : coller l’adresse du site au lieu de l’URL du serveur MCP. Termine par une lecture et ouvre sa trace."
  },
  {
   "id": "j3-claude-code",
@@ -215,6 +230,11 @@
   "note": "Ton coffre est un dossier de fichiers .md sur ton disque : Claude, ChatGPT ou Hermes le lisent chacun par son accès. Changer d’agent ne fait rien perdre. Écrire « tu as accès à mon Obsidian » ne donne aucun droit."
  },
  {
+  "id": "j3-obsidian-coffre",
+  "titre": "Le coffre est un dossier de ton disque",
+  "note": "Ouvre un dossier comme coffre, puis montre le même dossier dans l’Explorateur. Demande à la salle de retrouver la même note des deux côtés. Le dossier .obsidian garde les réglages : on n’y touche pas."
+ },
+ {
   "id": "j3-obsidian-markdown",
   "titre": "Quelques signes donnent la structure",
   "note": "Quelques signes suffisent : # pour un titre, ## pour un sous-titre, 1. pour une étape, - [ ] pour une case, ** pour le gras. Ouvre la même note dans Obsidian pour montrer le rendu en direct."
@@ -228,6 +248,11 @@
   "id": "j3-obsidian-proprietes",
   "titre": "Les propriétés gardent la preuve",
   "note": "Les propriétés en tête de note gardent la preuve : type, statut, date de vérification, source, tags. Explique observe et a-verifier, et rappelle que verifie_le est la date du test, pas celle du document."
+ },
+ {
+  "id": "j3-obsidian-lien",
+  "titre": "Un lien peut viser une section précise",
+  "note": "Tape deux crochets : Obsidian propose les notes. Ajoute # après le titre : il propose les titres de la note. Rappelle qu’un lien ne garantit pas que l’agent ouvrira la cible."
  },
  {
   "id": "j3-g-retrouver",
