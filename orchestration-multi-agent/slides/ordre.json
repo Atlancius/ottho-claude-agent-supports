@@ -347,12 +347,12 @@
  {
   "id": "freins",
   "titre": "Freins à poser avant le premier réveil",
-  "note": "Le dernier écran de l’assistant réveille l’agent : pose ces quatre freins avant. Coupe Skip permissions côté Claude et Bypass sandbox côté Codex, activés d’office ; pose un plafond bas par organisation, par agent et chez le fournisseur ; active l’approbation des embauches, éteinte par défaut, fais approuver la stratégie du CEO et limite à un run à la fois. Enfin, depuis v2026.1202.0, une instance authentifiée à URL publique sert /mcp/paperclip sans interrupteur : bloque au proxy tout /mcp et les deux /.well-known/oauth-*."
+  "note": "En 2026.831.0, le dernier clic de l’assistant réveillait l’agent aussitôt ; nous ne l’avons pas constaté en v2026.1214.0, mais attends-toi à un premier run facturé : pose ces quatre freins avant. Coupe Skip permissions côté Claude et Bypass sandbox côté Codex, activés d’office ; pose un plafond bas par organisation, par agent et chez le fournisseur ; active l’approbation des embauches, éteinte par défaut, fais approuver la stratégie du CEO et limite à un run à la fois. Enfin, depuis v2026.1202.0, une instance authentifiée à URL publique sert /mcp/paperclip sans interrupteur : bloque au proxy tout /mcp et les deux /.well-known/oauth-*."
  },
  {
   "id": "assistant-ecrans",
   "titre": "L’assistant de création, écran par écran",
-  "note": "Voici trois écrans réels de l’assistant de création : le nom, qui crée l’organisation dès ce premier écran ; le premier agent, un CEO proposé d’office ; le moteur, Claude ou OpenAI, par clé API ou par abonnement. Le quatrième écran, Review, n’a pas de capture : il demande un compte Claude ou OpenAI connecté ; selon les notes de version, l’assistant finit ensuite dans un chat avec ton premier agent. Attention, ce dernier clic réveille l’agent tout de suite, sans objectif ni budget : pose les freins d’abord."
+  "note": "Voici trois écrans réels de l’assistant de création : le nom, qui crée l’organisation dès ce premier écran ; le premier agent, un CEO proposé d’office ; le moteur, Claude ou OpenAI, par clé API ou par abonnement. Le quatrième écran, Review, n’a pas de capture : il demande un compte Claude ou OpenAI connecté ; selon les notes de version, l’assistant finit ensuite dans un chat avec ton premier agent. En 2026.831.0, le dernier clic réveillait l’agent aussitôt, sans objectif ni budget ; nous ne l’avons pas constaté en v2026.1214.0, mais attends-toi à un premier run facturé : pose les freins d’abord."
  },
  {
   "id": "laisse-ouvert",
