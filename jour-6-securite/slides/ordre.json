@@ -295,6 +295,11 @@
   "note": "La revue en vrai : /skills pending montre l’écriture en attente, /skills diff affiche le texte exact, puis tu approuves ou tu rejettes. Rien n’est écrit avant ton accord. La mémoire suit le même chemin avec /memory pending."
  },
  {
+  "id": "g9-plafond",
+  "titre": "Un plafond qui bloque, pas une alerte",
+  "note": "Ouvre la console du fournisseur qui facture la clé de l’agent. Chez OpenAI, c’est Enforce a hard limit qui bloque : sans lui, le montant saisi ne coupe rien. Côté Claude, la Monthly spend limit bloque et les Email notifications préviennent. Chez OpenRouter, donne une limite de crédit à chaque clé : une clé sans limite peut dépenser tout le solde, et la Low balance alert ne fait que prévenir. Le blocage peut arriver avec un léger retard. Pense aussi au fournisseur de secours et aux outils payants, qui facturent ailleurs."
+ },
+ {
   "id": "compteurs",
   "titre": "Ne pas mélanger les compteurs",
   "note": "Ne mélange pas les compteurs : tours, secondes, appels, dépense. Compte aussi les modèles auxiliaires, les sous-agents, les nouvelles tentatives et les outils payants."
