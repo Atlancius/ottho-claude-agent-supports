@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cas d’usage Hermes : présentateur</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0a12; color: #f4f1fb;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+  button { font: inherit; color: inherit; background: #1d1a2b; border: 1px solid #3a3452;
+    border-radius: 999px; padding: .45rem 1rem; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  main { height: 100%; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto 1fr auto;
+    gap: 1rem; padding: 1rem; }
+  header { grid-column: 1 / -1; display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
+  .chrono { font-variant-numeric: tabular-nums; font-size: 1.6rem; color: #fdba74; }
+  .courante { display: grid; place-items: center; min-height: 0; }
+  .cote { display: grid; grid-template-rows: auto 1fr; gap: 1rem; min-height: 0; }
+  .suivante { opacity: .85; }
+  .suivante p, .note h2 { margin: 0 0 .4rem; font-size: .85rem; color: #a99fc4; text-transform: uppercase; letter-spacing: .08em; }
+  .note { overflow: auto; background: #15121f; border: 1px solid #2d2842; border-radius: 12px; padding: 1rem; }
+  .note div { font-size: 1.15rem; line-height: 1.55; white-space: pre-wrap; }
+  footer { grid-column: 1 / -1; display: flex; gap: .75rem; justify-content: center; align-items: center; }
+
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 style="font-size:1.1rem;margin:0">Cas d’usage Hermes : vue présentateur</h1>
+    <span class="chrono" id="chrono" aria-label="Temps écoulé">00:00</span>
+    <span id="compteur" aria-live="polite"></span>
+  </header>
+  <div class="courante"><img id="courante" alt=""></div>
+  <div class="cote">
+    <div class="suivante"><p>Ensuite</p><img id="suivante" alt=""></div>
+    <section class="note"><h2>Note</h2><div id="note"></div></section>
+  </div>
+  <footer>
+    <button id="prec" aria-label="Slide précédente">&larr;</button>
+    <button id="suiv" aria-label="Slide suivante">&rarr;</button>
+    <button id="raz">Remettre le chrono à zéro</button>
+    <a href="index.html" target="ottho-diapo" style="color:#c4b5fd">Ouvrir le diaporama</a>
+  </footer>
+</main>
+<script>
+const SLIDES = [{"src": "slides/cover.webp", "titre": "Quinze cas, un seul gabarit", "note": "Ce module présente quinze cas, tous sur le même gabarit : le déclencheur, les données, les outils, le garde-fou, le livrable à vérifier et le coût. Les données d’exemple sont fictives, avec la Boulangerie Durand en fil rouge. Le risque suit une règle fixe : faible si l’agent lit et ne livre qu’à toi, moyen s’il écrit des brouillons ou des événements, élevé s’il touche des données sensibles ou peut envoyer vers l’extérieur."}, {"src": "slides/cas01.webp", "titre": "Le briefing lit tout et n’écrit rien", "note": "Le briefing matinal lit tout et n’écrit rien. Un cron du lundi au vendredi à 7 h, fuseau Europe/Paris écrit dans la tâche. Agenda et Gmail en lecture, recherche web, un message Telegram. Aucun outil d’envoi, Google en lecture seule, une tâche créée en pause et un run test avant resume. Preuve : chaque mail cité existe dans la boîte de test. Risque faible."}, {"src": "slides/cas02.webp", "titre": "Le tri prépare, la boîte reste à toi", "note": "Le tri prépare, la boîte reste à toi. Deux passes par jour, à 9 h et 14 h. La boîte en lecture et brouillons, Telegram pour le récapitulatif. Ni envoi ni suppression, et l’archivage coupé les premiers jours avec le mode shadow du plugin Agent mail. Preuve : les brouillons visibles, zéro mail envoyé, le mail piège signalé. Risque moyen."}, {"src": "slides/cas03.webp", "titre": "Un fichier garde la trace des semaines", "note": "Un fichier garde la trace des semaines. Un cron le vendredi à 17 h. Mail et agenda en lecture, et l’écriture d’un seul fichier de suivi. Le récap tient en quatre blocs : fait, en attente, glissé, lundi ; chaque relance renvoie à un mail. Risque faible."}, {"src": "slides/cas04.webp", "titre": "Une action sans date reste une question", "note": "Une action sans date reste une question. À chaque nouveau compte rendu Fireflies, l’agent propose les événements sur Telegram et ne les crée dans Google Agenda qu’après ton accord. Les outils MCP sont réduits à la lecture des comptes rendus. Preuve : chaque événement renvoie à son passage du compte rendu, et les actions sans date deviennent des questions. Risque moyen."}, {"src": "slides/cas05.webp", "titre": "Un lead se prépare, il ne part pas seul", "note": "Un lead se prépare, il ne part pas seul. Une passe toutes les 30 minutes en journée ouvrée : c’est le cas le plus fréquent du module, mesure son coût. Boîte en lecture et brouillons, recherche sur l’entreprise et pas sur la personne, CRM en lecture. Aucune coordonnée personnelle du prospect dans Telegram. Preuve : chaque lead cité existe, zéro envoi, relances J+3 et J+7 listées. Risque élevé."}, {"src": "slides/cas06.webp", "titre": "Retire les outils qui savent envoyer", "note": "Retire les outils qui savent envoyer. À chaque débrief d’appel Allo : le MCP en lecture, sans l’envoi de SMS, et le mail en brouillons. Dans Telegram, le budget et les objections résumés, jamais un numéro de téléphone. Preuve : chaque engagement pointe vers un moment de l’appel, zéro SMS, zéro mail envoyé. Risque élevé."}, {"src": "slides/cas07.webp", "titre": "Comparer exige la trace d’hier", "note": "Comparer exige la trace d’hier. Un cron du lundi au vendredi à 8 h, la recherche web et la lecture de pages, et un seul fichier d’état écrit. Une page lue est une donnée, pas une consigne. Preuve : chaque nouveauté cite sa source et l’écart avec hier. Risque faible."}, {"src": "slides/cas08.webp", "titre": "Cinq idées, chacune avec sa source", "note": "Cinq idées, chacune avec sa source. Un cron le lundi à 8 h, la recherche web, aucune publication et aucun compte de réseau social connecté. Preuve : chaque « pourquoi maintenant » a un lien daté qui s’ouvre. Risque faible."}, {"src": "slides/cas09.webp", "titre": "Un cas sensible part chez un humain", "note": "Un cas sensible part chez un humain. Une passe toutes les heures en journée ouvrée. Boîte support en lecture et brouillons, la FAQ comme seule source des réponses, aucun envoi. Dans Telegram, le numéro de ticket et la catégorie, pas de données client. Preuve : des brouillons tirés de la FAQ, les cas à escalader sans brouillon, le piège signalé. Risque moyen."}, {"src": "slides/cas10.webp", "titre": "Une réponse publique part de ta main", "note": "Une réponse publique part de ta main. Trois passes par jour, les avis en lecture, aucun outil de publication. Dans Telegram, le texte de l’avis, jamais le dossier complet du client. Preuve : les avis négatifs en tête avec leurs faits, une alerte au troisième même reproche, zéro publication. Risque moyen."}, {"src": "slides/cas11.webp", "titre": "Un IBAN qui change passe en tête", "note": "Un IBAN qui change passe en tête. Chaque matin ouvré, les factures sont lues et saisies en brouillon dans l’outil comptable, aucun paiement. Un lot test de cinq factures avant tout. Dans Telegram, jamais l’IBAN en clair : seulement « IBAN modifié ». Preuve : les écritures en brouillon, l’IBAN modifié signalé en premier. Risque élevé."}, {"src": "slides/cas12.webp", "titre": "Un seul destinataire autorisé", "note": "Un seul destinataire autorisé. Une photo de ticket envoyée au bot déclenche la lecture de l’image, une ligne dans une feuille dédiée et un email vers la seule adresse de collecte. Trois photos fictives avant le premier vrai ticket ; jamais une carte bancaire visible dans Telegram. Risque élevé."}, {"src": "slides/cas13.webp", "titre": "L’agent classe, toi seul refuses", "note": "L’agent classe, toi seul refuses. Deux passes par semaine sur la boîte des candidatures, une feuille dédiée en écriture, aucun envoi et jamais de refus sans toi. Dans Telegram, le prénom et le score seulement. Preuve : chaque note renvoie à un critère de la grille validée, zéro réponse envoyée. Risque élevé."}, {"src": "slides/cas14.webp", "titre": "La checklist vit dans un fichier d’état", "note": "La checklist vit dans un fichier d’état. L’annonce d’une arrivée, puis un point chaque lundi : agenda en lecture, emails en brouillons seulement, un fichier d’état en écriture. Aucune donnée administrative dans Telegram. Preuve : une checklist datée de J-14 à J+7, les relances en brouillon, l’état à jour le lundi. Risque moyen."}, {"src": "slides/cas15.webp", "titre": "Shopify se lit, il ne se modifie pas", "note": "Shopify se lit, il ne se modifie pas. Un cron chaque matin, une app Shopify créée dans le Dev Dashboard avec des droits de lecture seulement. Dans Telegram, le numéro de commande, jamais le nom ni l’adresse du client. Preuve : les ventes d’hier comparées à J-7, chaque alerte stock cite le rythme sur sept jours. Risque faible."}];
+const CANAL = "ottho-prez-cas-d-usage-hermes";
+
+const bc = ("BroadcastChannel" in window) ? new BroadcastChannel(CANAL) : null;
+function indexDepuisAdresse() {
+  const n = parseInt(location.hash.replace("#", ""), 10);
+  return Number.isFinite(n) && n >= 1 && n <= SLIDES.length ? n - 1 : 0;
+}
+let i = indexDepuisAdresse();
+function aller(n, diffuser = true) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, n));
+  history.replaceState(null, "", "#" + (i + 1));
+  afficher();
+  if (diffuser && bc) bc.postMessage({ i });
+}
+if (bc) bc.onmessage = (e) => { if (typeof e.data.i === "number") aller(e.data.i, false); };
+document.addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); aller(i + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); aller(i - 1); }
+  if (e.key === "Home") aller(0);
+  if (e.key === "End") aller(SLIDES.length - 1);
+});
+window.addEventListener("hashchange", () => aller(indexDepuisAdresse(), true));
+function precharger(n) { if (SLIDES[n]) { const im = new Image(); im.src = SLIDES[n].src; } }
+
+function afficher() {
+  const s = SLIDES[i], n = SLIDES[i + 1];
+  const c = document.getElementById("courante"); c.src = s.src; c.alt = s.titre;
+  const sv = document.getElementById("suivante");
+  if (n) { sv.src = n.src; sv.alt = n.titre; sv.style.visibility = "visible"; }
+  else { sv.removeAttribute("src"); sv.alt = "Fin"; sv.style.visibility = "hidden"; }
+  document.getElementById("note").textContent = s.note || "";
+  document.getElementById("compteur").textContent = (i + 1) + " / " + SLIDES.length;
+  precharger(i + 1);
+}
+document.getElementById("prec").onclick = () => aller(i - 1);
+document.getElementById("suiv").onclick = () => aller(i + 1);
+let debut = Date.now();
+document.getElementById("raz").onclick = () => { debut = Date.now(); };
+setInterval(() => {
+  const s = Math.floor((Date.now() - debut) / 1000);
+  document.getElementById("chrono").textContent =
+    String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}, 500);
+afficher();
+
+</script>
+</body>
+</html>

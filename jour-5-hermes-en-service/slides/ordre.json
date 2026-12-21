@@ -1,0 +1,367 @@
+[
+ {
+  "id": "cover",
+  "titre": "Hermes Agent en service",
+  "note": "Bienvenue dans le module 5. On part de ton Hermes déjà en service sur le VPS : on le relie à Desktop, on lui donne un cadre, des méthodes et des accès, puis on apprend à déléguer, planifier et évaluer. À chaque étape, tu repars avec une preuve."
+ },
+ {
+  "id": "commandes",
+  "titre": "Ancien geste, geste actuel",
+  "note": "Si tu as suivi une version précédente du cours, voici les gestes qui ont changé avec Hermes 1.0. À gauche l’ancien geste, à droite celui à utiliser : Settings › Machines remplace Gateways, la Webapp sur le port 9120 remplace le dashboard du port 9119, hermes mcp add remplace le catalogue, /loop remplace /heartbeat. Garde ce tableau sous la main."
+ },
+ {
+  "id": "g03-action",
+  "titre": "Lire une action agentique",
+  "note": "Une action agentique se lit en quatre temps. Ta mission fixe le but et les limites, Hermes et le modèle décident, l’outil autorisé exécute et rend un résultat, et toi tu lis la preuve. Ta demande décrit le but, Hermes construit les appels et lit les retours, c’est toi qui vérifies."
+ },
+ {
+  "id": "g04-etats",
+  "titre": "Conserver un état d’avancement honnête",
+  "note": "Pour chaque zone de ta fiche, note l’un de ces quatre états : préparé, observé, exécuté, vérifié. Ne note jamais plus haut que ta preuve. Avoir suivi la démonstration ne veut pas dire l’avoir faite, et l’avoir faite ne veut pas dire l’avoir vérifiée."
+ },
+ {
+  "id": "ch1",
+  "titre": "Piloter Hermes et le relier à Desktop",
+  "note": "Premier chapitre : retrouver le bon agent, cadrer une mission vérifiable, relier Desktop au VPS et prouver que tu retrouves le même agent partout. Dix leçons et un quiz, ouverts par une vidéo de cinq minutes."
+ },
+ {
+  "id": "s05-surfaces",
+  "titre": "Chaque commande a sa surface",
+  "note": "Avant d’agir, situe-toi. Quatre endroits où taper : la conversation dans Desktop, la Webapp ou Telegram ; le shell du conteneur, ouvert depuis le Gestionnaire Docker ; le VPS hôte ; et le terminal de ton ordinateur. /status se tape à l’agent, hermes cron list dans un shell. Une commande au mauvais endroit ne fait rien, ou pire."
+ },
+ {
+  "id": "s06-etat",
+  "titre": "Lis l’état avant de régler",
+  "note": "Lis l’état avant de régler. /status donne l’identité de la session, /context la place prise dans le contexte, /usage la consommation, /tools list les outils exposés. Dans Desktop, le modèle se choisit dans la barre de saisie, et /reload passe par la CLI ou la messagerie."
+ },
+ {
+  "id": "g07-mission",
+  "titre": "Ta mission doit pouvoir être vérifiée",
+  "note": "Une mission utile se vérifie. Nomme le résultat, délimite les ressources et la première action, définis la preuve que tu contrôleras. Sans preuve définie avant de lancer, tu ne pourras pas dire si la mission a réussi."
+ },
+ {
+  "id": "s08-modeles",
+  "titre": "Même demande, deux modèles",
+  "note": "Pour choisir un modèle, compare-les sur la même demande. Fige la demande, ouvre une session propre avec /new et change de modèle, mesure le délai et la consommation avec /usage, puis passe les deux sorties sur ta grille et garde le moins cher qui réussit. L’exemple est fictif : tes chiffres se relèvent sur ta propre tâche."
+ },
+ {
+  "id": "s11-gateway",
+  "titre": "Quatre surfaces, une seule gateway",
+  "note": "Hermes Desktop sur ton ordinateur, la Webapp dans ton navigateur, la CLI ou la TUI dans le shell du conteneur, Telegram sur ton téléphone : quatre surfaces, une seule gateway dans le conteneur du VPS. Elle porte les conversations, la mémoire, les skills et les tâches de l’agent."
+ },
+ {
+  "id": "s11-webapp",
+  "titre": "Une surface de plus, la même gateway",
+  "note": "Voici la Webapp, servie par la gateway. Repère la machine et son agent à l’état Connected, les sessions de l’agent, partagées par toutes les surfaces, la section Routines pour les tâches planifiées, et en bas les versions du client et du backend."
+ },
+ {
+  "id": "s12-hpanel",
+  "titre": "Retrouve ton Hermes dans hPanel",
+  "note": "Dans hPanel, le Gestionnaire Docker liste tes projets. Recopie le nom exact du projet dans ta fiche, vérifie son statut En cours d’exécution, et repère ses accès : Terminal, et Ouvrir quand le projet publie un port."
+ },
+ {
+  "id": "g14-synchro",
+  "titre": "Quel sens donnes-tu à « synchroniser » ?",
+  "note": "« Synchroniser » cache trois besoins. Le même agent dans une autre interface : Desktop relié à la gateway du VPS. Une note de ton poste vers le VPS : un transfert de fichier explicite. Deux agents indépendants : un partage de connaissances à définir. Dans ce chapitre, un seul agent, sur ton VPS, et plusieurs accès vers lui."
+ },
+ {
+  "id": "s15-systeme",
+  "titre": "Ton ordinateur choisit l’installation",
+  "note": "L’installation dépend de ton ordinateur. Hermes Desktop sur un Mac Apple Silicon ou un Windows 11 récents ; sinon le script install.sh, install.ps1 ou WSL2 ; sous Linux, install.sh ou l’AppImage selon ta distribution. Les versions minimales exactes sont sur la page Platform support de la doc Hermes."
+ },
+ {
+  "id": "desktop",
+  "titre": "Desktop vers ton VPS : deux trajets",
+  "note": "Deux trajets mènent Desktop à ton VPS. Trajet A, la méthode Hostinger : copie l’URL de ton Hermes dans hPanel, colle-la dans Desktop en Remote machine, enregistre puis redémarre Desktop. Trajet B : un tunnel SSH vers la Webapp, puis Add machine vers 127.0.0.1:9120. L’ancien dashboard du port 9119 est déprécié."
+ },
+ {
+  "id": "g17-observer",
+  "titre": "Observer avant de modifier le projet",
+  "note": "Avant de modifier le projet Docker, observe. Retrouve le projet, le service et l’image ; identifie l’état, les volumes et les ports ; vérifie que la gateway tourne ; lis la modification prévue et son retour arrière. Repères : données dans /opt/data, Webapp sur le port 9120."
+ },
+ {
+  "id": "s18-webapp",
+  "titre": "Active la Webapp dans ton conteneur",
+  "note": "Pour le trajet B, active la Webapp dans le config.yaml de l’agent : enabled, host 0.0.0.0, port 9120. Côté VPS, publie le port sur 127.0.0.1 seulement : il ne s’ouvre pas sur Internet, seul le tunnel y arrive. Sans connexion configurée, Hermes refuse d’écouter sur 0.0.0.0. Nous Portal est conseillé ; un mot de passe se réserve à un réseau isolé et demande ensuite hermes gateway restart."
+ },
+ {
+  "id": "s19-tunnel",
+  "titre": "Le tunnel, morceau par morceau",
+  "note": "Décortiquons la commande. -N : pas de shell, la connexion ne sert qu’au tunnel. -L 127.0.0.1:9120 : le port de ton ordinateur. La suite mène au port 9120 vu depuis le VPS. Enfin ton compte SSH, avec -p si le port n’est pas 22. Laisse ce terminal ouvert, puis ouvre http://127.0.0.1:9120 : la Webapp doit répondre."
+ },
+ {
+  "id": "s20-page-machines",
+  "titre": "Tout part de Settings › Machines",
+  "note": "Dans Desktop comme dans la Webapp, tout part de Settings › Machines. Add machine ajoute une machine, Remote machine désigne Hermes sur ton VPS, et l’état de la connexion doit passer à Connected."
+ },
+ {
+  "id": "s20-machines",
+  "titre": "Desktop : ajoute ta machine distante",
+  "note": "Le formulaire Remote machine : un nom que tu reconnais, l’URL de la machine, http://127.0.0.1:9120 par le tunnel, l’authentification par Session token ou Sign in, puis Save connection. Le bouton Test se trouve ensuite sur la ligne enregistrée."
+ },
+ {
+  "id": "g21-ordre",
+  "titre": "Connexion, profil, session : dans cet ordre",
+  "note": "Vérifie dans cet ordre. La connexion : quelle machine ? Settings › Machines doit afficher Connected. Le profil : quel Hermes ? /status te le dit. La session : quel travail ? /resume la retrouve. Une erreur sur la machine fausse tout le reste."
+ },
+ {
+  "id": "g22-continuite",
+  "titre": "Prouver la continuité de ton travail",
+  "note": "Pour prouver la continuité : retrouve le profil et son chemin, reprends ta session avec /resume et son numéro ou son titre, vérifie un échange enregistré, et relis une ressource au bon emplacement."
+ },
+ {
+  "id": "g24-revenir",
+  "titre": "Revenir sans recommencer l’installation",
+  "note": "Pour revenir un autre jour sans tout réinstaller : rouvre l’accès, URL Hostinger ou tunnel SSH vers 9120 ; reconnecte Desktop dans Settings › Machines jusqu’à l’état Connected ; retrouve la connexion, le profil et la session ; inspecte l’état avant de relancer quoi que ce soit."
+ },
+ {
+  "id": "s25-versions",
+  "titre": "Deux versions, deux endroits à lire",
+  "note": "Deux versions, deux endroits à lire. Desktop affiche la sienne dans son panneau About. Le backend se lit avec hermes --version dans le shell du conteneur, et le tag de l’image dans le Gestionnaire Docker. Sur Docker, pas de hermes update : tu changes d’image, et le volume garde tes données."
+ },
+ {
+  "id": "ch2",
+  "titre": "Cadre, connaissances, mémoire",
+  "note": "Deuxième chapitre. Le cadre : l’agent, son dossier et ses droits. La voix : SOUL.md, identité, communication, posture. La mémoire : courte, validée, vérifiée dans une session neuve. Les connaissances : des fichiers sourcés, à un endroit que Hermes lit. Six leçons et un quiz."
+ },
+ {
+  "id": "g29-fichiers",
+  "titre": "Chaque fichier a une responsabilité",
+  "note": "Chaque fichier a une responsabilité. SOUL.md : l’identité et la façon de communiquer. USER.md : les informations durables sur toi. MEMORY.md : les faits et enseignements retenus. AGENTS.md : les instructions propres au projet. Un agent nommé a son dossier dans ~/.hermes/profiles, et dans le conteneur ~/.hermes est monté sur /opt/data."
+ },
+ {
+  "id": "s30-soul",
+  "titre": "SOUL.md règle la voix, pas les faits",
+  "note": "SOUL.md règle la voix, pas les faits. Des horaires ou des livraisons vieillissent : ils vont dans tes notes de connaissance. SOUL.md garde une identité, une manière de communiquer, une posture. Vérifie l’effet dans une nouvelle session, avec /new et la même question."
+ },
+ {
+  "id": "s31-fichiers",
+  "titre": "L’agent d’un côté, le projet de l’autre",
+  "note": "D’un côté, ce qui suit l’agent, dans HERMES_HOME : SOUL.md, ses notes dans MEMORY.md, ton profil dans USER.md. De l’autre, le dossier du projet : .hermes.md, AGENTS.override.md, AGENTS.md, CLAUDE.md, .cursorrules. Un seul est chargé : le premier trouvé, dans cet ordre."
+ },
+ {
+  "id": "s32-agents",
+  "titre": "La vue Agents montre tous tes agents",
+  "note": "La vue Agents montre tous tes agents : ton agent et sa machine, Create agent pour en créer un nouveau, Import agent from file pour un agent exporté, et la liste de ceux de cet appareil et des machines connectées."
+ },
+ {
+  "id": "g33-regle",
+  "titre": "Expliquer l’effet d’une règle",
+  "note": "Pour expliquer l’effet d’une règle, réponds à trois questions : quel profil et quel fichier ? quelle session a chargé la règle ? quel comportement as-tu observé ? Une règle se charge au début d’une session : ouvre une session neuve pour voir son effet."
+ },
+ {
+  "id": "s36-obsidian",
+  "titre": "Tes connaissances restent des fichiers",
+  "note": "Tes connaissances restent des fichiers. Une convention simple : Sources fait autorité, Decisions garde ce que tu as tranché, Productions-agent attend ta relecture. Les propriétés d’une note, source, statut et date, empêchent un extrait périmé de devenir une consigne. Ce sont des conventions, pas des dossiers spéciaux d’Hermes."
+ },
+ {
+  "id": "g38-lecture",
+  "titre": "Faire apparaître la preuve de lecture",
+  "note": "Pour faire apparaître la preuve de lecture : demande une lecture délimitée, observe le fichier et le passage utilisés, compare avec ta référence, et repère une réponse que la source ne couvre pas."
+ },
+ {
+  "id": "s39-sync",
+  "titre": "Obsidian Sync, en sens unique",
+  "note": "Obsidian Sync peut alimenter le VPS en sens unique : ton coffre, le service, ob sync en mode pull-only sur le VPS, puis Hermes qui lit le dossier monté. Trois risques : pull-only n’empêche pas une écriture sur le disque, le conteneur ne voit que les dossiers montés, et ob login laisse une session à traiter comme un secret."
+ },
+ {
+  "id": "g40-rag",
+  "titre": "Lecture, RAG ou mémoire externe ?",
+  "note": "Trois mécanismes. La lecture de fichiers consulte une source identifiée : la version et le chemin sont-ils corrects ? La recherche, ou RAG, sélectionne des passages : quels documents sont réellement indexés ? La mémoire externe conserve selon le fournisseur : quelles données quittent ton environnement ? Décris la limite observée avant d’ajouter un service."
+ },
+ {
+  "id": "ch3",
+  "titre": "Skills, outils, MCP et plugins",
+  "note": "Troisième chapitre. Le skill : une méthode écrite, chargée quand il le faut. L’outil natif : chercher, lire, exécuter, c’est déjà là. Le MCP : un service externe, avec des outils filtrés. Le plugin : du code qui étend Hermes lui-même. Ordre conseillé : la capacité native avant le MCP. Dix leçons et un quiz."
+ },
+ {
+  "id": "g44-decrire",
+  "titre": "Décrire ce que tu sais faire",
+  "note": "Avant d’écrire le moindre YAML, réponds à quatre questions : quand utiliser cette méthode ? quelles entrées sont indispensables ? quelles étapes font la différence ? quelle preuve valide la sortie ? Tes réponses deviennent la description et le corps de ton SKILL.md."
+ },
+ {
+  "id": "s45-skill",
+  "titre": "Un skill rempli tient sur un écran",
+  "note": "Un skill rempli tient sur un écran. Lis-le dans cet ordre : name et description, qui servent à Hermes pour décider quand le charger ; When to Use, le déclencheur en une phrase ; Procedure, les étapes numérotées ; Pitfalls et Verification, ce qu’il ne doit pas faire et la preuve."
+ },
+ {
+  "id": "g46-charger",
+  "titre": "Créer, retrouver, charger",
+  "note": "Trois preuves distinctes. La création : l’outil confirme un emplacement. La découverte : hermes skills list présente ton skill. L’usage : le contenu chargé guide la demande. Créé en cours de session, un skill se recharge avec /reload skills en CLI ; si l’approbation est active, il attend dans /skills pending."
+ },
+ {
+  "id": "s50-tiroirs",
+  "titre": "Un fichier principal, quatre tiroirs",
+  "note": "Un fichier principal, quatre tiroirs. SKILL.md, toujours lu. references, quand SKILL.md dit de l’ouvrir et pourquoi. templates, pour une sortie au format fixe. scripts, pour une étape déterministe testée dans le conteneur. assets, pour des fichiers d’appoint. Un tiroir que SKILL.md ne mentionne pas ne sert à rien."
+ },
+ {
+  "id": "s51-revue",
+  "titre": "Relis un skill avant qu’il change",
+  "note": "Relis un skill avant qu’il change. Dans la conversation : /skills approval on, /skills pending, /skills diff et /skills approve ; chaque écriture de l’agent sur un skill attend ton accord. Dans le shell, le curator : status, run --dry-run pour voir le rapport sans rien changer, pin, et lock pour interdire toute modification par l’agent."
+ },
+ {
+  "id": "g53-chercher",
+  "titre": "Chercher, lire ou naviguer",
+  "note": "Choisis le geste avant la connexion. Trouver une source : web_search, une URL pertinente. Lire une page : web_extract, le passage consulté. Observer une interface : browser_exec, l’état visible. Pars d’une question et de son périmètre, d’un outil réellement disponible, d’une source ou d’un état à vérifier."
+ },
+ {
+  "id": "g54-document",
+  "titre": "Lire un document, voir ou créer",
+  "note": "Lire un document, voir ou créer. Extraire : d’un document accessible, puis contrôler le texte et les pages couverts. Analyser : une image existante, en séparant ce qui est visible de ce qui reste incertain. Générer : à partir d’un brief et de références, puis ouvrir et relire le fichier. vision_analyze et image_generate se chargent à la demande."
+ },
+ {
+  "id": "g55-voix",
+  "titre": "Transformer ou mettre en voix",
+  "note": "Une exécution exige une preuve. Commande système : terminal, et tu relis la sortie et l’état. Traitement structuré : execute_code en Python, et tu contrôles les valeurs. Lire à voix haute : text_to_speech, et tu compares l’audio au texte. Transcrire un vocal est automatique, ce n’est pas un outil : relis le texte face à l’audio."
+ },
+ {
+  "id": "g57-raccord",
+  "titre": "Préparer un raccordement réel",
+  "note": "Avant un raccordement réel : choisis la source officielle, identifie l’authentification, définis une première lecture, et prévois le retrait de l’accès. Ensuite seulement : hermes mcp add NOM --url URL --auth oauth, puis hermes mcp test NOM."
+ },
+ {
+  "id": "s58-mcp-add",
+  "titre": "Brancher un MCP : une commande",
+  "note": "Brancher un MCP tient en une commande : hermes mcp add, l’URL du service et --auth oauth. Ensuite hermes mcp test et hermes mcp configure : tu ne coches que les outils qui lisent. La gateway charge le serveur une trentaine de secondes après l’ajout : un appel immédiat échoue."
+ },
+ {
+  "id": "s59-config",
+  "titre": "La configuration, clé par clé",
+  "note": "La configuration, clé par clé. url : le point d’entrée HTTP du service. auth oauth : une connexion par le navigateur, aucun jeton collé. enabled false coupe le serveur sans l’effacer. tools.include : seuls ces outils existent pour l’agent, qui les voit sous le nom mcp__serveur__outil."
+ },
+ {
+  "id": "s60-preuve",
+  "titre": "Une lecture MCP laisse une trace",
+  "note": "Une lecture MCP laisse une trace. Sur la carte d’approbation d’un serveur untrusted : l’outil appelé et son serveur, puis le paramètre envoyé, ici le fichier lu. Dans la réponse : la citation renvoyée. Dans la source, dans le conteneur : le même passage. Les trois doivent concorder."
+ },
+ {
+  "id": "s61-couper",
+  "titre": "Couper un MCP en trois gestes",
+  "note": "Couper un MCP en trois gestes. Un : enabled false dans la config, ou hermes mcp remove puis retirer sa clé du .env. Deux : /reload mcp en CLI, avec confirmation, pour que le cache du prompt reparte de zéro. Trois : révoquer l’accès accordé à Hermes chez le service. Couper dans Hermes ne révoque rien chez le service."
+ },
+ {
+  "id": "s63-plugin",
+  "titre": "Un plugin branche du code dans Hermes",
+  "note": "Un plugin branche du code dans Hermes. Sur le disque : plugin.yaml, le manifeste, et __init__.py, dont register branche les outils. Dans le shell : hermes plugins list, install, disable et enable ; disable coupe le plugin sans le supprimer. Un skill décrit une méthode, un plugin exécute du code : installe seulement ce que tu as lu."
+ },
+ {
+  "id": "ch4",
+  "titre": "Déléguer, planifier, évaluer",
+  "note": "Quatrième chapitre. Déléguer : un sous-agent, une mission bornée, une preuve. Planifier : une occurrence en pause avant toute série. Livrer : le travail et la livraison se vérifient à part. Évaluer : une couche, puis une variable, à la fois. Treize leçons et un quiz."
+ },
+ {
+  "id": "s66-carte",
+  "titre": "Une mission que l’enfant comprend seul",
+  "note": "Le sous-agent, l’enfant, ne voit pas ta conversation : tout passe par goal et context. Sa carte donne le but, le contexte, les sources, le périmètre, la sortie attendue et la condition d’arrêt. Dans l’exemple fictif, si une fiche manque, il le dit et s’arrête."
+ },
+ {
+  "id": "s68-delegate",
+  "titre": "Lance un seul sous-agent, borné",
+  "note": "Lance un seul sous-agent, borné, avec delegate_task : un goal précis et un context qui dit où lire et quoi rendre. Tu reçois tout de suite un identifiant ; le résultat arrive plus tard dans un nouveau message, et tu le vérifies avant de t’en servir."
+ },
+ {
+  "id": "s69-suivre",
+  "titre": "Suis l’enfant avant de le relancer",
+  "note": "Suis l’enfant avant de le relancer. list : où en est-il, et pourquoi il attend. steer : une précision en cours de route, sans tout relancer. stop : il s’arrête et ne reprendra pas seul. continue : une suite pour un enfant qui a déjà rendu son résultat. Lis l’état avant de relancer."
+ },
+ {
+  "id": "g70-receptionner",
+  "titre": "Réceptionner avec une preuve",
+  "note": "Réceptionner avec une preuve : compare à la mission, contrôle une preuve importante, classe les incertitudes, décide de la suite. Le compte rendu d’un sous-agent est une déclaration ; la preuve, c’est toi qui la contrôles."
+ },
+ {
+  "id": "s74-declencheurs",
+  "titre": "Cinq façons de lancer une tâche",
+  "note": "Cinq façons de lancer une tâche. Une demande : maintenant, une fois. Un cron : à heure fixe. Une loop : répéter dans la session. Un goal : jusqu’à un objectif. Un événement : quand un service appelle une route webhook signée. /heartbeat n’existe plus, son équivalent est /loop avec --later --forever ; dans Desktop, les crons vivent dans Routines."
+ },
+ {
+  "id": "s75-running",
+  "titre": "« Running » ne prouve pas le planning",
+  "note": "« Running » ne prouve pas le planning. hermes gateway list : la gateway de chaque agent tourne, avec son PID. hermes cron status : le planificateur tourne. hermes cron doctor : aucune tâche en échec, en retard ou sans dossier. Dans le conteneur, gateway status induit en erreur : lis gateway list."
+ },
+ {
+  "id": "s76-contrat",
+  "titre": "Le contrat de tâche, rempli",
+  "note": "Voici un contrat de tâche rempli, sur un exemple fictif : nom, mission, entrées autorisées, méthode, sortie attendue, destination, déclenchement, horloge de référence, limite, condition d’arrêt et preuve. La limite écrite guide l’agent ; ce n’est pas un plafond de facturation."
+ },
+ {
+  "id": "s77-quatre",
+  "titre": "Quatre vérifications avant l’échéance",
+  "note": "Quatre vérifications avant l’échéance. L’horloge : date --timezone, l’heure du conteneur n’est pas celle de ton écran. L’agent : la tâche vit dans un profil précis, vise-le avec -p. Le modèle : fixé à la création. Le dossier : --workdir, sinon aucun AGENTS.md n’est chargé. S’il manque une observation, la tâche reste en pause."
+ },
+ {
+  "id": "s78-occurrence",
+  "titre": "Une fois d’abord, en série ensuite",
+  "note": "Une fois d’abord, en série ensuite. Le piège : « in 10m » s’exécute une fois, « every 10m » et « 10m » répètent. Le parcours sûr : créer avec --paused, cron run pour un essai immédiat, effets compris, puis resume pour lancer la série. En pause, Next run reste affiché : lis l’état [paused]."
+ },
+ {
+  "id": "g79-livraison",
+  "titre": "Travail et livraison, deux preuves",
+  "note": "Travail et livraison, deux preuves. Le traitement a-t-il commencé ? Le résultat existe-t-il ? La destination a-t-elle reçu la sortie ? hermes cron runs avec --limit 5 montre les tentatives ; la livraison se vérifie à la destination."
+ },
+ {
+  "id": "s80-telegram",
+  "titre": "Telegram en cinq gestes",
+  "note": "Telegram en cinq gestes : écris à @BotFather et lance /newbot ; garde le jeton hors de toute conversation ; récupère ton ID numérique avec @userinfobot ; lance hermes gateway setup avec le jeton puis ton ID ; écris /status au bot, il te répond et ne répond pas à un inconnu. Dans Desktop, Messaging › Telegram › Create with QR fait les quatre premiers gestes."
+ },
+ {
+  "id": "g81-make",
+  "titre": "Si un scénario Make ou n8n tourne déjà",
+  "note": "Si un scénario Make ou n8n tourne déjà, garde-le pour les règles connues, appelle Hermes pour l’étape qui raisonne, puis vérifie la réponse, l’état et la reprise. Les webhooks signés s’activent avant hermes webhook subscribe ; une signature fausse reçoit 404, et la signature prouve l’émetteur, pas la vérité du texte. L’API server du port 8642 ouvre tous les outils : n’y envoie jamais un texte venu d’un tiers."
+ },
+ {
+  "id": "g84-grille",
+  "titre": "Une grille qui révèle les blocages",
+  "note": "Une grille révèle les blocages. Exactitude : la source relue, conforme ou à corriger. Action : la cible ouverte, vérifiée ou non. Périmètre : les effets examinés, acceptable ou bloquant. Vise un résultat exact, des effets contrôlés, et un coût, une destination et une reprise connus."
+ },
+ {
+  "id": "s85-couches",
+  "titre": "Sept couches, une question chacune",
+  "note": "Sept couches, une question chacune : mission, connaissances, skill, outil ou MCP, délégation, planification, livraison. Pose la question de la bonne couche avant de corriger quoi que ce soit."
+ },
+ {
+  "id": "g87-arreter",
+  "titre": "S’arrêter fait partie de la compétence",
+  "note": "S’arrêter fait partie de la compétence : reconnaître une information absente, limiter les répétitions et les corrections inutiles, observer les effets avant de recommencer."
+ },
+ {
+  "id": "g88-domaine",
+  "titre": "Décrire ton domaine validé",
+  "note": "Décris ton domaine validé : ce que tu as vérifié toi-même, ce qui reste incertain ou supervisé, et une prochaine amélioration justifiée."
+ },
+ {
+  "id": "g89-zones",
+  "titre": "Huit zones pour expliquer ton agent",
+  "note": "Huit zones pour expliquer ton agent. Construire la capacité : mission et critère de réussite ; profil, modèle et contexte ; connaissances et mémoire ; skill et workflow. Organiser son exécution : outils, MCP et extensions ; délégation ; déclenchement, horaires et livraison ; évaluation, limites et reprise."
+ },
+ {
+  "id": "g90-variable",
+  "titre": "Améliorer une variable à la fois",
+  "note": "Améliore une variable à la fois : un critère explicite, un écart observé sur ton besoin réel, une correction ciblée, puis une nouvelle comparaison avec le même critère. Une amélioration se conserve avec sa preuve et ses limites."
+ },
+ {
+  "id": "g91-module6",
+  "titre": "Une capacité comprise, puis sécurisée",
+  "note": "Le module 4 t’a donné un environnement disponible et compris, le module 5 des capacités construites et vérifiées. Le module 6 sécurise le VPS, le système agentique et les agents. Tu sécurises ce que tu sais expliquer : ta fiche des huit zones sert de point de départ."
+ },
+ {
+  "id": "ch5",
+  "titre": "Hermes en ligne de commande",
+  "note": "Ce complément regroupe les gestes en ligne de commande. Préparer : ce qui doit être prêt avant la première séance. Se situer : quel environnement, quel utilisateur, quelle heure. Inventorier : skills, MCP, tâches et journaux, en lecture. Agir peu : une commande, son effet, sa preuve."
+ },
+ {
+  "id": "prep-module",
+  "titre": "Avant le live, cinq choses prêtes",
+  "note": "Avant le live, cinq choses prêtes : ton Hermes, qui répond à une demande simple ; ton ordinateur, avec Hermes Desktop téléchargé ; ton besoin, une phrase pour le résultat et une pour la preuve ; tes sources, quelques documents autorisés et datés ; ta fiche des huit zones. Si ça bloque, note le message exact et le contexte. Aucun jeton ni mot de passe dans tes notes."
+ },
+ {
+  "id": "lieu-shell",
+  "titre": "Cinq lectures pour savoir où tu es",
+  "note": "Cinq lectures pour savoir où tu es : whoami, l’utilisateur ; pwd, le dossier ; date, l’horloge de cet environnement ; hermes --version, la version installée ici ; config path, le fichier de config de l’agent, sans l’afficher. hermes introuvable ? Tu es peut-être sur l’hôte, pas dans le conteneur : n’installe rien."
+ },
+ {
+  "id": "inspect-lecture",
+  "titre": "Inventorie sans rien modifier",
+  "note": "Ces commandes inventorient sans rien modifier. Skills et connexions : skills list, mcp list, mcp test, connectors list. Tâches et journaux : cron list, cron runs, logs errors. N’ouvre jamais le .env en partage d’écran."
+ }
+]

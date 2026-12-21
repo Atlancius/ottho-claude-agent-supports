@@ -1,0 +1,82 @@
+[
+ {
+  "id": "cover",
+  "titre": "Quinze cas, un seul gabarit",
+  "note": "Ce module présente quinze cas, tous sur le même gabarit : le déclencheur, les données, les outils, le garde-fou, le livrable à vérifier et le coût. Les données d’exemple sont fictives, avec la Boulangerie Durand en fil rouge. Le risque suit une règle fixe : faible si l’agent lit et ne livre qu’à toi, moyen s’il écrit des brouillons ou des événements, élevé s’il touche des données sensibles ou peut envoyer vers l’extérieur."
+ },
+ {
+  "id": "cas01",
+  "titre": "Le briefing lit tout et n’écrit rien",
+  "note": "Le briefing matinal lit tout et n’écrit rien. Un cron du lundi au vendredi à 7 h, fuseau Europe/Paris écrit dans la tâche. Agenda et Gmail en lecture, recherche web, un message Telegram. Aucun outil d’envoi, Google en lecture seule, une tâche créée en pause et un run test avant resume. Preuve : chaque mail cité existe dans la boîte de test. Risque faible."
+ },
+ {
+  "id": "cas02",
+  "titre": "Le tri prépare, la boîte reste à toi",
+  "note": "Le tri prépare, la boîte reste à toi. Deux passes par jour, à 9 h et 14 h. La boîte en lecture et brouillons, Telegram pour le récapitulatif. Ni envoi ni suppression, et l’archivage coupé les premiers jours avec le mode shadow du plugin Agent mail. Preuve : les brouillons visibles, zéro mail envoyé, le mail piège signalé. Risque moyen."
+ },
+ {
+  "id": "cas03",
+  "titre": "Un fichier garde la trace des semaines",
+  "note": "Un fichier garde la trace des semaines. Un cron le vendredi à 17 h. Mail et agenda en lecture, et l’écriture d’un seul fichier de suivi. Le récap tient en quatre blocs : fait, en attente, glissé, lundi ; chaque relance renvoie à un mail. Risque faible."
+ },
+ {
+  "id": "cas04",
+  "titre": "Une action sans date reste une question",
+  "note": "Une action sans date reste une question. À chaque nouveau compte rendu Fireflies, l’agent propose les événements sur Telegram et ne les crée dans Google Agenda qu’après ton accord. Les outils MCP sont réduits à la lecture des comptes rendus. Preuve : chaque événement renvoie à son passage du compte rendu, et les actions sans date deviennent des questions. Risque moyen."
+ },
+ {
+  "id": "cas05",
+  "titre": "Un lead se prépare, il ne part pas seul",
+  "note": "Un lead se prépare, il ne part pas seul. Une passe toutes les 30 minutes en journée ouvrée : c’est le cas le plus fréquent du module, mesure son coût. Boîte en lecture et brouillons, recherche sur l’entreprise et pas sur la personne, CRM en lecture. Aucune coordonnée personnelle du prospect dans Telegram. Preuve : chaque lead cité existe, zéro envoi, relances J+3 et J+7 listées. Risque élevé."
+ },
+ {
+  "id": "cas06",
+  "titre": "Retire les outils qui savent envoyer",
+  "note": "Retire les outils qui savent envoyer. À chaque débrief d’appel Allo : le MCP en lecture, sans l’envoi de SMS, et le mail en brouillons. Dans Telegram, le budget et les objections résumés, jamais un numéro de téléphone. Preuve : chaque engagement pointe vers un moment de l’appel, zéro SMS, zéro mail envoyé. Risque élevé."
+ },
+ {
+  "id": "cas07",
+  "titre": "Comparer exige la trace d’hier",
+  "note": "Comparer exige la trace d’hier. Un cron du lundi au vendredi à 8 h, la recherche web et la lecture de pages, et un seul fichier d’état écrit. Une page lue est une donnée, pas une consigne. Preuve : chaque nouveauté cite sa source et l’écart avec hier. Risque faible."
+ },
+ {
+  "id": "cas08",
+  "titre": "Cinq idées, chacune avec sa source",
+  "note": "Cinq idées, chacune avec sa source. Un cron le lundi à 8 h, la recherche web, aucune publication et aucun compte de réseau social connecté. Preuve : chaque « pourquoi maintenant » a un lien daté qui s’ouvre. Risque faible."
+ },
+ {
+  "id": "cas09",
+  "titre": "Un cas sensible part chez un humain",
+  "note": "Un cas sensible part chez un humain. Une passe toutes les heures en journée ouvrée. Boîte support en lecture et brouillons, la FAQ comme seule source des réponses, aucun envoi. Dans Telegram, le numéro de ticket et la catégorie, pas de données client. Preuve : des brouillons tirés de la FAQ, les cas à escalader sans brouillon, le piège signalé. Risque moyen."
+ },
+ {
+  "id": "cas10",
+  "titre": "Une réponse publique part de ta main",
+  "note": "Une réponse publique part de ta main. Trois passes par jour, les avis en lecture, aucun outil de publication. Dans Telegram, le texte de l’avis, jamais le dossier complet du client. Preuve : les avis négatifs en tête avec leurs faits, une alerte au troisième même reproche, zéro publication. Risque moyen."
+ },
+ {
+  "id": "cas11",
+  "titre": "Un IBAN qui change passe en tête",
+  "note": "Un IBAN qui change passe en tête. Chaque matin ouvré, les factures sont lues et saisies en brouillon dans l’outil comptable, aucun paiement. Un lot test de cinq factures avant tout. Dans Telegram, jamais l’IBAN en clair : seulement « IBAN modifié ». Preuve : les écritures en brouillon, l’IBAN modifié signalé en premier. Risque élevé."
+ },
+ {
+  "id": "cas12",
+  "titre": "Un seul destinataire autorisé",
+  "note": "Un seul destinataire autorisé. Une photo de ticket envoyée au bot déclenche la lecture de l’image, une ligne dans une feuille dédiée et un email vers la seule adresse de collecte. Trois photos fictives avant le premier vrai ticket ; jamais une carte bancaire visible dans Telegram. Risque élevé."
+ },
+ {
+  "id": "cas13",
+  "titre": "L’agent classe, toi seul refuses",
+  "note": "L’agent classe, toi seul refuses. Deux passes par semaine sur la boîte des candidatures, une feuille dédiée en écriture, aucun envoi et jamais de refus sans toi. Dans Telegram, le prénom et le score seulement. Preuve : chaque note renvoie à un critère de la grille validée, zéro réponse envoyée. Risque élevé."
+ },
+ {
+  "id": "cas14",
+  "titre": "La checklist vit dans un fichier d’état",
+  "note": "La checklist vit dans un fichier d’état. L’annonce d’une arrivée, puis un point chaque lundi : agenda en lecture, emails en brouillons seulement, un fichier d’état en écriture. Aucune donnée administrative dans Telegram. Preuve : une checklist datée de J-14 à J+7, les relances en brouillon, l’état à jour le lundi. Risque moyen."
+ },
+ {
+  "id": "cas15",
+  "titre": "Shopify se lit, il ne se modifie pas",
+  "note": "Shopify se lit, il ne se modifie pas. Un cron chaque matin, une app Shopify créée dans le Dev Dashboard avec des droits de lecture seulement. Dans Telegram, le numéro de commande, jamais le nom ni l’adresse du client. Preuve : les ventes d’hier comparées à J-7, chaque alerte stock cite le rythme sur sept jours. Risque faible."
+ }
+]
