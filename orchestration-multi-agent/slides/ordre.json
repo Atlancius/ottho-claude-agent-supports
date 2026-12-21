@@ -160,6 +160,11 @@
   "note": "Tes bornes de délégation, ne les retiens pas : relis-les dans le shell du conteneur Hermes, dans l’agent qui délègue, avec les trois commandes hermes config get. Note tes valeurs pour les itérations par enfant, les enfants simultanés et la profondeur. Une clé jamais posée affiche null, donc aucun plafond : depuis Hermes v1.0.0, un sous-agent n’a plus de plafond d’étapes par défaut. Par défaut aussi, 10 enfants tournent à la fois et un enfant ne délègue pas à son tour."
  },
  {
+  "id": "capture-bornes",
+  "titre": "Deux bornes sur trois, à l’écran",
+  "note": "Voici tes bornes à l’écran, dans la Webapp : Settings, puis Models, puis Subagents. Repère 1, Subagent Turn Limit : les itérations par sous-agent ; « Not set » veut dire aucun plafond. Repère 2, Parallel Subagents : les sous-agents simultanés, 10 ici. Repère 3, Subagent Timeout : le délai d’un sous-agent. La profondeur n’a pas de champ : relis-la avec hermes config get. Montre : ouvre la page et relis les trois champs."
+ },
+ {
   "id": "brief",
   "titre": "L’enfant ne reçoit que ton brief",
   "note": "L’enfant ne reçoit que ton brief, jamais ton historique : « Vérifie les sources dont on a parlé » ne lui dit rien. Un brief complet tient en 8 rubriques : l’objectif va dans goal, le contexte, les sources, le périmètre et le critère de fin dans context, le format de sortie dans output_schema, et le budget est une borne de config. Huitième rubrique, avant d’envoyer : un inconnu comprendrait-il ce brief sans rien d’autre ?"
