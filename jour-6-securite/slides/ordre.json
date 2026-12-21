@@ -12,7 +12,7 @@
  {
   "id": "inter0",
   "titre": "Avant de toucher",
-  "note": "Premier chapitre, avant de toucher quoi que ce soit. On repère ce qui a de la valeur, on choisit les pouvoirs à couper en premier, et on prépare le chemin de retour : 2FA, snapshot, console web."
+  "note": "On commence avant de toucher quoi que ce soit. On repère ce qui a de la valeur, on choisit les pouvoirs à couper en premier, et on prépare le chemin de retour : 2FA, snapshot, console web."
  },
  {
   "id": "valeur",
@@ -57,7 +57,7 @@
  {
   "id": "inter1",
   "titre": "SSH et pare-feu",
-  "note": "Deuxième chapitre : SSH et pare-feu. À la fin, tu entres avec ton compte et ta clé, root et les mots de passe sont refusés, et seuls 22, 80 et 443 répondent depuis Internet."
+  "note": "On passe à SSH et au pare-feu. À la fin, tu entres avec ton compte et ta clé, root et les mots de passe sont refusés, et seuls 22, 80 et 443 répondent depuis Internet."
  },
  {
   "id": "g3-compte",
@@ -127,7 +127,7 @@
  {
   "id": "inter2",
   "titre": "Rester privé",
-  "note": "Troisième chapitre : rester privé. Desktop et la Webapp parlent à Hermes sur 9120, et ce port ne sort jamais en direct sur Internet."
+  "note": "Maintenant, on garde Hermes privé. Desktop et la Webapp parlent à Hermes sur 9120, et ce port ne sort jamais en direct sur Internet."
  },
  {
   "id": "chemins",
@@ -157,7 +157,7 @@
  {
   "id": "inter3",
   "titre": "Limiter l’agent",
-  "note": "Quatrième chapitre : limiter l’agent. Une consigne demande, une approbation arrête, un montage ou un droit retiré empêche. Tu poses les trois."
+  "note": "On limite maintenant ce que l’agent peut faire. Une consigne demande, une approbation arrête, un montage ou un droit retiré empêche. Tu poses les trois."
  },
  {
   "id": "role-dossiers",
@@ -227,7 +227,7 @@
  {
   "id": "inter4",
   "titre": "Injections de prompt",
-  "note": "Cinquième chapitre : les injections de prompt. Ce que l’agent lit est une donnée, jamais une consigne. Tu le vérifies sur ta propre note."
+  "note": "On passe aux injections de prompt. Ce que l’agent lit est une donnée, jamais une consigne. Tu le vérifies sur ta propre note."
  },
  {
   "id": "trajet-note",
@@ -272,7 +272,7 @@
  {
   "id": "inter5",
   "titre": "Garder la main",
-  "note": "Sixième chapitre : garder la main. Tu bornes le travail, tu plafonnes la dépense, tu sais tout arrêter et restaurer un fichier."
+  "note": "On apprend maintenant à garder la main. Tu bornes le travail, tu plafonnes la dépense, tu sais tout arrêter et restaurer un fichier."
  },
  {
   "id": "sorties",
@@ -362,7 +362,7 @@
  {
   "id": "inter6",
   "titre": "Synthèse",
-  "note": "Dernier chapitre : la synthèse. Tu transformes le module en décisions que tu retrouves, expliques et réexamines."
+  "note": "On termine par la synthèse. Tu transformes le module en décisions que tu retrouves, expliques et réexamines."
  },
  {
   "id": "huit-zones",
