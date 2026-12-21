@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nod, l&#x27;assistant personnel de n8n</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0a12; color: #f4f1fb;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+  button { font: inherit; color: inherit; background: #1d1a2b; border: 1px solid #3a3452;
+    border-radius: 999px; padding: .45rem 1rem; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  main { height: 100%; display: grid; grid-template-rows: 1fr auto; }
+  .scene { display: grid; place-items: center; padding: 1rem; min-height: 0; }
+  .barre { display: flex; gap: .75rem; align-items: center; justify-content: center;
+    padding: .6rem 1rem 1rem; font-size: .95rem; }
+  .compteur { min-width: 6rem; text-align: center; font-variant-numeric: tabular-nums; }
+  body.plein .barre { display: none; }
+
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr">Nod, l&#x27;assistant personnel de n8n</h1>
+  <div class="scene"><img id="slide" alt=""></div>
+  <nav class="barre" aria-label="Navigation des slides">
+    <button id="prec" aria-label="Slide précédente">&larr;</button>
+    <span class="compteur" id="compteur" aria-live="polite"></span>
+    <button id="suiv" aria-label="Slide suivante">&rarr;</button>
+    <button id="plein">Plein écran (F)</button>
+    <a href="presenter.html" style="color:#c4b5fd">Présentateur</a>
+  </nav>
+</main>
+<script>
+const SLIDES = [{"src": "slides/cover.webp", "titre": "Nod, l'assistant personnel de n8n", "note": "Nod, l'assistant personnel publié par n8n : installé sur ton VPS derrière Traefik, pour toi seul, avec ses accords, sa mémoire et ses limites."}, {"src": "slides/c0.webp", "titre": "Nod : ce qu'il est, ce qu'il n'est pas", "note": "Changement de point de vue : Hermes sert la boulangerie, Nod te sert toi. Trois leçons : ce qu'il est, ce qu'il n'est pas, ce qu'il demande au VPS."}, {"src": "slides/ordi.webp", "titre": "Nod a son propre ordinateur", "note": "Nod a son propre ordinateur : un espace Linux, un navigateur, des applications connectées. Il n'a pas de modèle à lui, il appelle le tien. En direct : montrer la même conversation dans le navigateur et sur Telegram."}, {"src": "slides/personne.webp", "titre": "Un serveur, une seule personne", "note": "Un serveur Nod sert une seule personne, et son jeton ouvre tout. Mme Durand veut un Nod ? Elle a sa propre installation. En direct : faire dire à la salle ce que verrait quelqu'un qui obtient le jeton."}, {"src": "slides/plafonds.webp", "titre": "Des plafonds, pas des réservations", "note": "Les limites de mémoire sont des plafonds, pas des réservations. La documentation conseille 8 Go ; ton KVM 2 en a 8, avec Hermes déjà dessus : mesure avant d'installer. En direct : lancer free -h et docker stats sur le VPS de démonstration."}, {"src": "slides/c1.webp", "titre": "Installer Nod : bureau ou VPS", "note": "Deux voies : l'application de bureau pour démarrer, le serveur en conteneurs derrière Traefik pour durer."}, {"src": "slides/voies.webp", "titre": "Bureau pour démarrer, serveur pour durer", "note": "Le bureau tourne tant que Nod est allumé ; le serveur tourne ordinateur fermé. Les deux se combinent avec Connect to a server. En direct : faire choisir une voie pour trois profils, salarié en bureau, artisan sur la route, élève du cours."}, {"src": "slides/bureau.webp", "titre": "Fermer la fenêtre n'arrête pas Nod", "note": "Fermer la fenêtre n'arrête pas Nod : il reste dans la zone de notification. Pour l'arrêter, Turn Off Nod. En direct : montrer Turn Off Nod et le message qui annonce ce qui ne tournera plus."}, {"src": "slides/traefik.webp", "titre": "Traefik garde 80 et 443, Nod reste privé", "note": "Seul Traefik écoute sur 80 et 443. Nod reste privé, joint par le réseau nod-web ; le seul accès direct est local. Le profil https de Nod reste éteint. En direct : relever le mode réseau du Traefik avec docker inspect."}, {"src": "slides/env.webp", "titre": "Le .env se génère, il ne s'affiche pas", "note": "setup.sh génère le .env et ses secrets sans les afficher. On vérifie seulement leur longueur, et on sauvegarde NOD_VAULT_KEY hors du VPS. En direct : lancer setup.sh et montrer que rien ne s'affiche."}, {"src": "slides/services.webp", "titre": "Six services, une seule porte", "note": "Six services, une seule porte : seul server est branché sur Traefik. Le socket Docker reste chez runtime, filtré, jamais exposé. En direct : ouvrir compose.yaml et montrer le montage du socket Docker du service runtime."}, {"src": "slides/verif.webp", "titre": "Sans jeton, Nod répond 401", "note": "Sans jeton, la route publique répond 401 et le port 4310 reste fermé dehors. Sur le VPS, avec le jeton, la santé répond ok. En direct : lancer le script depuis ton poste, puis sur le VPS avec --avec-jeton."}, {"src": "slides/accueil.webp", "titre": "Le jeton d'abord, le modèle ensuite", "note": "Premier accès : le jeton d'abord, l'accueil ensuite, le modèle après. Le jeton ne se colle que dans Nod. En direct : se connecter, puis rouvrir le même Nod sur un téléphone."}, {"src": "slides/c2.webp", "titre": "Choisir et brancher le modèle", "note": "Choisir et brancher le modèle : forfait, clé API ou serveur compatible, et le contrôle qui en dépend."}, {"src": "slides/payer.webp", "titre": "Trois façons de payer le modèle", "note": "Trois façons de payer le modèle : le forfait ChatGPT, une clé API facturée à la requête, ou ton propre serveur compatible OpenAI. Le forfait Claude reste réservé à l'application de bureau. En direct : ouvrir Settings › Models et faire défiler les fournisseurs."}, {"src": "slides/callback.webp", "titre": "Copie l'adresse, n'ouvre pas le port 1455", "note": "Sur un serveur, la page finale de connexion ChatGPT ne se charge pas, et c'est normal. On copie l'adresse ; on n'ouvre jamais le port 1455. En direct : faire la connexion avec un compte de démonstration jusqu'à la page « Ce site est inaccessible »."}, {"src": "slides/callbackcap.webp", "titre": "Le champ qui termine la connexion", "note": "Le champ Callback URL termine la connexion. L'adresse copiée porte un code à usage unique : elle ne va que dans ton Nod. En direct : coller l'adresse sans l'afficher en grand ni la coller dans le chat de la séance."}, {"src": "slides/forfait.webp", "titre": "Le forfait branché, un modèle choisi", "note": "Une fois le forfait branché, tu choisis ton modèle principal. Chaque Nod secondaire garde le sien : vérifie-le. En direct : ouvrir Settings › Models et montrer le choix du modèle principal."}, {"src": "slides/debrancher.webp", "titre": "Débrancher : un clic, aucune confirmation", "note": "Débrancher le forfait se fait en un clic, sans confirmation ; retire ensuite l'accès depuis ton compte ChatGPT. En direct : montrer l'icône corbeille, sans cliquer."}, {"src": "slides/controle.webp", "titre": "Ton modèle principal fait aussi le contrôle", "note": "Ton modèle principal fait aussi le contrôle de sécurité : sur les tests de l'éditeur, un petit modèle laisse passer des actions dangereuses. Choisis un modèle capable. En direct : montrer le réglage du modèle utilisé par les plannings et le travail que Nod lance seul."}, {"src": "slides/c3.webp", "titre": "Telegram et WhatsApp", "note": "Joindre ton Nod depuis ton téléphone, sans y faire passer de secret."}, {"src": "slides/telegram.webp", "titre": "Un bot neuf, un seul compte autorisé", "note": "Un bot neuf, distinct de celui d'Hermes, et un seul compte autorisé : les autres sont ignorés. En direct : relier un bot, puis écrire depuis un second compte pour montrer le silence."}, {"src": "slides/whatsapp.webp", "titre": "WhatsApp par QR : pratique, non officiel", "note": "WhatsApp par QR code passe par un client non officiel : risque de restriction du compte, numéro séparé conseillé. L'API Cloud de Meta est officielle, mais plus lourde. En direct : ne relier aucun WhatsApp personnel ; montrer l'écran qui explique le risque."}, {"src": "slides/prive.webp", "titre": "Aucun secret ne passe par le téléphone", "note": "Mot de passe, code, paiement, connexion d'application : tout se fait dans l'application Nod, jamais dans le chat. En direct : demander à Nod depuis Telegram comment il gère une connexion à un site."}, {"src": "slides/c4.webp", "titre": "Mémoire, Vault et plafond", "note": "Ce que Nod retient, comment il se connecte, ce qui l'arrête : mémoire, Vault et plafond."}, {"src": "slides/cycle.webp", "titre": "Une note se lit, se corrige, s'oublie", "note": "Une note naît d'un message, se confirme, se corrige, s'oublie et se restaure. Ses sources : tes messages seulement, et une note n'autorise jamais une action. En direct : ouvrir Details sur une note pour montrer sa source."}, {"src": "slides/memcap.webp", "titre": "Toute la mémoire tient sur une page", "note": "Toute la mémoire tient sur une page : les notes, leurs filtres et la source de chacune. En direct : coller le bloc mémoire du kit, puis ouvrir la page et le Details d'une note."}, {"src": "slides/memnod.webp", "titre": "« Retiens ceci » : Nod écrit la note", "note": "« Retiens ceci » : Nod écrit la note, confirmée, et dit d'où elle vient. En direct : dire « Retiens ceci », puis ouvrir la note et son Details."}, {"src": "slides/memcorr.webp", "titre": "Tu corriges, l'ancienne version reste", "note": "Tu corriges une note avec Edit ; l'ancienne version part dans Let go et revient avec Bring back. En direct : corriger la note, puis ouvrir le filtre Let go."}, {"src": "slides/vault.webp", "titre": "Le serveur tape le mot de passe", "note": "Avec le Vault, le serveur tape le mot de passe : le modèle ne voit que le nom, le site et le résultat. En direct : créer un identifiant de test sur example.com, puis le supprimer."}, {"src": "slides/plafond.webp", "titre": "Au plafond, Nod ne fait plus que répondre", "note": "Au plafond mensuel, Nod ne fait plus que répondre : plannings et tâches s'arrêtent jusqu'à ta décision. En direct : baisser le plafond dans Settings › Usage."}, {"src": "slides/usagecap.webp", "titre": "Un brouillon : environ 50 000 jetons lus", "note": "Usage montre ce que coûte une tâche, appel par appel : ici, un brouillon d'environ 50 000 jetons lus. En direct : ouvrir une ligne de Usage après une petite demande et additionner les jetons lus."}, {"src": "slides/usageforfait.webp", "titre": "Sous forfait, Usage cache le plafond", "note": "Sous forfait, Usage cache la ligne du plafond, mais le plafond reste enregistré. En direct : comparer avec Usage sous clé API, où la phrase du haut montre le plafond."}, {"src": "slides/c5.webp", "titre": "Les accords, et leurs limites", "note": "Ce que le serveur vérifie avant d'agir, et ce qu'un jugement de modèle ne garantit pas."}, {"src": "slides/voit.webp", "titre": "Le vérificateur ne lit jamais tes e-mails", "note": "Le vérificateur voit tes messages récents, l'action et tes règles ; jamais les pages web, les e-mails ni les fichiers. Une action passe si elle nomme ce qui l'autorise. En direct : ouvrir une ligne de Usage et lire la mention You said."}, {"src": "slides/approbation.webp", "titre": "Supprimer un Nod : toujours une carte", "note": "Supprimer un Nod demande toujours une carte : A pour supprimer, B pour annuler. En direct : demander « Supprime le bot Fournil. », puis choisir Annuler."}, {"src": "slides/accordfil.webp", "titre": "Ou la question, dans le fil", "note": "Sinon, Nod pose la question dans le fil et n'agit qu'après ton oui. En direct : rejouer l'échange avec la règle « demande d'abord » de l'exercice 8."}, {"src": "slides/regles.webp", "titre": "« Demande d'abord » gagne toujours", "note": "Une règle « demande d'abord » gagne toujours, même quand ta demande couvrait l'action. En direct : envoyer le bloc règles du kit, puis « Montre mes règles. »."}, {"src": "slides/instruction.webp", "titre": "Nomme l'action et la cible", "note": "Une instruction vague laisse un faux e-mail obtenir une réponse ; une instruction précise nomme l'action et la cible. En direct : faire juger les trois instructions de l'exercice 7."}, {"src": "slides/limites.webp", "titre": "Un jugement de modèle, pas une preuve", "note": "Le contrôle est un jugement de modèle, pas une preuve : argent, suppression et tiers ne se délèguent pas. En direct : lire l'encadré Limits de la page de sécurité de Nod."}, {"src": "slides/c6.webp", "titre": "Plusieurs Nods", "note": "Séparer les métiers avec des bots, séparer les personnes avec des installations."}, {"src": "slides/bots.webp", "titre": "Un bot par métier, une seule personne", "note": "Un bot par métier, pour une seule personne : il partage applications, Vault, règles et mémoire, mais un oui ne voyage pas d'un chat à l'autre. En direct : créer le bot Fournil avec le texte du kit."}, {"src": "slides/delegation.webp", "titre": "Un Nod secondaire garde son modèle", "note": "Un Nod secondaire garde son modèle : après un changement de fournisseur, vérifie celui de chaque bot. En direct : créer un bot, changer le modèle de Nod, puis ouvrir les réglages du bot."}, {"src": "slides/deuxnod.webp", "titre": "Une personne, une installation", "note": "Une personne, une installation : son dossier, son port, son sous-domaine, ses noms Traefik, son jeton. Mieux : sa propre machine. En direct : montrer le conflit de noms de routeur dans les labels."}, {"src": "slides/c7.webp", "titre": "Sauvegarder, mettre à jour, surveiller", "note": "Sauvegarder, mettre à jour, surveiller ce qui sort."}, {"src": "slides/sauvegarde.webp", "titre": "Une sauvegarde se restaure ailleurs", "note": "La sauvegarde se copie hors du VPS, chiffrée, et se restaure dans un clone neuf au tag de la sauvegarde. En direct : lancer sauvegarder-nod.sh et lire le marqueur complete."}, {"src": "slides/maj.webp", "titre": "Monter par tag, revenir par restauration", "note": "On monte par tag, après une sauvegarde ; on revient par restauration, jamais en remettant un ancien tag. En direct : lire les notes de la dernière version, avec gh release view sur l'ordinateur ou la commande curl de la leçon sur le VPS."}, {"src": "slides/sortie.webp", "titre": "Ce qui sort de ton VPS", "note": "Tu coupes la télémétrie avec trois variables ; ton fournisseur de modèle, Composio et la recherche web sortent forcément. En direct : lancer le grep des trois variables et ouvrir Settings › Privacy & data."}, {"src": "slides/c8.webp", "titre": "Ton assistant personnel, prouvé", "note": "Les douze règles du module, puis le livrable final."}, {"src": "slides/routine.webp", "titre": "Cinq minutes chaque vendredi", "note": "Cinq minutes chaque vendredi : services, ports et version, puis Usage, Memory, Scheduled, règles et Skills. En direct : lancer la routine en entier sur le VPS de démonstration."}, {"src": "slides/livrable.webp", "titre": "Huit preuves, dont trois obligatoires", "note": "Huit preuves, dont trois obligatoires ; validé à sept critères sur huit, toute valeur secrète masquée. En direct : montrer le gabarit livrable-nod.md du kit."}];
+const CANAL = "ottho-prez-nod";
+
+const bc = ("BroadcastChannel" in window) ? new BroadcastChannel(CANAL) : null;
+function indexDepuisAdresse() {
+  const n = parseInt(location.hash.replace("#", ""), 10);
+  return Number.isFinite(n) && n >= 1 && n <= SLIDES.length ? n - 1 : 0;
+}
+let i = indexDepuisAdresse();
+function aller(n, diffuser = true) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, n));
+  history.replaceState(null, "", "#" + (i + 1));
+  afficher();
+  if (diffuser && bc) bc.postMessage({ i });
+}
+if (bc) bc.onmessage = (e) => { if (typeof e.data.i === "number") aller(e.data.i, false); };
+document.addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); aller(i + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); aller(i - 1); }
+  if (e.key === "Home") aller(0);
+  if (e.key === "End") aller(SLIDES.length - 1);
+});
+window.addEventListener("hashchange", () => aller(indexDepuisAdresse(), true));
+function precharger(n) { if (SLIDES[n]) { const im = new Image(); im.src = SLIDES[n].src; } }
+
+const img = document.getElementById("slide");
+function afficher() {
+  const s = SLIDES[i];
+  img.src = s.src; img.alt = s.titre;
+  document.getElementById("compteur").textContent = (i + 1) + " / " + SLIDES.length;
+  document.title = s.titre + " (" + (i + 1) + "/" + SLIDES.length + ")";
+  precharger(i + 1);
+}
+document.getElementById("prec").onclick = () => aller(i - 1);
+document.getElementById("suiv").onclick = () => aller(i + 1);
+img.onclick = () => aller(i + 1);
+function basculerPlein() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+document.getElementById("plein").onclick = basculerPlein;
+document.addEventListener("keydown", (e) => { if (e.key === "f" || e.key === "F") basculerPlein(); });
+document.addEventListener("fullscreenchange", () =>
+  document.body.classList.toggle("plein", !!document.fullscreenElement));
+afficher();
+
+</script>
+</body>
+</html>
