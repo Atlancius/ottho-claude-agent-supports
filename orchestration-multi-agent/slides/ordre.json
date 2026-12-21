@@ -2,12 +2,12 @@
  {
   "id": "cover-1",
   "titre": "Orchestrer des agents, partie 1 sur 2",
-  "note": "Voici la première partie du module Orchestration multi-agent : orchestrer des agents, du chapitre 0 au chapitre 5. Tu vas apprendre à décider entre un agent et une équipe, à déléguer dans Hermes et à comprendre Paperclip."
+  "note": "Voici la première partie du module Orchestration multi-agent. Tu vas apprendre à décider entre un agent et une équipe, à déléguer dans Hermes et à comprendre Paperclip."
  },
  {
   "id": "c0",
-  "titre": "Chapitre 0 : Démarrer avant d’orchestrer",
-  "note": "Chapitre 0 : démarrer avant d’orchestrer, avec la vidéo d’ouverture, ce que tu vas construire, les prérequis et les versions testées. Tu en sors avec ton journal de départ, où tu notes les versions relevées chez toi."
+  "titre": "Démarrer avant d’orchestrer",
+  "note": "On démarre avant d’orchestrer, avec la vidéo d’ouverture, ce que tu vas construire, les prérequis et les versions testées. Tu en sors avec ton journal de départ, où tu notes les versions relevées chez toi."
  },
  {
   "id": "ou-chaque-geste",
@@ -22,7 +22,7 @@
  {
   "id": "quatre-familles",
   "titre": "Quatre familles d’outils d’orchestration",
-  "note": "Voici la carte du module, en quatre familles d’outils. Dans un agent, delegate_task et ses sous-agents au chapitre 3 ; entre agents Hermes, les agents dédiés, le Kanban et les messages au chapitre 4 ; au-dessus, Paperclip comme plan de contrôle, des chapitres 5 à 9 ; et les protocoles MCP et A2A en ressource. Montre : place sur la carte chaque outil que les élèves ont déjà touché."
+  "note": "Voici la carte du module, en quatre familles d’outils. Dans un agent, delegate_task et ses sous-agents ; entre agents Hermes, les agents dédiés, le Kanban et les messages ; au-dessus, Paperclip comme plan de contrôle ; et les protocoles MCP et A2A en ressource. Montre : place sur la carte chaque outil que les élèves ont déjà touché."
  },
  {
   "id": "prerequis",
@@ -36,8 +36,8 @@
  },
  {
   "id": "c1",
-  "titre": "Chapitre 1 : Décider : un agent ou une équipe",
-  "note": "Chapitre 1 : décider entre un agent et une équipe, en voyant ce qui change vraiment, les signaux et contre-indications, ton coût de base et la grille de décision. Tu en sors avec ta grille de décision remplie, questions 1 à 6."
+  "titre": "Décider : un agent ou une équipe",
+  "note": "On apprend à décider entre un agent et une équipe, en voyant ce qui change vraiment, les signaux et contre-indications, ton coût de base et la grille de décision. Tu en sors avec ta grille de décision remplie, questions 1 à 6."
  },
  {
   "id": "un-ou-equipe",
@@ -107,12 +107,12 @@
  {
   "id": "preuve-grille",
   "titre": "Ta preuve pour continuer",
-  "note": "Pour continuer, apporte ta preuve : ta grille remplie avec preuve et statut, la mesure de base de ton agent seul, ta décision avec la marche refusée et ce qui la changerait, ton estimation de coût avec réveils et relances, et un critère de fin vérifiable sans l’agent. Montre : fais déposer la grille remplie, livrable du chapitre 1."
+  "note": "Pour continuer, apporte ta preuve : ta grille remplie avec preuve et statut, la mesure de base de ton agent seul, ta décision avec la marche refusée et ce qui la changerait, ton estimation de coût avec réveils et relances, et un critère de fin vérifiable sans l’agent. Montre : fais déposer la grille remplie, livrable de cette partie."
  },
  {
   "id": "c2",
-  "titre": "Chapitre 2 : Les huit formes d’orchestration",
-  "note": "Chapitre 2 : les huit formes d’orchestration, de P1 à P8, des formes où le code fixe l’ordre à celles où les agents transfèrent et partagent le travail. Tu repars avec ta fiche de forme et la raison de ton choix."
+  "titre": "Les huit formes d’orchestration",
+  "note": "Voici les huit formes d’orchestration, de P1 à P8, des formes où le code fixe l’ordre à celles où les agents transfèrent et partagent le travail. Tu repars avec ta fiche de forme et la raison de ton choix."
  },
  {
   "id": "formes-p1-p4",
@@ -122,7 +122,7 @@
  {
   "id": "formes-p5-p8",
   "titre": "P5 à P8 : les agents décident davantage",
-  "note": "Avec P5 à P8, les agents décident davantage : P5 orchestre des sous-tâches imprévues, P6 fait corriger par un évaluateur, P7 transfère la main à un autre agent ou à un humain, P8 partage un tableau de tâches à réserver. Tu gagnes en souplesse, mais tu paies plus en coût et en vérification. Pars du plus contrôlé, P5 avec des sous-agents qui lisent : c’est la forme du chapitre 3, et P8 correspond au Kanban Hermes et aux tâches Paperclip."
+  "note": "Avec P5 à P8, les agents décident davantage : P5 orchestre des sous-tâches imprévues, P6 fait corriger par un évaluateur, P7 transfère la main à un autre agent ou à un humain, P8 partage un tableau de tâches à réserver. Tu gagnes en souplesse, mais tu paies plus en coût et en vérification. Pars du plus contrôlé, P5 avec des sous-agents qui lisent : c’est la forme du chapitre « Déléguer et coordonner dans Hermes », et P8 correspond au Kanban Hermes et aux tâches Paperclip."
  },
  {
   "id": "combien-sous-agents",
@@ -151,8 +151,8 @@
  },
  {
   "id": "c3",
-  "titre": "Chapitre 3 : Déléguer dans Hermes",
-  "note": "Chapitre 3 : déléguer dans Hermes, en relisant tes bornes, en écrivant un brief en 8 rubriques, en lançant et suivant une délégation, puis en vérifiant le retour. Ton livrable : un brief et un retour vérifié, avec l’identifiant de la délégation."
+  "titre": "Déléguer dans Hermes",
+  "note": "On apprend à déléguer dans Hermes, en relisant tes bornes, en écrivant un brief en 8 rubriques, en lançant et suivant une délégation, puis en vérifiant le retour. Ton livrable : un brief et un retour vérifié, avec l’identifiant de la délégation."
  },
  {
   "id": "bornes",
@@ -196,8 +196,8 @@
  },
  {
   "id": "c4",
-  "titre": "Chapitre 4 : Coordonner plusieurs agents Hermes",
-  "note": "Chapitre 4 : coordonner plusieurs agents Hermes, de ce qu’un agent isole à la création d’un agent dédié, avec un gateway et une clé par agent, sous un seul orchestrateur. Ton livrable : ta carte de coordination."
+  "titre": "Coordonner plusieurs agents Hermes",
+  "note": "On apprend à coordonner plusieurs agents Hermes, de ce qu’un agent isole à la création d’un agent dédié, avec un gateway et une clé par agent, sous un seul orchestrateur. Ton livrable : ta carte de coordination."
  },
  {
   "id": "coordination-hermes",
@@ -237,12 +237,12 @@
  {
   "id": "preuve-coordination",
   "titre": "Ta preuve pour continuer",
-  "note": "Ta preuve pour continuer : les quatre mécanismes tranchés, ton agent relu (mode, diff, .env, mémoire), tes agents servis avec les codes 200 et 401 relevés, tes valeurs Kanban relues ou le Kanban écarté, et ton orchestrateur unique nommé. Montre : fais déposer la carte de coordination, livrable du chapitre 4."
+  "note": "Ta preuve pour continuer : les quatre mécanismes tranchés, ton agent relu (mode, diff, .env, mémoire), tes agents servis avec les codes 200 et 401 relevés, tes valeurs Kanban relues ou le Kanban écarté, et ton orchestrateur unique nommé. Montre : fais déposer la carte de coordination, livrable de cette partie."
  },
  {
   "id": "c5",
-  "titre": "Chapitre 5 : Paperclip, un plan de contrôle",
-  "note": "Chapitre 5 : Paperclip, un plan de contrôle, avec ses sept concepts en un schéma, puis la maturité, la sécurité et le choix de ton orchestrateur. Ton livrable : ta fiche de choix entre delegate_task, Kanban Hermes et Paperclip."
+  "titre": "Paperclip, un plan de contrôle",
+  "note": "Voici Paperclip, un plan de contrôle, avec ses sept concepts en un schéma, puis la maturité, la sécurité et le choix de ton orchestrateur. Ton livrable : ta fiche de choix entre delegate_task, Kanban Hermes et Paperclip."
  },
  {
   "id": "plan-controle",
@@ -292,12 +292,12 @@
  {
   "id": "cover-2",
   "titre": "Orchestrer des agents, partie 2 sur 2",
-  "note": "Voici la seconde partie du module Orchestration, les chapitres 6 à 9 : gouverner l’équipe. Tu vas installer Paperclip, fonder l’entreprise, brancher Hermes et garder la main."
+  "note": "Voici la seconde partie du module Orchestration : gouverner l’équipe. Tu vas installer Paperclip, fonder l’entreprise, brancher Hermes et garder la main."
  },
  {
   "id": "c6",
-  "titre": "Chapitre 6 : Installer et sécuriser Paperclip",
-  "note": "Chapitre 6 : installer et sécuriser Paperclip, en cinq leçons, depuis hPanel jusqu’à la mise à jour par paliers, en passant par le mode, le filtre /mcp et les sauvegardes. À la fin, tu as ta fiche d’installation et ta liste de contrôle cochée."
+  "titre": "Installer et sécuriser Paperclip",
+  "note": "On installe et on sécurise Paperclip, en cinq points, depuis hPanel jusqu’à la mise à jour par paliers, en passant par le mode, le filtre /mcp et les sauvegardes. À la fin, tu as ta fiche d’installation et ta liste de contrôle cochée."
  },
  {
   "id": "capture-hpanel",
@@ -337,12 +337,12 @@
  {
   "id": "preuve-installation",
   "titre": "Ta preuve pour continuer",
-  "note": "Pour continuer, ta fiche d’installation coche cinq points : elle est complète et datée, l’écart de mode est expliqué avec sa correction prête, la copie hors VPS existe avec la clé maître rangée à part, les réglages par défaut sont relevés et datés, et tes décisions de mise à jour et de télémétrie sont écrites. Aucun secret dedans : tu nommes les variables, jamais leur valeur. Dépose-la, c’est le livrable du chapitre 6."
+  "note": "Pour continuer, ta fiche d’installation coche cinq points : elle est complète et datée, l’écart de mode est expliqué avec sa correction prête, la copie hors VPS existe avec la clé maître rangée à part, les réglages par défaut sont relevés et datés, et tes décisions de mise à jour et de télémétrie sont écrites. Aucun secret dedans : tu nommes les variables, jamais leur valeur. Dépose-la, c’est le livrable de cette partie."
  },
  {
   "id": "c7",
-  "titre": "Chapitre 7 : Fonder l’entreprise, faire circuler",
-  "note": "Chapitre 7 : fonder l’entreprise et faire circuler le travail, des freins avant le premier réveil jusqu’aux routines, en passant par une tâche de bout en bout et un échec réel. Ton livrable : ta fiche de fondation et l’identifiant d’un run terminé (done)."
+  "titre": "Fonder l’entreprise, faire circuler",
+  "note": "On fonde l’entreprise et on fait circuler le travail, des freins avant le premier réveil jusqu’aux routines, en passant par une tâche de bout en bout et un échec réel. Ton livrable : ta fiche de fondation et l’identifiant d’un run terminé (done)."
  },
  {
   "id": "freins",
@@ -377,7 +377,7 @@
  {
   "id": "preuve-fondation",
   "titre": "Ta preuve pour continuer",
-  "note": "Pour continuer, ta fiche de fondation montre trois choses : un cap, c’est-à-dire un objectif mesurable et daté ; un responsable, ton premier agent relevé et borné ; des freins, avec un budget posé et des embauches approuvées. Dépose cette fiche : c’est le livrable du chapitre 7."
+  "note": "Pour continuer, ta fiche de fondation montre trois choses : un cap, c’est-à-dire un objectif mesurable et daté ; un responsable, ton premier agent relevé et borné ; des freins, avec un budget posé et des embauches approuvées. Dépose cette fiche : c’est le livrable de cette partie."
  },
  {
   "id": "organigramme",
@@ -456,8 +456,8 @@
  },
  {
   "id": "c8",
-  "titre": "Chapitre 8 : Brancher Hermes à Paperclip",
-  "note": "Chapitre 8 : brancher Hermes à Paperclip, en cinq leçons, du choix entre passerelle et local jusqu’aux trois secrets et à TLS, avec un agent dédié, un réseau interne isolé et hermes_gateway. Ton livrable : la preuve 200 et 401, et une tâche menée à done par Hermes."
+  "titre": "Brancher Hermes à Paperclip",
+  "note": "On branche Hermes à Paperclip, en cinq points, du choix entre passerelle et local jusqu’aux trois secrets et à TLS, avec un agent dédié, un réseau interne isolé et hermes_gateway. Ton livrable : la preuve 200 et 401, et une tâche menée à done par Hermes."
  },
  {
   "id": "adaptateur",
@@ -516,8 +516,8 @@
  },
  {
   "id": "c9",
-  "titre": "Chapitre 9 : Gouverner et fiabiliser l’équipe",
-  "note": "On ouvre le chapitre 9, gouverner et fiabiliser ton équipe, en cinq leçons : budgets et page Costs, approbations et moindre privilège, arrêt de l’équipe, échecs typiques et contrats, puis vérification et diagnostic. Ton livrable : ta fiche d’orchestration en 10 rubriques, relue à froid."
+  "titre": "Gouverner et fiabiliser l’équipe",
+  "note": "On passe à la dernière partie, gouverner et fiabiliser ton équipe, en cinq points : budgets et page Costs, approbations et moindre privilège, arrêt de l’équipe, échecs typiques et contrats, puis vérification et diagnostic. Ton livrable : ta fiche d’orchestration en 10 rubriques, relue à froid."
  },
  {
   "id": "barrieres",
@@ -632,7 +632,7 @@
  {
   "id": "fiche-10",
   "titre": "Ta fiche d’orchestration en 10 questions",
-  "note": "Ton livrable du chapitre : une fiche d’orchestration en 10 questions. Elle couvre le besoin, la forme, les agents, les moteurs, la source de vérité, les bornes, les budgets, les approbations, l’arrêt, et les identifiants de runs qui prouvent tout ça. Une fiche où tout est marqué « vérifié » sans aucune trace est incomplète : fais-la relire à froid par un regard neuf."
+  "note": "Ton livrable de cette partie : une fiche d’orchestration en 10 questions. Elle couvre le besoin, la forme, les agents, les moteurs, la source de vérité, les bornes, les budgets, les approbations, l’arrêt, et les identifiants de runs qui prouvent tout ça. Une fiche où tout est marqué « vérifié » sans aucune trace est incomplète : fais-la relire à froid par un regard neuf."
  },
  {
   "id": "mise-en-service",
@@ -657,6 +657,6 @@
  {
   "id": "ce-que-tu-sais",
   "titre": "Ce que tu sais faire maintenant",
-  "note": "Fais le bilan : chaque chapitre t’a laissé un livrable, de la grille de décision remplie au chapitre 1 jusqu’à ta fiche relue à froid au chapitre 9, en passant par un run mené jusqu’à done et la preuve 200 et 401. Et retiens ceci : le plus simple qui marche reste la meilleure orchestration."
+  "note": "Fais le bilan : chaque partie t’a laissé un livrable, de la grille de décision remplie jusqu’à ta fiche relue à froid, en passant par un run mené jusqu’à done et la preuve 200 et 401. Et retiens ceci : le plus simple qui marche reste la meilleure orchestration."
  }
 ]
