@@ -1,0 +1,657 @@
+[
+ {
+  "id": "cover-1",
+  "titre": "Orchestrer des agents, partie 1 sur 2",
+  "note": "Voici la première partie du module Orchestration multi-agent : orchestrer des agents, du chapitre 0 au chapitre 5. Tu vas apprendre à décider entre un agent et une équipe, à déléguer dans Hermes et à comprendre Paperclip."
+ },
+ {
+  "id": "c0",
+  "titre": "Chapitre 0 : Démarrer avant d’orchestrer",
+  "note": "Chapitre 0 : démarrer avant d’orchestrer, avec la vidéo d’ouverture, ce que tu vas construire, les prérequis et les versions testées. Tu en sors avec ton journal de départ, où tu notes les versions relevées chez toi."
+ },
+ {
+  "id": "ou-chaque-geste",
+  "titre": "Chaque geste a son endroit",
+  "note": "Chaque geste a son endroit : ton ordinateur, hPanel et ton VPS Hostinger, puis le conteneur Hermes et le conteneur Paperclip. Une commande tapée au mauvais endroit ne change rien, ou change un autre agent : le terminal du conteneur agit dans le conteneur, la console de l’hôte agit sur le VPS. Montre : ouvre hPanel, Docker Manager, puis le terminal du conteneur Hermes, et compare l’invite de l’hôte à celle du conteneur."
+ },
+ {
+  "id": "question-module",
+  "titre": "La question qui guide tout le module",
+  "note": "Tout le module tient en cinq questions : qui décide, qui exécute, qui vérifie, combien cela coûte et comment on arrête. Les trois premières parlent des rôles, les deux dernières sont tes garde-fous. Montre : fais répondre chacun aux cinq questions sur son propre besoin, puis reviens-y en fin de module."
+ },
+ {
+  "id": "quatre-familles",
+  "titre": "Quatre familles d’outils d’orchestration",
+  "note": "Voici la carte du module, en quatre familles d’outils. Dans un agent, delegate_task et ses sous-agents au chapitre 3 ; entre agents Hermes, les agents dédiés, le Kanban et les messages au chapitre 4 ; au-dessus, Paperclip comme plan de contrôle, des chapitres 5 à 9 ; et les protocoles MCP et A2A en ressource. Montre : place sur la carte chaque outil que les élèves ont déjà touché."
+ },
+ {
+  "id": "prerequis",
+  "titre": "Réunir les prérequis avant de construire",
+  "note": "Avant de construire, réunis cinq prérequis : ton VPS, Hermes et Desktop en place, un plafond fixé chez ton fournisseur avec un budget de test décidé, l’accès à hPanel et une sauvegarde hors du VPS. Il te faut aussi Paperclip installé ou prêt à l’être, et un navigateur sans remplissage automatique. Montre : coche la liste à voix haute avant d’ouvrir hPanel."
+ },
+ {
+  "id": "releve-version",
+  "titre": "Relève ta version avant d’agir",
+  "note": "Avant d’agir, relève tes versions. Pour Hermes, tape hermes --version dans le shell du conteneur et compare avec la page Releases ; pour Paperclip, lis l’étiquette de l’image avec docker ps sur le VPS, car /api/health ne donne qu’un commit. Note les deux numéros dans ton journal : ce module a été testé avec Paperclip v2026.1214.0 et Hermes Agent v1.0.8. En cas d’écart, lis les notes de version avant de suivre une leçon à la lettre."
+ },
+ {
+  "id": "c1",
+  "titre": "Chapitre 1 : Décider : un agent ou une équipe",
+  "note": "Chapitre 1 : décider entre un agent et une équipe, en voyant ce qui change vraiment, les signaux et contre-indications, ton coût de base et la grille de décision. Tu en sors avec ta grille de décision remplie, questions 1 à 6."
+ },
+ {
+  "id": "un-ou-equipe",
+  "titre": "Une équipe multiplie contextes et tokens",
+  "note": "Un agent seul travaille dans un seul contexte, avec une boucle : réfléchir, agir, observer, reprendre. Une équipe ajoute un orchestrateur, des agents aux contextes séparés, des tâches partagées et un vérificateur, et chaque agent ne voit que ce qu’on lui écrit. Selon Anthropic (juin 2025), un agent consomme environ 4 fois les tokens d’un chat, une équipe environ 15 fois. Attention : c’est 15 fois un chat, pas 15 fois un agent."
+ },
+ {
+  "id": "trois-montages",
+  "titre": "Une mission, trois montages",
+  "note": "Même mission, trois montages : suivre chaque semaine les prix des boulangeries voisines de la Boulangerie Durand. Un workflow suit l’ordre fixé par le code, un agent choisit son chemin selon ce qu’il trouve, une équipe répartit la lecture avec un seul rédacteur. Pars du workflow et ne monte d’un cran que si la marche du dessous a échoué sur des essais réels. Montre : demande quel montage suffit ici (le workflow, si les sites sont connus d’avance)."
+ },
+ {
+  "id": "circulation-travail",
+  "titre": "Comment le travail circule en équipe",
+  "note": "En équipe, le travail circule en cinq étapes : l’orchestrateur découpe le but en tâches, un seul travailleur réserve chaque tâche, il l’exécute dans son propre contexte, puis écrit le résultat dans l’état partagé. La cinquième étape est celle qu’on oublie : une vérification décide si c’est terminé. Montre : suis une tâche de la Boulangerie Durand à travers les cinq étapes."
+ },
+ {
+  "id": "brigade",
+  "titre": "Le chef répartit, le passe vérifie",
+  "note": "Une image pour démarrer, la brigade de cuisine : toi, tu es le patron, le conseil qui valide menu et dépenses ; le chef est l’orchestrateur ; le rail des bons, ce sont les tâches ; « Oui chef ! », c’est la réservation ; la fiche technique, le brief ; un poste séparé, un contexte séparé. Le passe, c’est la vérification : on goûte avant d’envoyer au client. La slide suivante montre où cette image trompe."
+ },
+ {
+  "id": "analogie-trompe",
+  "titre": "Où l’analogie trompe",
+  "note": "L’analogie trompe sur trois points. Un agent n’a pas de mémoire : il ne retient que ce qu’on lui a écrit et repart de zéro d’un service à l’autre. Les agents sont des clones, même modèle et mêmes angles morts, donc leur accord n’est pas une preuve ; et chaque mot lu ou écrit coûte. Garde la brigade pour comprendre les rôles, jamais pour estimer le coût ou la fiabilité."
+ },
+ {
+  "id": "idees-fausses",
+  "titre": "Quatre idées fausses à écarter",
+  "note": "Écarte tout de suite quatre idées fausses : plus d’agents ne rend pas plus intelligent, les agents ne se parlent pas tout seuls, un sous-agent ne sait pas ce que tu sais, et une équipe ne se surveille pas seule. Montre : demande à la salle laquelle elle croyait vraie avant le module."
+ },
+ {
+  "id": "cout-tokens",
+  "titre": "Ce que coûte une équipe, en tokens",
+  "note": "Prends un chat comme unité : un agent seul consomme environ 4 fois plus de tokens, une équipe environ 15 fois plus. Comparée à un agent seul, une équipe coûte donc environ 3,75 fois plus, pas 15 fois, et ce ratio reste approximatif. Ces chiffres d’Anthropic, tirés de son système de recherche multi-agent, sont un ordre de grandeur, pas ta facture."
+ },
+ {
+  "id": "six-signaux",
+  "titre": "Six signaux pour plusieurs agents",
+  "note": "Six signaux peuvent justifier plusieurs agents : des lectures en parallèle, des contextes à séparer, une vérification neuve sans l’historique, un prompt surchargé, des droits distincts et un besoin de gouvernance. Un signal se constate sur des essais réels : imaginé, il ne justifie rien. Et aucun signal ne l’emporte sur une contre-indication forte, comme un travail séquentiel ou des écritures concurrentes."
+ },
+ {
+  "id": "rester-un-agent",
+  "titre": "Cinq raisons de rester à un agent",
+  "note": "Cinq contre-indications te gardent à un seul agent : un travail très séquentiel, l’écriture d’un même livrable, un contexte fortement partagé, une tâche de faible valeur, ou aucune vérification possible. En face de chacune, tu as quoi faire plutôt, par exemple plusieurs lecteurs mais un seul écrivain. Une seule contre-indication forte suffit. Montre : un travail séquentiel de la Boulangerie Durand, la commande, puis la facture, puis la relance."
+ },
+ {
+  "id": "formule-cout",
+  "titre": "Ton coût mensuel en une formule",
+  "note": "Ton coût mensuel tient en une formule : le coût d’un run, multiplié par tes runs du mois, plus une marge. Le run compte l’orchestrateur, chaque sous-agent et les appels auxiliaires ; les runs incluent tes demandes, les réveils automatiques et les relances ; la marge couvre l’imprévu, bornée par un plafond chez le fournisseur, sans lequel un agent dépasse l’estimation sans prévenir. Montre : lance une demande avec --usage-file et lis le JSON produit."
+ },
+ {
+  "id": "escalier",
+  "titre": "Monte d’une marche, preuve à l’appui",
+  "note": "Monte d’une marche seulement avec une preuve : un appel au modèle bien préparé, puis un workflow écrit d’avance, un agent Hermes outillé et borné, des sous-agents surtout en lecture, et enfin des agents durables sous un plan de contrôle. Pour la plupart de tes besoins, la marche 3, l’agent Hermes outillé et borné, est le bon point de départ. Si tu ne peux pas dire ce qu’a donné la marche du dessous sur tes essais, tu en as sauté une."
+ },
+ {
+  "id": "consensus-2026",
+  "titre": "Plusieurs réfléchissent, un seul écrit",
+  "note": "En 2025, on jugeait plus fiable un agent sur un seul fil. Le consensus de 2026 : plusieurs agents lisent et relisent, mais un seul écrit, et les essaims non structurés restent surtout une distraction. Montre : le lien avec la contre-indication « écriture d’un même livrable », vue un peu plus tôt."
+ },
+ {
+  "id": "grille-decision",
+  "titre": "Cinq questions avant d’ajouter un agent",
+  "note": "Avant d’ajouter un agent, passe ton besoin dans ces cinq questions, dans l’ordre. Chemin connu d’avance, fais un workflow ; agent seul qui n’échoue pas sur tes essais, garde-le ; pas de vrai signal, améliore-le ; garde-fous non passés, écarte l’idée ; enfin, selon la gouvernance, reste dans Hermes ou passe à Paperclip. Choisis la forme la moins structurée qui répond au besoin. Montre : passe le besoin d’un élève dans la grille, à voix haute."
+ },
+ {
+  "id": "preuve-grille",
+  "titre": "Ta preuve pour continuer",
+  "note": "Pour continuer, apporte ta preuve : ta grille remplie avec preuve et statut, la mesure de base de ton agent seul, ta décision avec la marche refusée et ce qui la changerait, ton estimation de coût avec réveils et relances, et un critère de fin vérifiable sans l’agent. Montre : fais déposer la grille remplie, livrable du chapitre 1."
+ },
+ {
+  "id": "c2",
+  "titre": "Chapitre 2 : Les huit formes d’orchestration",
+  "note": "Chapitre 2 : les huit formes d’orchestration, de P1 à P8, des formes où le code fixe l’ordre à celles où les agents transfèrent et partagent le travail. Tu repars avec ta fiche de forme et la raison de ton choix."
+ },
+ {
+  "id": "formes-p1-p4",
+  "titre": "P1 à P4 : le code fixe l’enchaînement",
+  "note": "Les quatre premières formes sont des workflows : le code fixe l’ordre, le modèle remplit chaque case. P1 enchaîne des étapes fixes, P2 aiguille vers un seul spécialiste, P3 découpe en parties indépendantes puis fusionne, P4 fait voter plusieurs essais ; chacune a son risque, de l’erreur qui se propage aux erreurs identiques. Commence par elles. Montre : un besoin de la Boulangerie Durand pour chaque forme, par exemple P2 pour trier les messages clients par type."
+ },
+ {
+  "id": "formes-p5-p8",
+  "titre": "P5 à P8 : les agents décident davantage",
+  "note": "Avec P5 à P8, les agents décident davantage : P5 orchestre des sous-tâches imprévues, P6 fait corriger par un évaluateur, P7 transfère la main à un autre agent ou à un humain, P8 partage un tableau de tâches à réserver. Tu gagnes en souplesse, mais tu paies plus en coût et en vérification. Pars du plus contrôlé, P5 avec des sous-agents qui lisent : c’est la forme du chapitre 3, et P8 correspond au Kanban Hermes et aux tâches Paperclip."
+ },
+ {
+  "id": "combien-sous-agents",
+  "titre": "Combien de sous-agents, pour quoi ?",
+  "note": "Combien de sous-agents lancer ? Selon les repères publiés par Anthropic en juin 2025 : un agent seul et quelques appels d’outils pour une question simple, 2 à 4 sous-agents pour une comparaison directe, plus de 10 aux rôles bien séparés pour une recherche complexe. Écris cette échelle d’effort dans le brief de ton orchestrateur, sinon il lance trop de monde : les premiers prototypes d’Anthropic lançaient 50 sous-agents pour une question simple."
+ },
+ {
+  "id": "risque-cout",
+  "titre": "Comparer risque et coût relatif",
+  "note": "Chaque forme a son risque principal et son coût relatif : faible et prévisible pour la chaîne et le routeur, élevé pour l’orchestrateur, moyen à chaque tour pour l’évaluateur, variable pour le découpage, le vote, le transfert et le tableau. Ce coût relatif est un ordre de grandeur, pas un prix : pose un plafond avant tout essai. Montre : place la forme choisie par chacun sur une ligne du tableau."
+ },
+ {
+  "id": "combiner",
+  "titre": "Combiner sans sur-construire",
+  "note": "Pour combiner des formes sans sur-construire, suis cinq règles. La première commande les autres : pars de la forme la plus simple. Ensuite, n’ajoute une forme que pour une limite observée, garde un seul écrivain du livrable final, désigne un seul orchestrateur, et mesure qualité et coût avant d’étendre."
+ },
+ {
+  "id": "pattern-mal-choisi",
+  "titre": "Repérer un pattern mal choisi",
+  "note": "Un pattern mal choisi se repère à ses symptômes. Des morceaux incompatibles trahissent un découpage sur des parts dépendantes ; des transferts en boucle, un P7 sans responsable écrit ; des votants unanimes mais faux, des votants identiques ; des corrections sans fin, un P6 sans grille ni plafond ; une facture élevée pour une question simple, de la sur-délégation. Vérifie d’abord le brief, et change de forme seulement si le symptôme persiste."
+ },
+ {
+  "id": "preuve-forme",
+  "titre": "Ta preuve : nommer et justifier",
+  "note": "Ta preuve pour ce chapitre : nommer ta forme, de P1 à P8, et la justifier par écrit. Précise aussi qui, seul, écrit le livrable final, et quelle forme plus simple tu as écartée, et pourquoi. Montre : fais écrire la phrase « Ma forme… » en une ligne, puis relis-la à deux."
+ },
+ {
+  "id": "c3",
+  "titre": "Chapitre 3 : Déléguer dans Hermes",
+  "note": "Chapitre 3 : déléguer dans Hermes, en relisant tes bornes, en écrivant un brief en 8 rubriques, en lançant et suivant une délégation, puis en vérifiant le retour. Ton livrable : un brief et un retour vérifié, avec l’identifiant de la délégation."
+ },
+ {
+  "id": "bornes",
+  "titre": "Relis tes bornes, ne les retiens pas",
+  "note": "Tes bornes de délégation, ne les retiens pas : relis-les dans le shell du conteneur Hermes, dans l’agent qui délègue, avec les trois commandes hermes config get. Note tes valeurs pour les itérations par enfant, les enfants simultanés et la profondeur. Une clé jamais posée affiche null, donc aucun plafond : depuis Hermes v1.0.0, un sous-agent n’a plus de plafond d’étapes par défaut. Par défaut aussi, 10 enfants tournent à la fois et un enfant ne délègue pas à son tour."
+ },
+ {
+  "id": "brief",
+  "titre": "L’enfant ne reçoit que ton brief",
+  "note": "L’enfant ne reçoit que ton brief, jamais ton historique : « Vérifie les sources dont on a parlé » ne lui dit rien. Un brief complet tient en 8 rubriques : l’objectif va dans goal, le contexte, les sources, le périmètre et le critère de fin dans context, le format de sortie dans output_schema, et le budget est une borne de config. Huitième rubrique, avant d’envoyer : un inconnu comprendrait-il ce brief sans rien d’autre ?"
+ },
+ {
+  "id": "delegate-task",
+  "titre": "Un appel delegate_task, quatre champs",
+  "note": "Un appel delegate_task se résume à quatre champs : goal, le résultat attendu et seul champ obligatoire ; context, tout ce que l’enfant doit savoir ; output_schema, les champs à rendre ; et action, spawn par défaut, ou list, steer, stop et continue. Les trois premiers se donnent par enfant dans la liste tasks, et l’enfant hérite des outils du parent, moins les outils bloqués. Montre : un appel réel avec un goal et un output_schema de la Boulangerie Durand."
+ },
+ {
+  "id": "enfant-interdits",
+  "titre": "Ce que l’enfant ne peut pas faire",
+  "note": "Un enfant ne peut pas tout faire : il ne délègue pas à son tour, ne te pose pas de question, n’écrit pas en mémoire, n’envoie pas de message et ne planifie pas de tâche. L’outil desktop_project lui est aussi bloqué. S’il est coupé par un crash, il reprend avec l’action continue au lieu de tout recommencer ; delegation.auto_resume fait cette reprise seul, mais il est désactivé par défaut."
+ },
+ {
+  "id": "verifier-retour",
+  "titre": "Vérifier le retour avant d’intégrer",
+  "note": "Avant d’intégrer un retour, vérifie-le en cinq étapes. Lis l’état du retour et sa raison de sortie, contrôle que le format attendu est respecté et les limites tenues, puis lis la transcription de l’enfant et vérifie le résultat dans sa source. Ensuite seulement, tu reprends, tu réorientes ou tu arrêtes, et tu consignes ta décision. Montre : un vrai retour de délégation, lu champ par champ."
+ },
+ {
+  "id": "deleguer-ou-coder",
+  "titre": "delegate_task ou execute_code",
+  "note": "delegate_task lance une boucle LLM complète : c’est cher en tokens, mais c’est fait pour juger, comparer ou résumer. execute_code ne fait tourner que du Python, pour peu de tokens, avec un script, des appels et une sortie plafonnés : parfait pour compter, extraire ou renommer. Retiens la règle : le jugement va à delegate_task, la mécanique à execute_code."
+ },
+ {
+  "id": "delegation-ratee",
+  "titre": "Reconnaître une délégation ratée",
+  "note": "Une délégation ratée se reconnaît à des signes observables. Des affirmations sans citation : complète le brief et relance. Un retour tronqué, plafond atteint : découpe ou précise la fin ; une erreur d’outil au lancement : réduis le lot ; une commande refusée : confie le geste au parent ; une limite d’usage : arrête les relances et regarde ton quota. Un statut terminé ne veut pas dire correct, et voter ne corrige pas un brief incomplet."
+ },
+ {
+  "id": "c4",
+  "titre": "Chapitre 4 : Coordonner plusieurs agents Hermes",
+  "note": "Chapitre 4 : coordonner plusieurs agents Hermes, de ce qu’un agent isole à la création d’un agent dédié, avec un gateway et une clé par agent, sous un seul orchestrateur. Ton livrable : ta carte de coordination."
+ },
+ {
+  "id": "coordination-hermes",
+  "titre": "Hermes : quatre façons de coordonner",
+  "note": "Hermes offre quatre façons de coordonner : delegate_task et ses sous-agents éphémères, les agents dédiés nommés et persistants, le Kanban et ses cartes durables, et les messages entre agents. Un seul gateway sert tous tes agents, avec une API serveur sur le port 8642, non publiée : chaque agent a son préfixe /p/<agent>/ et sa propre clé, qui n’ouvre que ce préfixe. Montre : un 200 avec la bonne clé, puis un 401 avec la clé d’un autre agent."
+ },
+ {
+  "id": "agent-isole",
+  "titre": "Ce qu’un agent isole vraiment",
+  "note": "Un agent dédié a vraiment à lui son config.yaml, son .env, son SOUL.md, sa mémoire, ses skills, ses sessions et ses cron, dans son dossier sous ~/.hermes/profiles/. Il partage en revanche le gateway, avec des identifiants séparés, le compte système, les fichiers du conteneur et les connexions OAuth de tes abonnements. Ce n’est donc pas un bac à sable de sécurité. Montre : la liste des dossiers de ~/.hermes/profiles/ sur le VPS."
+ },
+ {
+  "id": "capture-agents-hermes",
+  "titre": "Créer l’agent dédié depuis la page Agents",
+  "note": "Sur la page Agents, repère trois choses : l’agent par défaut, celui avec qui tu parles ; le bouton « Create agent », où naît ton agent dédié ; et les comptes IA, partagés par tous tes agents. Tu peux aussi créer l’agent dédié avec la commande hermes profile. Le gateway n’apparaît pas ici : un seul sert tous tes agents, chacun avec sa clé."
+ },
+ {
+  "id": "kanban",
+  "titre": "Kanban : des cartes et un distributeur",
+  "note": "Le Kanban, ce sont des cartes et un distributeur, qui tourne dans le gateway et passe toutes les 60 secondes. Une carte va de « à faire » (todo, ready) à « en cours » (running), puis à « fait » (done), et le worker la termine par complete, review ou block. Borne chaque agent à une carte en cours, et coupe le découpage automatique."
+ },
+ {
+  "id": "personne-pour-oui",
+  "titre": "Quand personne n’est là pour dire oui",
+  "note": "Quand personne n’est là pour dire oui, via l’API serveur, un webhook, un cron ou un réveil Kanban, Hermes refuse par défaut : approvals.unattended_mode vaut deny. Un tour lancé sans humain ne fait jamais de merge, de release ni de push sur main. Retiens deux exceptions : hermes -z, le mode one-shot, contourne les approbations, et l’adaptateur hermes_local de Paperclip lance Hermes avec --yolo, sans approbation."
+ },
+ {
+  "id": "un-orchestrateur",
+  "titre": "Un seul orchestrateur à la fois",
+  "note": "Un seul orchestrateur à la fois : si Paperclip distribue le travail, Hermes l’exécute, et sa délégation, son Kanban et son bot-chat restent bornés. Deux chefs, ce sont des plats en double : la double orchestration cache à la fois du travail et des coûts. Montre : raconte le cas des deux chefs qui envoient le même plat."
+ },
+ {
+  "id": "coordination-defaillante",
+  "titre": "Reconnaître une coordination défaillante",
+  "note": "Une coordination défaillante se voit vite : une carte figée en ready, un agent sans validation, probablement créé sans --clone, ou une API qui répond 401 parce que tu utilises la clé d’un autre agent. Deux autres signes doivent t’alerter : des bots qui s’écrivent en boucle, et un travail fait deux fois, signe d’une double orchestration."
+ },
+ {
+  "id": "preuve-coordination",
+  "titre": "Ta preuve pour continuer",
+  "note": "Ta preuve pour continuer : les quatre mécanismes tranchés, ton agent relu (mode, diff, .env, mémoire), tes agents servis avec les codes 200 et 401 relevés, tes valeurs Kanban relues ou le Kanban écarté, et ton orchestrateur unique nommé. Montre : fais déposer la carte de coordination, livrable du chapitre 4."
+ },
+ {
+  "id": "c5",
+  "titre": "Chapitre 5 : Paperclip, un plan de contrôle",
+  "note": "Chapitre 5 : Paperclip, un plan de contrôle, avec ses sept concepts en un schéma, puis la maturité, la sécurité et le choix de ton orchestrateur. Ton livrable : ta fiche de choix entre delegate_task, Kanban Hermes et Paperclip."
+ },
+ {
+  "id": "plan-controle",
+  "titre": "Un plan de contrôle, pas un agent",
+  "note": "Paperclip n’est pas un agent, c’est un plan de contrôle : il organise, réveille, surveille et freine tes agents. Ce n’est ni un chatbot, ni un framework, ni un workflow builder. Retiens l’image : Hermes est un employé, Paperclip est l’entreprise."
+ },
+ {
+  "id": "problemes-resolus",
+  "titre": "Les problèmes que Paperclip résout",
+  "note": "Paperclip répond à des problèmes vécus : vingt terminaux d’agents ouverts deviennent des tâches et des sessions persistantes, le contexte à répéter s’attache au projet et à l’objectif, les instructions éparpillées se réunissent dans un organigramme avec ses validations. Les coûts qui dérapent rencontrent budgets et arrêt automatique, le travail récurrent passe en réveils et routines. Côté technique : un serveur Node.js, une interface React, une base PostgreSQL embarquée par défaut, open source sous licence MIT."
+ },
+ {
+  "id": "paperclip-entreprise",
+  "titre": "Paperclip parle entreprise",
+  "note": "Paperclip parle entreprise. L’organisation, c’est ton entreprise d’agents, dont le nom coiffe la barre latérale ; les agents sont tes employés, chacun branché sur un moteur ; les tâches sont des tickets ; Inbox réunit approbations et problèmes ; le journal regroupe Activity, Runs, Costs et Budgets. Toi, tu es le conseil : tu approuves dans Inbox et tu arrêtes. Montre : la barre latérale de l’instance, en pointant chaque mot."
+ },
+ {
+  "id": "quatre-concepts",
+  "titre": "Quatre concepts qui organisent le travail",
+  "note": "Quatre concepts organisent le travail : l’organisation contient objectif, équipe, tâches et budget ; l’agent est un employé IA avec un rôle, un manager et un budget ; la tâche est un ticket réservé par un seul agent à la fois ; le réveil est une fenêtre d’exécution, après quoi l’agent se rendort. La minuterie de réveil est désactivée par défaut, et minuterie coupée ne veut pas dire pause. Rien à voir avec le /loop de Hermes."
+ },
+ {
+  "id": "deux-mecanismes",
+  "titre": "Un mot, deux mécanismes",
+  "note": "Un même mot, deux mécanismes. Dans Hermes, /loop relance la conversation : c’est un rappel de session, qui a succédé à l’ancien /heartbeat, et /loop status liste ceux en cours. Dans Paperclip, le heartbeat est une minuterie qui réveille l’agent, et chaque réveil est un run complet, avec son coût : laisse-la éteinte tant que rien ne l’exige."
+ },
+ {
+  "id": "prise-freins",
+  "titre": "Une prise et deux freins",
+  "note": "Une prise et deux freins. L’adaptateur relie chaque agent à son moteur, car Paperclip ne fait tourner aucun modèle. Le budget alerte à 80 % et met en pause à 100 %, par organisation et par agent ; l’approbation exige ton oui pour la stratégie du CEO, une embauche ou une dépense. Sur une organisation neuve, ces freins sont ouverts : à toi de les serrer avant le premier réveil."
+ },
+ {
+  "id": "briques",
+  "titre": "Six briques autour d’une tâche",
+  "note": "Six briques entourent la tâche : l’objectif, un cap mesurable ; le projet, un chantier et son dossier ; la routine, le travail qui revient ; le skill, un savoir-faire réutilisable ; le journal Activity, qui fait quoi et quand ; les secrets, des clés passées par référence. Exemple : objectif « Publier chaque mois une synthèse de veille relue », projet « Veille documentaire », tâche « Rédiger la synthèse ». Montre : la page Secrets et ses colonnes Provided by et Used by, si l’instance est à jour."
+ },
+ {
+  "id": "sante-instance",
+  "titre": "Relève la santé de ton instance",
+  "note": "Avant de confier du travail, relève trois voyants. Ta version doit être au moins la dernière stable de la page Releases ; l’inscription, ouverte par défaut, se ferme avec PAPERCLIP_AUTH_DISABLE_SIGN_UP=true ; la télémétrie, anonyme et active par défaut, se décide en connaissance de cause, et PAPERCLIP_TELEMETRY_DISABLED=1 la coupe. Un voyant au rouge : aucun travail confié avant de l’avoir réglé."
+ },
+ {
+  "id": "quel-outil",
+  "titre": "Quel outil pour quel besoin ?",
+  "note": "Lis l’arbre de haut en bas et arrête-toi au premier oui. Une sous-tâche ponctuelle, lire, chercher puis résumer : delegate_task, qui rend un résumé et disparaît. Du travail durable sur une machine, avec plusieurs agents Hermes : le Kanban Hermes ; plusieurs moteurs, des budgets et des approbations sous un même conseil : Paperclip. Quel que soit ton choix, garde un seul orchestrateur."
+ },
+ {
+  "id": "cover-2",
+  "titre": "Orchestrer des agents, partie 2 sur 2",
+  "note": "Voici la seconde partie du module Orchestration, les chapitres 6 à 9 : gouverner l’équipe. Tu vas installer Paperclip, fonder l’entreprise, brancher Hermes et garder la main."
+ },
+ {
+  "id": "c6",
+  "titre": "Chapitre 6 : Installer et sécuriser Paperclip",
+  "note": "Chapitre 6 : installer et sécuriser Paperclip, en cinq leçons, depuis hPanel jusqu’à la mise à jour par paliers, en passant par le mode, le filtre /mcp et les sauvegardes. À la fin, tu as ta fiche d’installation et ta liste de contrôle cochée."
+ },
+ {
+  "id": "capture-hpanel",
+  "titre": "Paperclip est dans le catalogue Docker",
+  "note": "Cette capture de hPanel montre la page Catalogue du Gestionnaire Docker : la rubrique Agents IA n’existe plus, Paperclip se déploie d’ici. Le repère 1 désigne le Catalogue, le 2 la catégorie IA/ML et la recherche « Paperclip », le 3 la carte Paperclip et son bouton « Sélectionner », qui ouvre le formulaire de déploiement : nom, e-mail et mot de passe admin obligatoires, clés Anthropic, OpenAI, Gemini et Cursor facultatives. Montre : ouvre hPanel et suis les trois repères."
+ },
+ {
+  "id": "topologie",
+  "titre": "Une seule porte d’entrée : Traefik",
+  "note": "Sur ce schéma, tu vois que tout entre par une seule porte : Traefik, sur le port 443, termine le HTTPS avec des certificats Let’s Encrypt. Le conteneur Paperclip porte l’interface, l’API et la base embarquée, avec le volume ./data pour la base, les secrets et les sauvegardes ; l’API de Hermes écoute sur le port 8642, sans port publié. Le réseau interne agents-bridge n’a aucune route vers Internet, et l’adaptateur hermes_gateway refuse le HTTP vers un hôte non local : Paperclip joint Hermes en HTTPS ou par un relais loopback."
+ },
+ {
+  "id": "trois-configurations",
+  "titre": "Trois configurations de déploiement",
+  "note": "La documentation de Paperclip décrit trois configurations : local_trusted pour ton seul ordinateur, sans login ; authenticated + private pour un LAN, un VPN ou Tailscale, avec des hôtes autorisés ; authenticated + public pour Internet, avec une adresse publique explicite. Settings affiche le mode de ton instance, par exemple « Authenticated private ». Retiens la règle : le mode déclaré doit décrire l’exposition réelle, et une instance publiée en mode private est à corriger."
+ },
+ {
+  "id": "trois-copies",
+  "titre": "Trois copies, dont une hors du VPS",
+  "note": "Garde trois copies, dont une hors du VPS. Les sauvegardes intégrées tournent toutes les heures et restent 30 jours dans data/backups, mais sur le même disque ; le snapshot Hostinger prend tout le serveur avant chaque mise à jour ; la troisième copie vit sur ton ordinateur, avec la clé master.key à part, sans laquelle les secrets sont illisibles. Une sauvegarde ne compte que si tu as déjà restauré avec elle. Montre : une restauration testée sur une instance jetable."
+ },
+ {
+  "id": "paliers",
+  "titre": "Mettre à jour Paperclip par paliers",
+  "note": "Avant tout : snapshot du VPS, sauvegarde de la base et notes de chaque version franchie. Palier 1, v2026.1012.0 : arrête tous les anciens processus, dans Docker un docker compose stop, car les verrous ont changé ; palier 2, v2026.1117.0 : le redémarrage automatique du conteneur devient obligatoire ; palier 3, v2026.1202.0 : la requête SQL des comptes en double doit ne rien renvoyer, et tu retires les variables ACPX_AUTH_*. Après, exige un vrai run dont les fichiers sont enregistrés : une réponse du modèle ne suffit pas."
+ },
+ {
+  "id": "mettre-a-jour",
+  "titre": "Mettre à jour sans se piéger",
+  "note": "Quatre étapes, dans l’ordre. D’abord, vérifie le snapshot, tes copies et la clé maître ; ensuite, lis les notes de version et les guides de migration jusqu’à la version cible, dont la page Update Paperclip de la doc. Puis, dans le Gestionnaire Docker, choisis « Mettre à jour » dans le menu du projet, en conservant le volume ; enfin, revérifie la version, les accès et les réglages."
+ },
+ {
+  "id": "installation-fragile",
+  "titre": "Reconnaître une installation fragile",
+  "note": "Ce tableau liste six signes d’une installation fragile, chacun avec sa correction. Sur v2026.1214.0, un nouvel agent accepte 20 runs simultanés sans délai de run, le budget est ouvert, les embauches passent sans approbation, et sur l’image officielle l’inscription est ouverte : ferme-la avec PAPERCLIP_AUTH_DISABLE_SIGN_UP=true. Depuis v2026.1001.0, le full auto est actif par défaut : pose les freins avant le premier réveil. Relève tes propres réglages par défaut, ils changent d’une version à l’autre."
+ },
+ {
+  "id": "preuve-installation",
+  "titre": "Ta preuve pour continuer",
+  "note": "Pour continuer, ta fiche d’installation coche cinq points : elle est complète et datée, l’écart de mode est expliqué avec sa correction prête, la copie hors VPS existe avec la clé maître rangée à part, les réglages par défaut sont relevés et datés, et tes décisions de mise à jour et de télémétrie sont écrites. Aucun secret dedans : tu nommes les variables, jamais leur valeur. Dépose-la, c’est le livrable du chapitre 6."
+ },
+ {
+  "id": "c7",
+  "titre": "Chapitre 7 : Fonder l’entreprise, faire circuler",
+  "note": "Chapitre 7 : fonder l’entreprise et faire circuler le travail, des freins avant le premier réveil jusqu’aux routines, en passant par une tâche de bout en bout et un échec réel. Ton livrable : ta fiche de fondation et l’identifiant d’un run terminé (done)."
+ },
+ {
+  "id": "freins",
+  "titre": "Freins à poser avant le premier réveil",
+  "note": "Le dernier écran de l’assistant réveille l’agent : pose ces quatre freins avant. Coupe Skip permissions côté Claude et Bypass sandbox côté Codex, activés d’office ; pose un plafond bas par organisation, par agent et chez le fournisseur ; active l’approbation des embauches, éteinte par défaut, fais approuver la stratégie du CEO et limite à un run à la fois. Enfin, depuis v2026.1202.0, une instance authentifiée à URL publique sert /mcp/paperclip sans interrupteur : bloque au proxy tout /mcp et les deux /.well-known/oauth-*."
+ },
+ {
+  "id": "assistant-ecrans",
+  "titre": "L’assistant de création, écran par écran",
+  "note": "Voici trois écrans réels de l’assistant de création : le nom, qui crée l’organisation dès ce premier écran ; le premier agent, un CEO proposé d’office ; le moteur, Claude ou OpenAI, par clé API ou par abonnement. Le quatrième écran, Review, n’a pas de capture : il demande un compte Claude ou OpenAI connecté ; selon les notes de version, l’assistant finit ensuite dans un chat avec ton premier agent. Attention, ce dernier clic réveille l’agent tout de suite, sans objectif ni budget : pose les freins d’abord."
+ },
+ {
+  "id": "laisse-ouvert",
+  "titre": "Ce que l’assistant laisse ouvert",
+  "note": "Sur v2026.1214.0, l’assistant laisse cinq réglages ouverts : un budget sans plafond mensuel, l’approbation des embauches désactivée, aucun objectif, un CEO avec des instructions de 20 mots, et Skip permissions ou Bypass sandbox actif. Tes gestes : un plafond, par exemple 10 $, l’approbation activée et relue après rechargement, un objectif mesurable et daté, des instructions écrites dans l’onglet Identity, l’interrupteur coupé. Montre : relève les cinq valeurs sur l’instance de la séance, avant tout second réveil."
+ },
+ {
+  "id": "embauche-approuvee",
+  "titre": "Faire approuver chaque embauche",
+  "note": "L’approbation des embauches se règle dans Settings › General, section Hiring, et l’interrupteur est éteint par défaut. Une fois activé, une création directe d’agent est refusée : un agent autorisé demande une embauche, la recrue attend en pending_approval, puis tu vérifies et tu tranches dans Inbox par Approve ou Reject. Chaque nouvelle recrue passe donc par toi."
+ },
+ {
+  "id": "capture-embauches",
+  "titre": "L’interrupteur qui soumet les embauches",
+  "note": "Cette capture montre Settings › General, prise après rechargement. Le repère 1 désigne l’interrupteur « Require board approval for new hires », ici activé, éteint par défaut ; le 2, le nom de l’organisation, pour situer l’écran ; le 3, la section Decisions, ajoutée en v2026.1023.0 : qui tranche par défaut, et qui tient le budget. Relis toujours l’interrupteur après avoir rechargé la page."
+ },
+ {
+  "id": "objectif-verifiable",
+  "titre": "Un objectif que tu peux vérifier",
+  "note": "Un objectif vérifiable tient en trois éléments : un résultat, une mesure, une échéance, avec ses limites écrites dans la description. « Développer mon activité grâce à l’IA » n’a ni mesure ni échéance, « Faire de la veille » n’a pas de fin observable, et « Écrire un article » est une tâche, à ranger sous un objectif. Sur v2026.1214.0, Goals a quitté le menu : tu y accèdes par l’adresse /PRÉFIXE/goals. Montre : réécris en direct un objectif flou de la Boulangerie Durand."
+ },
+ {
+  "id": "preuve-fondation",
+  "titre": "Ta preuve pour continuer",
+  "note": "Pour continuer, ta fiche de fondation montre trois choses : un cap, c’est-à-dire un objectif mesurable et daté ; un responsable, ton premier agent relevé et borné ; des freins, avec un budget posé et des embauches approuvées. Dépose cette fiche : c’est le livrable du chapitre 7."
+ },
+ {
+  "id": "organigramme",
+  "titre": "Un organigramme au service d’un but",
+  "note": "Au sommet, toi, le conseil : tu valides la stratégie et les embauches, et chaque tâche remonte à un objectif mesurable. Le CEO, ton premier agent, propose la stratégie et rend compte ; ses managers répartissent et relisent. C’est un arbre strict : un manager par agent, l’escalade passe par lui, et un agent n’annule jamais la tâche d’une autre équipe, il la réassigne à son manager. Depuis v2026.1012.0, les instructions par défaut du CEO tiennent en 20 mots : à toi de les écrire."
+ },
+ {
+  "id": "capture-nouvel-agent",
+  "titre": "Deux façons d’ajouter un agent",
+  "note": "Ces deux captures montrent la boîte New Agent, où tu ajoutes un agent en deux étapes : un nom, puis un moteur. Le repère 1 désigne ces deux étapes, le 2 le lien « Invite an external agent », pour Hermes par exemple, et le 3 la liste de quinze moteurs, dont Claude Code, Codex et Hermes Gateway. Plus de bouton pour faire embaucher le CEO : il le fait dans la discussion, par sa compétence paperclip-create-agent."
+ },
+ {
+  "id": "reveils-reglage",
+  "titre": "Un réveil, seulement s’il y a du travail",
+  "note": "Règle l’agent pour qu’il ne se réveille que s’il y a du travail : minuterie éteinte, réveil à la demande allumé, un run à la fois au lieu des 20 par défaut, et une durée maximale, puisqu’il n’y en a aucune par défaut. Ces réglages ont quitté l’écran : onglet Advanced, bloc runtimeConfig.heartbeat. Chaque réveil est un run complet, payé : selon la doc, cinq agents réveillés toutes les 300 secondes font environ soixante runs par heure. Montre : la capture de l’onglet Advanced, à côté de la slide."
+ },
+ {
+  "id": "tache-bon-commande",
+  "titre": "La tâche, bon de commande sur le rail",
+  "note": "La tâche est l’unique source de vérité, comme un bon de commande sur le rail. Titre et description disent quoi faire et quand c’est fini ; statut et assigné, où elle en est et qui la porte ; projet et objectif, le lieu du travail et le but servi ; le parent relie une sous-tâche à sa tâche mère ; commentaires et journal Activity gardent le fil. Donne à chaque tâche un critère de fin vérifiable ; elle porte un identifiant préfixé, par exemple OTTA-1."
+ },
+ {
+  "id": "ce-qui-reveille",
+  "titre": "Ce qui réveille un agent",
+  "note": "Cinq choses réveillent un agent : la minuterie si elle est allumée, une assignation ou une demande de revue, un commentaire sur sa tâche même sans mention, ton clic sur Run now, et une approbation qu’il attendait. Depuis v2026.1005.0, une @mention ne lance plus de run : elle reste un contexte pour l’assigné. Chaque commentaire sur une tâche assignée coûte donc un run ; pour faire venir un deuxième agent, assigne-lui la tâche ou demande-lui une revue."
+ },
+ {
+  "id": "cycle-tache",
+  "titre": "Une tâche suit sept statuts",
+  "note": "Une tâche passe par sept statuts : backlog, todo, in_progress, in_review, done, blocked avec un bloqueur nommé, et cancelled, possible depuis tout statut ouvert. Seule la réservation, le checkout, mène à in_progress : un seul agent gagne, les autres reçoivent un 409 et choisissent une autre tâche, sans réessayer. Retiens que chaque run se termine par une disposition : un agent du Runner conclut par paperclip_finish ou paperclip_block, et un commentaire seul ne termine rien."
+ },
+ {
+  "id": "un-seul-preneur",
+  "titre": "Une tâche, un seul preneur",
+  "note": "Deux agents demandent le checkout de la même tâche, « Relever les prix ». A arrive le premier : la tâche lui est réservée et passe en cours ; B reçoit un 409, déjà prise, et ne réessaie pas, il choisit une autre tâche. Ne confonds pas ce 409 avec un 429, qui signale trop de requêtes. Si le réveil indique que le harnais a déjà fait le checkout pour ce run, l’agent ne le refait pas."
+ },
+ {
+  "id": "protocole-reveil",
+  "titre": "Chaque réveil suit le même protocole",
+  "note": "Quelle que soit sa source, minuterie, assignation, demande ou routine, chaque réveil devient un run qui suit neuf étapes : identité, approbation s’il en vient, tâches assignées, choix, réservation, contexte, travail, statut, délégation. Quand le réveil nomme une tâche, un raccourci saute les quatre premières étapes. Retiens quatre règles : réserver avant d’agir, ne jamais réessayer après un 409, commenter avant de partir, laisser une disposition claire."
+ },
+ {
+  "id": "disposition-run",
+  "titre": "Conclure chaque run par une disposition",
+  "note": "Chaque run se conclut par une disposition : terminer en done ou cancelled avec une raison, transmettre en in_review à un relecteur désigné, signaler un blocked avec un bloqueur nommé, ou déléguer par une sous-tâche ou une suite explicite. Depuis v2026.1117.0, un agent du Runner conclut par paperclip_finish ou paperclip_block, et son propre changement de statut est refusé en 409. Montre : ouvre la transcription d’un run réussi et trouve l’appel paperclip_finish."
+ },
+ {
+  "id": "capture-otta1",
+  "titre": "OTTA-1 : la tâche n’a plus d’exécution",
+  "note": "Voici un cas réel, relevé sur l’instance de démonstration ; l’interface a changé depuis, mais le cas reste valable. Le repère 1 désigne la tâche OTTA-1, du projet Onboarding ; le 2, le message d’accueil de l’agent Chef de cuisine, puis plus rien ; le 3, l’alerte No live execution path : la tâche n’a plus de chemin d’exécution. Montre : raconte le cas dans l’ordre des trois captures, puis les quatre façons de reprendre la tâche."
+ },
+ {
+  "id": "capture-runs-echec",
+  "titre": "Trois runs échouent sur la limite d’usage",
+  "note": "Deuxième capture du cas OTTA-1 : tu y vois la page Runs de l’agent Chef de cuisine. Le repère 1 montre trois runs en échec sur la même limite d’usage du moteur ; le 2, le statut failed et le bouton Retry ; le 3, le détail du run, une erreur interne avec le code de sortie 1. C’est un cas réel de l’instance de démonstration, et l’interface a changé depuis."
+ },
+ {
+  "id": "capture-reprise",
+  "titre": "Paperclip bloque la tâche et te la rend",
+  "note": "Troisième capture : le détail de l’alerte No live execution path. Le repère 1 montre la tâche passée en blocked ; le 2, le Recovery owner « Board decision required » : c’est au conseil de décider ; le 3, la preuve, le code d’échec acpx_turn_failed, venu d’un moteur ACPX de l’époque. Paperclip bloque la tâche et te la rend : reste à choisir comment la reprendre."
+ },
+ {
+  "id": "reprendre-bloquee",
+  "titre": "Quatre façons de reprendre une tâche",
+  "note": "Paperclip propose quatre façons de reprendre une tâche, mais c’est toi qui choisis : relancer le propriétaire une seule fois si la cause est levée, réassigner à un agent qui a un chemin valide, en sachant que ce réveil coûte aussi, réparer le chemin si l’adaptateur, l’accès ou le quota est en cause, ou clore avec une raison écrite. Pour OTTA-1, le quota du moteur Codex était atteint : on répare, on lève l’erreur, on relance une fois et on lit le nouveau run."
+ },
+ {
+  "id": "routine-sans-surprise",
+  "titre": "Programmer une routine sans surprise",
+  "note": "Pour une routine sans surprise, choisis un déclencheur rare et justifié, signe tout webhook entrant et relis le premier run avant la suite. Deux comportements sont désormais des défauts, plus des réglages à l’écran : les exécutions qui se chevauchent sont fusionnées (coalesce), et les réveils manqués sont sautés, sans rattrapage. Depuis v2026.1202.0, un agent ne peut plus créer de webhook de routine non signé, et une routine sans agent reste en Draft."
+ },
+ {
+  "id": "circulation-cassee",
+  "titre": "Reconnaître une circulation cassée",
+  "note": "Quatre signes d’une circulation cassée, chacun avec ton geste. Une tâche sans assigné : assigne un agent actif ; un agent mentionné qui dort : une @mention ne réveille plus, assigne-lui la tâche ou clique Run now. Une tâche en cours sans aucun run vient d’un statut forcé ou d’un run mort : lis d’abord l’onglet Activity, et remets un statut forcé en todo. Une tâche d’une autre équipe annulée trahit un agent sorti de sa chaîne : rouvre-la et réassigne-la au manager."
+ },
+ {
+  "id": "c8",
+  "titre": "Chapitre 8 : Brancher Hermes à Paperclip",
+  "note": "Chapitre 8 : brancher Hermes à Paperclip, en cinq leçons, du choix entre passerelle et local jusqu’aux trois secrets et à TLS, avec un agent dédié, un réseau interne isolé et hermes_gateway. Ton livrable : la preuve 200 et 401, et une tâche menée à done par Hermes."
+ },
+ {
+  "id": "adaptateur",
+  "titre": "Ce que fait un adaptateur",
+  "note": "Un adaptateur fait le lien entre Paperclip et le moteur d’un agent, avec quatre rôles : lancer ou appeler ce moteur, lui transmettre l’organisation, la tâche et le réveil, capturer le résultat, la session et l’usage, et vérifier l’environnement avant le run. Depuis v2026.1106.0, les nouveaux agents Claude, Codex, OpenCode et Pi démarrent sur le Paperclip Runner ; dans ce chapitre, tu travailles avec les adaptateurs hermes_local et hermes_gateway."
+ },
+ {
+  "id": "moteurs",
+  "titre": "Les moteurs que Paperclip sait piloter",
+  "note": "Paperclip pilote trois familles de moteurs. Le Paperclip Runner, moteur par défaut des nouveaux agents depuis v2026.1106.0, porte Claude Code, Codex et d’autres ; Hermes est natif, avec hermes_local, qui lance la CLI Hermes sur la même machine, et hermes_gateway, qui joint la gateway de ton VPS ; les génériques http et process prennent tout programme qui répond en HTTP ou se lance en processus. La liste à jour est dans ton instance, Settings › Adapters."
+ },
+ {
+  "id": "full-auto",
+  "titre": "Par défaut, l’agent ne demande rien",
+  "note": "Depuis v2026.1001.0, Claude Code et Codex tournent en full auto : Skip permissions et Bypass sandbox sont activés d’office, et l’agent partage le conteneur qui garde master.key. Quatre parades : un délai posé, puisqu’il n’y en a aucun par défaut, et des tours bornés ; un run à la fois et peu de relances ; un plafond bas, ici et chez le fournisseur ; des secrets au strict nécessaire, par référence. Son dossier n’est pas une barrière : sa sécurité vient de ce que tu lui confies."
+ },
+ {
+  "id": "capture-config-agent",
+  "titre": "La fiche de l’agent porte son moteur",
+  "note": "Voici la vraie fiche d’un agent dans Paperclip v2026.1214.0, ici le CEO, onglet Harness / Runtime. Le repère 1 montre son nom et son titre, le repère 2 son moteur, appelé « Harness », ici Claude Code, et le repère 3 le bouton « Run test », qui vérifie que le moteur et le modèle répondent. Note aussi que Skip permissions est activé : c’est du full auto par défaut. Toute cette configuration s’édite aussi en YAML, dans l’onglet Advanced."
+ },
+ {
+  "id": "capture-permissions",
+  "titre": "Full auto : les interrupteurs à relever",
+  "note": "Deux écrans du même agent Codex : l’onglet Harness / Runtime, puis Permissions / Trust. Repère 1 : « Bypass sandbox » est activé par défaut, c’est à couper ; sur un agent Claude, l’interrupteur équivalent s’appelle « Skip permissions ». Repère 2 : les variables d’environnement ne montrent que des noms, aucune valeur. Repère 3 : « Can create new agents » est activé par défaut, comme « Can create/import skills » ; coupe-les sur un agent qui n’embauche pas."
+ },
+ {
+  "id": "deux-chemins",
+  "titre": "Deux chemins vers Hermes",
+  "note": "Pour brancher Hermes à Paperclip, tu as deux chemins. hermes_local lance la CLI Hermes dans le conteneur de Paperclip, mais elle est absente de l’image officielle, et l’adaptateur ajoute toujours --yolo : aucune approbation possible. hermes_gateway, recommandé, appelle l’API d’un conteneur Hermes séparé, en HTTPS ou par relais loopback, avec un agent dédié, sa propre clé et ses propres bornes. Limite à connaître : la clé isole l’API, pas les fichiers de ton agent personnel."
+ },
+ {
+  "id": "api-interne",
+  "titre": "L’API Hermes reste sur le réseau interne",
+  "note": "Quatre étapes : tu actives l’API serveur de Hermes, tu crées l’agent dédié paperclip-worker avec sa propre clé, tu fais écouter l’API sur le réseau du conteneur, puis tu prouves l’isolation, 200 avec sa clé et 401 avec l’autre. Le verrou : aucun port publié, seul Paperclip, sur agents-bridge, joint l’API. L’adaptateur refuse le HTTP vers un autre conteneur : HTTPS, ou relais loopback côté Paperclip. Et garde en tête que cette API donne accès à tous les outils, terminal compris."
+ },
+ {
+  "id": "formulaire-gateway",
+  "titre": "Le formulaire hermes_gateway, à l’écran",
+  "note": "Voici le formulaire réel de l’agent hermes_gateway, avec son test vert. Repère 1 : l’API base URL, ici par un relais loopback ; repère 2 : la clé Hermes, rangée d’office en secret ; repère 3 : l’adresse de Paperclip vue depuis Hermes ; repère 4 : le HTTP distant reste coupé. Repère 5 : le test vert contrôle la santé et l’adresse, pas une tâche. Sans sa propre clé Paperclip, Hermes répond mais ne clôt pas la tâche, et Paperclip le relance : un run de plus."
+ },
+ {
+  "id": "capture-test-gateway",
+  "titre": "HTTP distant : l’interrupteur ne suffit pas",
+  "note": "Ici, on a activé « Dangerously allow remote HTTP », c’est le repère 1. Le test passe alors à « Connection needs attention », et l’alerte du repère 2 demande de retirer cette échappatoire et de passer en HTTPS. Seule la santé du gateway répond, repère 3 : vers un autre conteneur en HTTP, la vérification de l’agent échoue, même interrupteur activé. Retiens la règle : HTTPS, ou relais loopback."
+ },
+ {
+  "id": "trois-cles",
+  "titre": "Trois clés, trois portes",
+  "note": "Trois acteurs, trois clés, trois portes. Paperclip ouvre l’API de l’agent Hermes dédié avec son API_SERVER_KEY, et de lui seul ; Hermes appelle le modèle avec la clé du fournisseur, sous plafond. Pour clore la tâche, Hermes a besoin d’une clé d’agent Paperclip, que Paperclip ne lui donne pas : sans elle, il répond, mais Paperclip le relance. Ce sont trois secrets distincts, rangés à trois endroits différents, et jamais une valeur recopiée dans une fiche."
+ },
+ {
+  "id": "branchement-defaillant",
+  "titre": "Reconnaître un branchement défaillant",
+  "note": "Quand le branchement casse, pars du signal. Usage limit avec une tâche blocked : le quota du moteur est atteint, au conseil de décider ; 429 : des requêtes en rafale ; 401 : mauvaise clé ou mauvais préfixe d’agent ; timeout : une approbation MCP en attente ou un travail trop long ; Missing disposition : l’agent n’a pas posé de statut final. Avant d’assouplir quoi que ce soit, lis la transcription, compare au tableau du fournisseur et change une seule variable à la fois."
+ },
+ {
+  "id": "c9",
+  "titre": "Chapitre 9 : Gouverner et fiabiliser l’équipe",
+  "note": "On ouvre le chapitre 9, gouverner et fiabiliser ton équipe, en cinq leçons : budgets et page Costs, approbations et moindre privilège, arrêt de l’équipe, échecs typiques et contrats, puis vérification et diagnostic. Ton livrable : ta fiche d’orchestration en 10 rubriques, relue à froid."
+ },
+ {
+  "id": "barrieres",
+  "titre": "Quatre barrières avant tout effet réel",
+  "note": "Avant qu’une action d’agent, réveil, dépense ou embauche, ait un effet réel, elle passe quatre barrières. Le budget alerte à 80 % et met en pause à 100 % ; l’approbation laisse le conseil trancher stratégie, embauche et dépense ; le moindre privilège borne outils et dossiers, avec une clé par agent ; la pause et l’arrêt restent toujours à ta main. Ensuite, le journal Activity garde qui, quoi, quand et à quel coût. Attention : une pause Paperclip n’arrête ni le cron ni le Kanban Hermes."
+ },
+ {
+  "id": "trois-budgets",
+  "titre": "Trois budgets, trois périmètres",
+  "note": "Tu as trois niveaux de budget. Celui de l’organisation se règle dans l’onglet Budgets et celui d’un agent dans l’onglet Budgets de sa fiche, tous deux au mois ; celui d’un projet est cumulé, sans remise à zéro. Les montants sont en centimes, donc 1000 vaut 10 $, et une organisation à 0 ou « Open » n’a aucun plafond. Seul le conseil modifie un budget."
+ },
+ {
+  "id": "jauge-budget",
+  "titre": "80 %, 100 %, puis ta décision",
+  "note": "À 80 % de la dépense du mois, tu es prévenu, mais l’agent continue de travailler. À 100 %, c’est la pause automatique, et les runs en cours sont annulés. Ensuite, la décision t’appartient : relever le plafond, ou garder en pause. Le budget ne voit que le coût que le moteur lui remonte : garde aussi un plafond chez le fournisseur."
+ },
+ {
+  "id": "capture-costs",
+  "titre": "La page Costs, un grand livre",
+  "note": "Voici la page Costs, devenue un grand livre exact, après un run Hermes. Repère 1 : le budget de l’organisation est « Open », sans plafond mensuel ; repère 2 : la dépense par agent compte les jetons, à 0 $ ; repère 3 : aucun abonnement déclaré ; repère 4 : « 3 run costs unavailable », un usage sans prix. Comme « Block new work when usage has no reliable price » est coché par défaut, cet usage sans prix met l’agent budgété en pause dès son premier run."
+ },
+ {
+  "id": "budget-angles-morts",
+  "titre": "Ce que le budget ne voit pas",
+  "note": "Le budget ne voit que ce qu’on lui remonte. Un run d’adaptateur qui remonte un coût est compté par run, mais un run sur abonnement sans prix montre les jetons sans le coût, et il est bloqué par défaut. Un script externe qui interroge l’API, le cron ou le Kanban Hermes hors Paperclip, et tout outil externe non déclaré lui échappent. Ton plafond chez le fournisseur reste le dernier frein : garde-le actif."
+ },
+ {
+  "id": "quatre-approbations",
+  "titre": "Quatre approbations à trancher",
+  "note": "Paperclip te soumet quatre types d’approbation. Pour hire_agent, vérifie l’adaptateur, les contournements et le budget ; pour approve_ceo_strategy, le plan, les tâches et les actions externes ; pour budget_override_required, la cause du dépassement et la reprise ; pour request_board_approval, le montant, la réversibilité et l’alternative. Aucune approbation n’expire, et un message d’agent n’est jamais un consentement humain."
+ },
+ {
+  "id": "moindre-privilege",
+  "titre": "Moindre privilège, couche par couche",
+  "note": "Le moindre privilège se construit couche par couche. Relis le type d’adaptateur et liste ses contournements, donne-lui un dossier distinct aux permissions réduites, puis un agent Hermes dédié, borné par unattended_mode, ses tours et ses outils. Range les secrets en références, évalue le mode strict, et garde un compte humain par personne, jamais partagé. Dès la première couche, coupe « Can create new agents » et « Can create/import skills », activés par défaut, sur un agent qui n’embauche pas."
+ },
+ {
+  "id": "pause-terminate",
+  "titre": "Pause, Terminate, Archive : pas pareil",
+  "note": "Ces gestes ne se valent pas. Couper la minuterie laisse les réveils sur événement ; Pause bloque tout réveil jusqu’au Resume ; Terminate arrête l’agent pour de bon en gardant son historique ; Delete supprime de façon destructive. Quant à Archive organization, dans la Danger zone des Settings, son retour n’est pas documenté. Pause et Terminate sont réservés au conseil, et Terminate demande une confirmation."
+ },
+ {
+  "id": "capture-actions-agent",
+  "titre": "Où se trouvent les gestes d’arrêt",
+  "note": "Les gestes d’arrêt sont dans le menu de l’en-tête de l’agent. Repère 1 : « Run now » déclenche un réveil, donc un run payé ; repère 2 : « Pause », puis « Resume » pour reprendre ; repère 3 : « Reset sessions » fait repartir l’agent à neuf ; repère 4 : « Terminate », avec confirmation et sans retour. Terminate révoque ses clés d’API : historique et configuration restent, mais le conseil ne peut pas le restaurer. La voie sûre pour arrêter reste Pause dans l’interface."
+ },
+ {
+  "id": "arreter-equipe",
+  "titre": "Arrêter l’équipe, cran par cran",
+  "note": "Pour arrêter l’équipe, avance cran par cran. Cran 1, Pause dans Paperclip : le run en cours, le cron et le Kanban Hermes continuent ; cran 2, Cancel sur chaque run actif et /stop pour les sous-agents ; cran 3, tu coupes le réseau, et Paperclip ne joint plus Hermes ; cran 4, tu arrêtes les conteneurs, puis tu redémarres et tu relis. Commence par le cran le plus doux qui suffit, et note chaque geste dans ton journal."
+ },
+ {
+  "id": "preuve-gouvernance",
+  "titre": "Du constat à une preuve réelle",
+  "note": "Passe du constat à une preuve réelle, en cinq points. Plafonds posés et relus en dollars comme en centimes, embauches soumises à ton approbation, full auto tranché avec des réveils resserrés dans Advanced, pause répétée sans aucune carte Kanban active, et journal Activity exporté hors du serveur. Montre : coche la liste en direct sur l’instance de la séance."
+ },
+ {
+  "id": "capture-run-policy",
+  "titre": "Les réveils se règlent dans Advanced",
+  "note": "La section Run Policy a quitté l’écran : les réveils se règlent maintenant dans l’onglet Advanced, en YAML, bloc runtimeConfig.heartbeat. Repère 1 : enabled à false, la minuterie est éteinte ; repère 2 : maxConcurrentRuns à 1, contre 20 par défaut ; repère 3 : timeoutSec à 300, alors qu’il n’y a aucun délai par défaut. L’identifiant de secret visible en haut est une référence, pas une valeur."
+ },
+ {
+  "id": "mast",
+  "titre": "MAST : 14 modes d’échec, 3 familles",
+  "note": "L’étude MAST classe 14 modes d’échec en trois familles. La conception et la spécification pèsent environ 44 %, surtout des étapes répétées ; le désalignement entre agents environ 32 %, surtout dire sans faire ; la vérification de la tâche environ 24 %, surtout une vérification incorrecte. La base est solide : plus de 1 600 traces annotées, sept frameworks de 2024 et 2025, un accord entre annotateurs de 0,88. Et toi, quelle famille as-tu déjà rencontrée ?"
+ },
+ {
+  "id": "echecs-parades",
+  "titre": "Chaque échec typique a sa parade",
+  "note": "À chaque famille d’échec sa parade. Contre les échecs de conception, un brief complet et des bornes : objectif, format et fin écrits, tours et budget plafonnés ; entre agents, un contrat et une source unique, avec des sorties structurées et un seul écrivain ; pour la vérification, un vérificateur indépendant à contexte propre, où « fini » veut dire un test qui passe. Montre : classe un run raté de la démo dans une des trois familles."
+ },
+ {
+  "id": "trois-echecs",
+  "titre": "Trois échecs publiés, trois leçons",
+  "note": "Même ceux qui construisent ces systèmes ont d’abord échoué par l’organisation. Chez Anthropic, les premiers prototypes de recherche lançaient 50 sous-agents pour une question simple : borne l’effort dans le brief. Chez Cognition, deux agents en parallèle sur un Flappy Bird ont pris des décisions implicites opposées : un seul écrivain. Et le compilateur C écrit par 16 agents Claude rappelle que des agents qui écrivent ensemble ont besoin de tests et de verrous."
+ },
+ {
+  "id": "contrat-sortie",
+  "titre": "Ce qu’un agent doit rendre",
+  "note": "Voici un exemple de contrat de sortie proposé par le cours : ni Hermes ni Paperclip n’imposent ce format. Le champ status n’accepte que done, blocked ou needs_input, pour une sortie toujours honnête ; evidence porte des preuves vérifiables, pas des affirmations ; cost dit ce que le travail a consommé. Dans Hermes, ce contrat devient un output_schema dans delegate_task ; dans Paperclip, les agents du Runner terminent par paperclip_finish ou paperclip_block."
+ },
+ {
+  "id": "verifier-parole",
+  "titre": "Vérifier sans croire sur parole",
+  "note": "Ne crois jamais un agent sur parole : vérifie à quatre niveaux. D’abord un test ou l’état final, avant tout avis ; ensuite un vérificateur à contexte propre ; puis un juge LLM avec une grille, calibré ; enfin la relecture humaine d’un échantillon. Le premier niveau est le plus sûr, alors commence toujours par lui."
+ },
+ {
+  "id": "regularite",
+  "titre": "Mesurer la régularité, pas l’exploit",
+  "note": "Prends un agent qui réussit 70 % du temps, sur trois essais. pass@k, au moins un succès sur trois, donne environ 97 % ; pass^k, les trois essais tous réussis, tombe à environ 34 %. C’est un calcul illustratif, avec des essais indépendants : pour un agent seul, c’est pass^k qui compte, et tes tâches de test se tirent d’échecs réels."
+ },
+ {
+  "id": "ou-lire",
+  "titre": "Où lire ce qui s’est passé",
+  "note": "Quatre sources, chacune répond à une question. La page du run dans Paperclip dit ce qu’a fait l’agent et combien il a coûté ; le journal Activity dit qui a changé quoi, et quand ; côté Hermes, le relevé d’usage compte les tokens, sous-agents compris ; les traces exportées montrent où sont partis le temps et l’argent, étape par étape. Juge toujours un run sur l’état final, jamais sur le résumé de l’agent."
+ },
+ {
+  "id": "sortie-donnee",
+  "titre": "Une sortie d’agent reste une donnée",
+  "note": "Une sortie d’agent reste une donnée : un message d’agent n’est jamais un consentement humain. Et seule une capacité retirée résiste à l’injection. Rappel concret : l’API serveur de Hermes donne accès à tous les outils, terminal compris, alors n’y envoie jamais de texte venu d’un tiers."
+ },
+ {
+  "id": "diagnostic-cinq",
+  "titre": "Diagnostiquer une panne en cinq étapes",
+  "note": "Pour diagnostiquer une panne, suis cinq étapes dans l’ordre. Pars d’un symptôme, un fait visible ; trouve la trace dans le run, la transcription et Activity ; nomme la cause par un mode d’échec ; corrige après sauvegarde ; puis prouve avec un run observé et un contrôle négatif. Montre : déroule les cinq étapes sur l’échec OTTA-1."
+ },
+ {
+  "id": "diagnostic-dort",
+  "titre": "Un agent dort : cinq questions",
+  "note": "Quand un agent dort, pose cinq questions. Son statut est-il en pause, budget compris, ou en erreur, et a-t-il reçu une assignation, un commentaire, une revue ou un Run now, sachant qu’une @mention ne le réveille plus ? Vérifie ensuite que wakeOnDemand est à true dans Advanced et que la stratégie du CEO est approuvée, sans quoi il ne passe aucune tâche en cours. Enfin, ses runs et l’onglet Activity tranchent."
+ },
+ {
+  "id": "fiche-10",
+  "titre": "Ta fiche d’orchestration en 10 questions",
+  "note": "Ton livrable du chapitre : une fiche d’orchestration en 10 questions. Elle couvre le besoin, la forme, les agents, les moteurs, la source de vérité, les bornes, les budgets, les approbations, l’arrêt, et les identifiants de runs qui prouvent tout ça. Une fiche où tout est marqué « vérifié » sans aucune trace est incomplète : fais-la relire à froid par un regard neuf."
+ },
+ {
+  "id": "mise-en-service",
+  "titre": "Mettre en service sur des traces",
+  "note": "Chaque décision se met en service sur une trace. Une commande dangereuse refusée dans un run, le full auto coupé ou compensé avec une parade écrite, des plafonds chiffrés dans Costs et Budgets, une demande d’embauche vue en attente, une pause faite puis levée, visible dans le statut, le Resume et Activity. Une ligne sans trace reste à reprendre : appliqué ne veut pas dire vérifié. Fais relire une ligne par un voisin qui ne connaît pas ton instance."
+ },
+ {
+  "id": "premiere-semaine",
+  "titre": "Ta première semaine, ton premier mois",
+  "note": "La première semaine, chaque jour, lis chaque run, vide l’Inbox et relis les écritures en attente. Le premier mois, chaque semaine, contrôle les coûts et la facture du fournisseur, les versions publiées, et fais un test de restauration. Paperclip sort une version toutes les une à deux semaines, Hermes presque chaque jour en décembre 2026. Un run réussi peut cacher un travail faux : relis aussi les succès, pas seulement les échecs."
+ },
+ {
+  "id": "produits-changent",
+  "titre": "Des produits qui changent vite",
+  "note": "Ces produits changent vite : Paperclip a publié sept versions stables entre fin septembre et le 14 décembre 2026, avec des versions datées et des changements cassants. Alors n’ajoute qu’un seul agent ou moteur à la fois. À chaque nouvelle version, relève-la, lis les notes et revérifie la doc."
+ },
+ {
+  "id": "preuve-finale",
+  "titre": "Montrer ta preuve finale",
+  "note": "Pour finir, montre ta preuve finale en cinq points. Une fiche datée avec ses états et ses traces, un run suivi de bout en bout, des gestes d’arrêt localisés, des critères validés ou bloquants, et ton équipe expliquée en cinq phrases. Qui se lance pour présenter son équipe en cinq phrases devant le groupe ?"
+ },
+ {
+  "id": "ce-que-tu-sais",
+  "titre": "Ce que tu sais faire maintenant",
+  "note": "Fais le bilan : chaque chapitre t’a laissé un livrable, de la grille de décision remplie au chapitre 1 jusqu’à ta fiche relue à froid au chapitre 9, en passant par un run mené jusqu’à done et la preuve 200 et 401. Et retiens ceci : le plus simple qui marche reste la meilleure orchestration."
+ }
+]
